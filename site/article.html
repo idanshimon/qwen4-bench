@@ -6,58 +6,85 @@
 <title>Is 2027 finally ready for local models? | Beyond AI</title>
 <meta name="description" content="One open model on one rented GPU against three frontier models, the same coding jobs, two harnesses, every number measured.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://idanshimon.github.io/local-models-2027/">
+<meta property="og:type" content="article"><meta property="og:title" content="Is 2027 finally ready for local models?">
+<meta property="og:description" content="Qwen4-35B on one rented A100 against Opus 5.5, GPT-6.2 Sol and Gemini 4 Neon: same coding jobs, clean sessions, hidden tests, time and cost per feature.">
+<meta property="og:url" content="https://idanshimon.github.io/local-models-2027/">
+<meta property="og:image" content="https://idanshimon.github.io/local-models-2027/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zaqs2a633d");</script>
+
 <style>
 :root {
-  --bg: #fafafa;
+  --bg: #f8f9f7;
   --surface: #ffffff;
-  --surface-subtle: #f2f3f1;
-  --text: #1a1a1a;
-  --muted: #666666;
-  --border: #e5e5e5;
+  --surface-subtle: #f1f3ef;
+  --text: #161a17;
+  --muted: #4b534d;
+  --border: #dde2de;
+  --border-strong: #c2cbc4;
   --accent: #2d6a3e;
-  --accent-mid: #6ca37b;
-  --accent-soft: #eaf3ec;
-  --link: #1a5e7a;
-  --bar-min: #4c6273;
-  --bar-cli: #9fb1bf;
-  --f1: #2f4d63;
-  --f2: #5e84a1;
-  --f3: #a2bacb;
-  --warn-bg: #fdf5e4;
-  --warn-border: #d9a441;
-  --warn-text: #7a5200;
-  --fail-bg: #fcecec;
-  --fail-border: #cf6a6a;
-  --fail-text: #8c2323;
-  --grid-line: #e6e8e6;
-  --font-serif: Georgia, "Charter", "Iowan Old Style", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --accent-mid: #7db48b;
+  --accent-mid-stroke: #2d6a3e;
+  --accent-soft: #eef5f0;
+  --accent-border: #bdd7c4;
+  --link: #165a75;
+  --code-bg: #eaece7;
+  --code-border: #d2d8cf;
+  --code-text: #1b2a20;
+  --bar-min: #335066;
+  --bar-cli: #7d9ab0;
+  --bar-cli-stroke: #335066;
+  --f1: #2a638c;
+  --f2: #c67a16;
+  --f3: #8c3b68;
+  --warn-bg: #fef6e4;
+  --warn-border: #d99f2b;
+  --warn-text: #6e4700;
+  --fail-bg: #fdf0f0;
+  --fail-border: #d46a6a;
+  --fail-text: #8c1d1d;
+  --grid-line: #e4e8e4;
+  --shadow-xs: 0 1px 2px rgba(22, 26, 23, 0.04);
+  --shadow-sm: 0 2px 8px rgba(22, 26, 23, 0.05), 0 1px 2px rgba(22, 26, 23, 0.04);
+  --font-serif: "Charter", "Iowan Old Style", "Bitstream Charter", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
 html[data-theme="dark"] {
-  --bg: #141615;
-  --surface: #1b1e1c;
-  --surface-subtle: #222623;
-  --text: #e8e9e7;
-  --muted: #a0a5a1;
-  --border: #2f3430;
-  --accent: #52a96b;
-  --accent-mid: #357047;
-  --accent-soft: #1b2c20;
-  --link: #70bddb;
-  --bar-min: #7d9ab0;
-  --bar-cli: #485e6f;
-  --f1: #8bb9d9;
-  --f2: #5a89ab;
-  --f3: #375a75;
-  --warn-bg: #312611;
-  --warn-border: #8a6922;
-  --warn-text: #f0c66c;
-  --fail-bg: #331919;
-  --fail-border: #8a3a3a;
-  --fail-text: #f29494;
-  --grid-line: #2a2f2c;
+  --bg: #111412;
+  --surface: #181c19;
+  --surface-subtle: #212723;
+  --text: #edf0ed;
+  --muted: #a9b3ac;
+  --border: #2b332d;
+  --border-strong: #424f46;
+  --accent: #62c47d;
+  --accent-mid: #2f6940;
+  --accent-mid-stroke: #6fd189;
+  --accent-soft: #182a1e;
+  --accent-border: #2e553b;
+  --link: #79c7e3;
+  --code-bg: #232a25;
+  --code-border: #36423a;
+  --code-text: #dce8df;
+  --bar-min: #7ea7c7;
+  --bar-cli: #3d5b73;
+  --bar-cli-stroke: #95bad6;
+  --f1: #5ea5d9;
+  --f2: #e6a54a;
+  --f3: #d47dab;
+  --warn-bg: #2e230e;
+  --warn-border: #947024;
+  --warn-text: #f5cc74;
+  --fail-bg: #331819;
+  --fail-border: #9c4343;
+  --fail-text: #f59b9b;
+  --grid-line: #28302a;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 *, *::before, *::after {
@@ -66,6 +93,7 @@ html[data-theme="dark"] {
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -74,33 +102,50 @@ body {
   color: var(--text);
   font-family: var(--font-serif);
   font-size: 18px;
-  line-height: 1.6;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a {
   color: var(--link);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+  overflow-wrap: break-word;
 }
 
 a:hover {
   text-decoration-thickness: 2px;
 }
 
-code {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
-  background: var(--surface-subtle);
-  padding: 0.12em 0.34em;
-  border-radius: 3px;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Top navigation */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 500;
+  color: var(--code-text);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  padding: 0.14em 0.42em;
+  border-radius: 4px;
+  overflow-wrap: break-word;
+}
+
+/* Site top navigation */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
 .top-nav {
-  max-width: 720px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 18px 20px 8px;
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -110,30 +155,45 @@ code {
 }
 
 .top-nav a {
-  color: var(--muted);
+  color: var(--text);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-nav a::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  flex: none;
 }
 
 .top-nav a:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .theme-toggle {
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
-  background: var(--surface);
+  background: var(--surface-subtle);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 6px 14px;
   cursor: pointer;
   line-height: 1.2;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .theme-toggle:hover {
   border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .theme-toggle[hidden] {
@@ -142,7 +202,7 @@ code {
 
 /* Page layout */
 main {
-  padding: 0 20px 64px;
+  padding: 0 20px 24px;
 }
 
 .prose,
@@ -153,42 +213,52 @@ main {
   margin-right: auto;
 }
 
-.wide {
-  max-width: 900px;
-  margin-left: auto;
-  margin-right: auto;
+.chart-card {
+  max-width: 860px;
+  width: 100%;
+  margin: 30px auto 34px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 26px 20px;
+  box-shadow: var(--shadow-sm);
 }
 
-.wide-xl {
-  max-width: 1040px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Header */
+/* Hero header */
 .article-header {
-  padding: 28px 0 24px;
+  padding: 40px 0 30px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 28px;
+  margin-bottom: 30px;
+}
+
+.article-header::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  margin-bottom: 18px;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-sans);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
 h1 {
-  font-size: clamp(28px, 5vw, 40px);
-  line-height: 1.16;
-  margin: 0 0 14px;
-  font-weight: 700;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.12;
+  margin: 0 0 16px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .dek {
   font-family: var(--font-sans);
-  font-size: clamp(17px, 2.3vw, 20px);
-  line-height: 1.45;
+  font-size: clamp(17.5px, 2.3vw, 20.5px);
+  line-height: 1.48;
   color: var(--muted);
   margin: 0 0 18px;
   font-weight: 400;
@@ -197,103 +267,161 @@ h1 {
 .byline {
   font-family: var(--font-sans);
   font-size: 14px;
+  font-weight: 500;
   color: var(--muted);
-  margin: 0;
+  margin: 0 0 24px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+.hero-metric {
+  padding: 15px 18px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-metric:last-child {
+  border-right: 0;
+}
+
+.hero-metric-num {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.hero-metric.neutral .hero-metric-num {
+  color: var(--text);
+}
+
+.hero-metric-desc {
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--muted);
+  font-weight: 500;
 }
 
 /* Headings and prose */
 h2 {
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 48px 0 16px;
-  padding-top: 8px;
+  font-size: 26px;
+  line-height: 1.24;
+  margin: 50px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
   font-weight: 700;
 }
 
 h3 {
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.3;
-  margin: 28px 0 12px;
-  font-weight: 600;
+  margin: 32px 0 12px;
+  font-weight: 700;
 }
 
 p {
-  margin: 0 0 18px;
+  margin: 0 0 19px;
+  overflow-wrap: break-word;
 }
 
 .lede p {
-  font-size: 19px;
-  line-height: 1.62;
+  font-size: 19.5px;
+  line-height: 1.66;
+  margin-bottom: 8px;
 }
 
 ul {
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   padding-left: 22px;
 }
 
 li {
-  margin-bottom: 10px;
+  margin-bottom: 11px;
+  overflow-wrap: break-word;
+}
+
+li::marker {
+  color: var(--accent);
 }
 
 li strong {
   font-family: var(--font-sans);
   font-size: 0.94em;
   font-weight: 600;
+  color: var(--text);
 }
 
 /* Cards & grids */
 .card-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 20px 0 24px;
+  gap: 16px;
+  margin: 22px 0 26px;
 }
 
 .card-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 20px 0 24px;
+  gap: 16px;
+  margin: 22px 0 26px;
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px 18px;
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
 }
 
 .card-accent {
-  border-left: 3px solid var(--accent);
+  border-left: 3.5px solid var(--accent);
 }
 
 .card-title {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 700;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--text);
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px 8px;
 }
 
 .card-tag {
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 2px 7px;
-  border-radius: 4px;
+  border: 1px solid var(--accent-border);
+  padding: 2px 8px;
+  border-radius: 5px;
   white-space: nowrap;
 }
 
 .card p {
   font-size: 15.5px;
-  line-height: 1.5;
-  margin: 0 0 8px;
+  line-height: 1.54;
+  margin: 0 0 9px;
 }
 
 .card p:last-child {
@@ -304,11 +432,11 @@ li strong {
   margin: 0;
   padding-left: 18px;
   font-size: 15.5px;
-  line-height: 1.5;
+  line-height: 1.54;
 }
 
 .card li {
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .card li:last-child {
@@ -319,37 +447,50 @@ li strong {
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 20px 0 24px;
+  gap: 14px;
+  margin: 24px 0 28px;
 }
 
 .stat-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 14px 16px;
+  border-radius: 10px;
+  padding: 20px 18px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .stat-box.accent {
   background: var(--accent-soft);
   border-color: var(--accent);
+  border-top: 3px solid var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 .stat-label {
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--muted);
-  margin: 0 0 4px;
-  line-height: 1.3;
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.stat-box.accent .stat-label {
+  color: var(--text);
 }
 
 .stat-value {
   font-family: var(--font-sans);
-  font-size: 24px;
-  font-weight: 700;
+  font-size: clamp(30px, 3.8vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
   color: var(--text);
-  margin: 0 0 2px;
-  line-height: 1.15;
+  margin: 0 0 8px;
+  line-height: 1.08;
 }
 
 .stat-box.accent .stat-value {
@@ -358,20 +499,23 @@ li strong {
 
 .stat-sub {
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--muted);
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.42;
 }
 
 /* Tables */
 .table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface);
-  margin: 14px 0 20px;
+  box-shadow: var(--shadow-xs);
+  margin: 16px 0 22px;
 }
 
 table {
@@ -379,12 +523,12 @@ table {
   border-collapse: collapse;
   font-family: var(--font-sans);
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.45;
   min-width: 560px;
 }
 
 th, td {
-  padding: 10px 12px;
+  padding: 11px 13px;
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
@@ -395,6 +539,7 @@ thead th {
   font-weight: 600;
   color: var(--muted);
   background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border-strong);
   white-space: nowrap;
 }
 
@@ -409,7 +554,7 @@ tbody tr:last-child td {
 
 .sub {
   display: block;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -419,7 +564,7 @@ tbody tr:last-child td {
 }
 
 .row-local td:first-child {
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 3.5px 0 0 var(--accent);
 }
 
 .model-name {
@@ -429,42 +574,44 @@ tbody tr:last-child td {
 
 .row-local .model-name {
   color: var(--accent);
+  font-weight: 700;
 }
 
 .cell-warn {
   background: var(--warn-bg) !important;
   color: var(--warn-text);
-  font-weight: 600;
+  font-weight: 700;
   box-shadow: inset 0 0 0 1px var(--warn-border);
 }
 
 .cell-warn .sub {
   color: var(--warn-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .cell-fail {
   background: var(--fail-bg) !important;
   color: var(--fail-text);
-  font-weight: 600;
+  font-weight: 700;
   box-shadow: inset 0 0 0 1px var(--fail-border);
 }
 
 .cell-fail .sub {
   color: var(--fail-text);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Tabs */
 .tab-bar {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
+  max-width: 100%;
+  gap: 5px;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 4px;
-  margin: 8px 0 16px;
+  margin: 10px 0 16px;
   font-family: var(--font-sans);
 }
 
@@ -475,20 +622,24 @@ tbody tr:last-child td {
 .tab-btn {
   font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--muted);
   background: transparent;
   border: 0;
-  border-radius: 6px;
-  padding: 7px 14px;
+  border-radius: 7px;
+  padding: 8px 15px;
   cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
 }
 
 .tab-btn[aria-selected="true"] {
   background: var(--surface);
-  color: var(--text);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  color: var(--accent);
+  box-shadow: var(--shadow-xs);
 }
 
 .tab-panel[hidden] {
@@ -497,165 +648,160 @@ tbody tr:last-child td {
 
 .panel-heading {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--muted);
-  margin: 16px 0 8px;
+  margin: 14px 0 8px;
 }
 
 /* Figures & charts */
-figure {
-  margin: 24px auto 28px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 18px 18px 14px;
-}
-
 .fig-title {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0 0 4px;
   color: var(--text);
 }
 
 .fig-sub {
   font-family: var(--font-sans);
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted);
-  margin: 0 0 14px;
-  line-height: 1.4;
+  margin: 0 0 16px;
+  line-height: 1.45;
 }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 20px;
+  gap: 10px 20px;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--muted);
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 }
 
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .swatch {
-  width: 12px;
-  height: 12px;
-  border-radius: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
   display: inline-block;
   flex: none;
+}
+
+.swatch-cli {
+  background: var(--bar-cli);
+  border: 1.5px solid var(--bar-cli-stroke);
+}
+
+.swatch-accent-mid {
+  background: var(--accent-mid);
+  border: 1.5px solid var(--accent-mid-stroke);
 }
 
 .chart-svg {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   font-family: var(--font-sans);
 }
 
-.chart-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.chart-stack {
+  display: flex;
+  flex-direction: column;
   gap: 20px;
-  align-items: start;
+}
+
+.chart-panel + .chart-panel {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.chart-panel-title {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 8px;
 }
 
 figcaption {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--muted);
-  margin-top: 10px;
-  line-height: 1.45;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  line-height: 1.5;
 }
 
-/* SVG text classes */
+/* SVG text classes (all >= 13px in 760px viewBox) */
 .svg-label {
   fill: var(--text);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
 }
 
 .svg-label-local {
   fill: var(--accent);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
 .svg-sub {
   fill: var(--muted);
-  font-size: 11.5px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .svg-val {
   fill: var(--text);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
 .svg-val-local {
   fill: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .svg-val-note {
   fill: var(--muted);
-  font-size: 11.5px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
 .svg-axis {
   fill: var(--muted);
-  font-size: 11.5px;
+  font-size: 13px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-.svg-panel-title {
-  fill: var(--text);
-  font-size: 13.5px;
-  font-weight: 700;
-}
-
-.svg-sm-label {
-  fill: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.svg-sm-label-local {
-  fill: var(--accent);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.svg-sm-sub {
-  fill: var(--muted);
-  font-size: 10.5px;
-}
-
-.svg-sm-val {
-  fill: var(--text);
-  font-size: 10.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Footer card */
+/* Footer card & site footer */
 .footer-card {
-  margin-top: 48px;
-  padding: 20px 22px;
+  margin-top: 44px;
+  padding: 22px 24px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 8px;
+  border-left: 3.5px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: var(--shadow-xs);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.55;
+  line-height: 1.58;
 }
 
 .footer-card p {
@@ -667,11 +813,29 @@ figcaption {
   font-weight: 600;
 }
 
+.site-footer {
+  padding: 0 20px 28px;
+}
+
+.site-footer-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.site-footer-inner p {
+  margin: 0;
+}
+
 /* Responsive */
-@media (max-width: 820px) {
-  .chart-grid-2 {
+@media (max-width: 740px) {
+  .card-grid-3 {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
 }
 
@@ -681,34 +845,77 @@ figcaption {
   }
 
   .top-nav {
-    padding: 14px 16px 6px;
+    padding: 12px 16px;
   }
 
   main {
-    padding: 0 16px 48px;
+    padding: 0 16px 20px;
+  }
+
+  .site-footer {
+    padding: 0 16px 24px;
+  }
+
+  .article-header {
+    padding: 28px 0 24px;
+    margin-bottom: 24px;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-metric {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 13px 16px;
+  }
+
+  .hero-metric:last-child {
+    border-bottom: 0;
   }
 
   .card-grid-2,
-  .card-grid-3,
   .stat-strip {
     grid-template-columns: 1fr;
   }
 
-  figure {
-    padding: 14px 12px 12px;
+  .chart-card {
+    padding: 18px 14px 16px;
+    margin: 24px auto 26px;
+    border-radius: 10px;
+  }
+
+  .tab-bar {
+    display: flex;
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 13.5px;
   }
 
   .lede p {
-    font-size: 17.5px;
+    font-size: 18px;
+  }
+
+  h2 {
+    font-size: 23px;
+    margin-top: 40px;
   }
 }
 </style>
 </head>
 <body>
-<nav class="top-nav" aria-label="Site navigation">
-  <a href="../">&larr; Beyond AI</a>
-  <button type="button" id="theme-toggle" class="theme-toggle" hidden aria-pressed="false">Dark mode</button>
-</nav>
+<header class="site-header">
+  <nav class="top-nav" aria-label="Site navigation">
+    <a href="../">&larr; Beyond AI</a>
+    <button type="button" id="theme-toggle" class="theme-toggle" hidden aria-pressed="false">Dark mode</button>
+  </nav>
+</header>
 
 <main>
   <article>
@@ -716,6 +923,20 @@ figcaption {
       <h1>Is 2027 finally ready for local models?</h1>
       <p class="dek">One open model on one rented GPU against three frontier models, the same coding jobs, two harnesses, every number measured.</p>
       <p class="byline">by Idan Shimon &middot; December 2026</p>
+      <div class="hero-metrics" aria-label="Key benchmark highlights">
+        <div class="hero-metric">
+          <span class="hero-metric-num">100%</span>
+          <span class="hero-metric-desc">hidden tests (minimal harness)</span>
+        </div>
+        <div class="hero-metric">
+          <span class="hero-metric-num">$0.14</span>
+          <span class="hero-metric-desc">marginal vs $0.42 Opus 5.5</span>
+        </div>
+        <div class="hero-metric neutral">
+          <span class="hero-metric-num">3.5x</span>
+          <span class="hero-metric-desc">slower than Opus 5.5</span>
+        </div>
+      </div>
     </header>
 
     <section class="prose lede">
@@ -972,86 +1193,88 @@ figcaption {
       <p>Most of Qwen4's time went to the hard task: 313 s in the minimal harness (64% of its total) and 334 s in Copilot CLI (67% of its total). On the three easier jobs, Qwen4 generated at about 108 tokens per second and stayed close to frontier speed. In the minimal harness, it took 106 s on <code>build</code> (Opus <code>high</code> 67 s, GPT-6.2 Sol 69 s, Neon <code>high</code> 345 s), 18 s on <code>fix</code>, and 49 s on <code>test</code>. Inside Copilot CLI, Qwen4 finished those three jobs in 162 s combined, faster than Opus 5.5 <code>high</code> (204 s) and Opus 5.5 default (177 s).</p>
     </section>
 
-    <figure class="wide">
+    <figure class="chart-card">
       <p class="fig-title">Total wall time per run (seconds, all four tasks)</p>
       <p class="fig-sub">Lower is faster. Both harnesses shown for each model.</p>
       <div class="legend">
         <span class="legend-item"><span class="swatch" style="background: var(--bar-min);"></span>Minimal harness (frontier)</span>
-        <span class="legend-item"><span class="swatch" style="background: var(--bar-cli);"></span>GitHub Copilot CLI (frontier)</span>
+        <span class="legend-item"><span class="swatch swatch-cli"></span>GitHub Copilot CLI (frontier)</span>
         <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span>Qwen4 local (minimal)</span>
-        <span class="legend-item"><span class="swatch" style="background: var(--accent-mid);"></span>Qwen4 local (Copilot CLI)</span>
+        <span class="legend-item"><span class="swatch swatch-accent-mid"></span>Qwen4 local (Copilot CLI)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 720 408" role="img" aria-label="Horizontal bar chart of total wall time in seconds for six model configurations across Minimal harness and GitHub Copilot CLI">
-        <!-- Gridlines: x0=176, scale=0.34 px/s (1300s = 442px) -->
-        <line x1="176" y1="16" x2="176" y2="378" stroke="var(--border)" stroke-width="1"/>
-        <line x1="278" y1="16" x2="278" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="380" y1="16" x2="380" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="482" y1="16" x2="482" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="584" y1="16" x2="584" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-
+      <svg class="chart-svg" viewBox="0 0 760 424" role="img" aria-label="Horizontal bar chart of total wall time in seconds for six model configurations across Minimal harness and GitHub Copilot CLI">
         <!-- Qwen4 highlight band -->
-        <rect x="4" y="311" width="712" height="58" rx="6" fill="var(--accent-soft)"/>
-        <line x1="4" y1="303" x2="716" y2="303" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="6" y="321" width="748" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1"/>
+        <line x1="6" y1="312" x2="754" y2="312" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Gridlines: x0=156, scale=0.36 px/s (1200s = 432px) -->
+        <line x1="264" y1="10" x2="264" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="372" y1="10" x2="372" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="480" y1="10" x2="480" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="588" y1="10" x2="588" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
 
         <!-- Row 1: Opus 5.5 default -->
-        <text x="166" y="39" text-anchor="end" class="svg-label">Opus 5.5</text>
-        <text x="166" y="54" text-anchor="end" class="svg-sub">default</text>
-        <rect x="176" y="24" width="47.0" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="229" y="36.5" class="svg-val">138 s</text>
-        <rect x="176" y="44" width="79.0" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="261" y="56.5" class="svg-val">232 s</text>
+        <text x="144" y="34" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="144" y="51" text-anchor="end" class="svg-sub">default</text>
+        <rect x="156" y="20" width="49.7" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="214" y="31.5" class="svg-val">138 s</text>
+        <rect x="156" y="40" width="83.5" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="248" y="51.5" class="svg-val">232 s</text>
 
         <!-- Row 2: Opus 5.5 high -->
-        <text x="166" y="95" text-anchor="end" class="svg-label">Opus 5.5</text>
-        <text x="166" y="110" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="80" width="46.5" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="229" y="92.5" class="svg-val">137 s</text>
-        <rect x="176" y="100" width="92.2" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="274" y="112.5" class="svg-val">271 s</text>
+        <text x="144" y="94" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="144" y="111" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="80" width="49.3" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="214" y="91.5" class="svg-val">137 s</text>
+        <rect x="156" y="100" width="97.6" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="262" y="111.5" class="svg-val">271 s</text>
 
         <!-- Row 3: GPT-6.2 Sol high -->
-        <text x="166" y="151" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
-        <text x="166" y="166" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="136" width="56.5" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="239" y="148.5" class="svg-val">166 s</text>
-        <rect x="176" y="156" width="69.9" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="252" y="168.5" class="svg-val">206 s</text>
+        <text x="144" y="154" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+        <text x="144" y="171" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="140" width="59.8" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="224" y="151.5" class="svg-val">166 s</text>
+        <rect x="156" y="160" width="74.2" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="239" y="171.5" class="svg-val">206 s</text>
 
         <!-- Row 4: Gemini 4 Neon high -->
-        <text x="166" y="207" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
-        <text x="166" y="222" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="192" width="246.8" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="429" y="204.5" class="svg-val">726 s</text>
-        <rect x="176" y="212" width="307.9" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="490" y="224.5" class="svg-val">906 s</text>
+        <text x="144" y="214" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="144" y="231" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="200" width="261.4" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="426" y="211.5" class="svg-val">726 s</text>
+        <rect x="156" y="220" width="326.2" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="491" y="231.5" class="svg-val">906 s</text>
 
         <!-- Row 5: Gemini 4 Neon xhigh -->
-        <text x="166" y="263" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
-        <text x="166" y="278" text-anchor="end" class="svg-sub">xhigh</text>
-        <rect x="176" y="248" width="390.7" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="573" y="260.5" class="svg-val">1149 s <tspan class="svg-val-note">(0/9 hard)</tspan></text>
-        <rect x="176" y="268" width="436.6" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="619" y="280.5" class="svg-val">1284 s</text>
+        <text x="144" y="274" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="144" y="291" text-anchor="end" class="svg-sub">xhigh</text>
+        <rect x="156" y="260" width="413.6" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="578" y="271.5" class="svg-val">1149 s <tspan class="svg-val-note">(0/9 hard)</tspan></text>
+        <rect x="156" y="280" width="462.2" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="627" y="291.5" class="svg-val">1284 s</text>
 
         <!-- Row 6: Qwen4 Q4 high -->
-        <text x="166" y="335" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
-        <text x="166" y="350" text-anchor="end" class="svg-sub">high (local)</text>
-        <rect x="176" y="321" width="165.0" height="16" rx="2" fill="var(--accent)"/>
-        <text x="347" y="333.5" class="svg-val-local">485 s</text>
-        <rect x="176" y="341" width="168.6" height="16" rx="2" fill="var(--accent-mid)"/>
-        <text x="351" y="353.5" class="svg-val-local">496 s <tspan class="svg-val-note">(8/9 hard)</tspan></text>
+        <text x="144" y="348" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+        <text x="144" y="365" text-anchor="end" class="svg-sub">high (local)</text>
+        <rect x="156" y="334" width="174.6" height="14" rx="2.5" fill="var(--accent)"/>
+        <text x="339" y="345.5" class="svg-val-local">485 s</text>
+        <rect x="156" y="354" width="178.6" height="14" rx="2.5" fill="var(--accent-mid)" stroke="var(--accent-mid-stroke)" stroke-width="1.25"/>
+        <text x="343" y="365.5" class="svg-val-local">496 s <tspan class="svg-val-note">(8/9 hard)</tspan></text>
+
+        <!-- Baseline drawn crisp over bar left edge -->
+        <line x1="156" y1="10" x2="156" y2="390" stroke="var(--border-strong)" stroke-width="1.25"/>
 
         <!-- X-axis labels -->
-        <text x="176" y="396" text-anchor="middle" class="svg-axis">0 s</text>
-        <text x="278" y="396" text-anchor="middle" class="svg-axis">300 s</text>
-        <text x="380" y="396" text-anchor="middle" class="svg-axis">600 s</text>
-        <text x="482" y="396" text-anchor="middle" class="svg-axis">900 s</text>
-        <text x="584" y="396" text-anchor="middle" class="svg-axis">1200 s</text>
+        <text x="156" y="412" text-anchor="middle" class="svg-axis">0 s</text>
+        <text x="264" y="412" text-anchor="middle" class="svg-axis">300 s</text>
+        <text x="372" y="412" text-anchor="middle" class="svg-axis">600 s</text>
+        <text x="480" y="412" text-anchor="middle" class="svg-axis">900 s</text>
+        <text x="588" y="412" text-anchor="middle" class="svg-axis">1200 s</text>
       </svg>
       <figcaption>Total wall time across build, fix, test, and hard. Copilot CLI nearly doubled Opus 5.5 high (137 s to 271 s) while Qwen4 stayed almost flat (485 s to 496 s).</figcaption>
     </figure>
 
-    <figure class="wide-xl">
+    <figure class="chart-card">
       <p class="fig-title">Build task: wall time per feature turn (seconds)</p>
       <p class="fig-sub">Both panels share the same 0 to 200 second scale.</p>
       <div class="legend">
@@ -1059,172 +1282,176 @@ figcaption {
         <span class="legend-item"><span class="swatch" style="background: var(--f2);"></span>F2: TTL (R6-R8)</span>
         <span class="legend-item"><span class="swatch" style="background: var(--f3);"></span>F3: CLI (R9-R12)</span>
       </div>
-      <div class="chart-grid-2">
-        <!-- Left panel: Minimal harness -->
-        <svg class="chart-svg" viewBox="0 0 500 412" role="img" aria-label="Per-feature build wall time in seconds for the minimal harness">
-          <text x="132" y="18" class="svg-panel-title">Minimal harness (bench.py)</text>
+      <div class="chart-stack">
+        <div class="chart-panel">
+          <p class="chart-panel-title">Minimal harness (bench.py)</p>
+          <svg class="chart-svg" viewBox="0 0 760 502" role="img" aria-label="Per-feature build wall time in seconds for the minimal harness">
+            <!-- Qwen4 highlight band -->
+            <rect x="6" y="386" width="748" height="76" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1"/>
+            <line x1="6" y1="377" x2="754" y2="377" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 4"/>
 
-          <!-- Gridlines: x0=132, scale=1.5 px/s (200s = 300px) -->
-          <line x1="132" y1="30" x2="132" y2="384" stroke="var(--border)" stroke-width="1"/>
-          <line x1="207" y1="30" x2="207" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
-          <line x1="282" y1="30" x2="282" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
-          <line x1="357" y1="30" x2="357" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
-          <line x1="432" y1="30" x2="432" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+            <!-- Gridlines: x0=156, scale=2.5 px/s (200s = 500px) -->
+            <line x1="281" y1="6" x2="281" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
+            <line x1="406" y1="6" x2="406" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
+            <line x1="531" y1="6" x2="531" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
+            <line x1="656" y1="6" x2="656" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
 
-          <!-- Qwen4 highlight band -->
-          <rect x="2" y="320" width="496" height="58" rx="6" fill="var(--accent-soft)"/>
-          <line x1="2" y1="313" x2="498" y2="313" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Opus 5.5 default -->
+            <text x="144" y="37" text-anchor="end" class="svg-label">Opus 5.5</text>
+            <text x="144" y="55" text-anchor="end" class="svg-sub">default (63.6 s)</text>
+            <rect x="156" y="14" width="61.3" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="225" y="25.5" class="svg-val">24.5 s</text>
+            <rect x="156" y="33" width="54.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="218" y="44.5" class="svg-val">21.6 s</text>
+            <rect x="156" y="52" width="44.0" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="208" y="63.5" class="svg-val">17.6 s</text>
 
-          <!-- Opus 5.5 default -->
-          <text x="124" y="55" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
-          <text x="124" y="68" text-anchor="end" class="svg-sm-sub">default (63.6 s)</text>
-          <rect x="132" y="38" width="36.7" height="11" rx="2" fill="var(--f1)"/>
-          <text x="174" y="47" class="svg-sm-val">24.5 s</text>
-          <rect x="132" y="52" width="32.4" height="11" rx="2" fill="var(--f2)"/>
-          <text x="169" y="61" class="svg-sm-val">21.6 s</text>
-          <rect x="132" y="66" width="26.4" height="11" rx="2" fill="var(--f3)"/>
-          <text x="163" y="75" class="svg-sm-val">17.6 s</text>
+            <!-- Opus 5.5 high -->
+            <text x="144" y="111" text-anchor="end" class="svg-label">Opus 5.5</text>
+            <text x="144" y="129" text-anchor="end" class="svg-sub">high (66.6 s)</text>
+            <rect x="156" y="88" width="66.3" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="230" y="99.5" class="svg-val">26.5 s</text>
+            <rect x="156" y="107" width="53.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="217" y="118.5" class="svg-val">21.2 s</text>
+            <rect x="156" y="126" width="47.5" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="212" y="137.5" class="svg-val">19.0 s</text>
 
-          <!-- Opus 5.5 high -->
-          <text x="124" y="111" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
-          <text x="124" y="124" text-anchor="end" class="svg-sm-sub">high (66.6 s)</text>
-          <rect x="132" y="94" width="39.8" height="11" rx="2" fill="var(--f1)"/>
-          <text x="177" y="103" class="svg-sm-val">26.5 s</text>
-          <rect x="132" y="108" width="31.7" height="11" rx="2" fill="var(--f2)"/>
-          <text x="169" y="117" class="svg-sm-val">21.2 s</text>
-          <rect x="132" y="122" width="28.4" height="11" rx="2" fill="var(--f3)"/>
-          <text x="165" y="131" class="svg-sm-val">19.0 s</text>
+            <!-- GPT-6.2 Sol high -->
+            <text x="144" y="185" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+            <text x="144" y="203" text-anchor="end" class="svg-sub">high (68.9 s)</text>
+            <rect x="156" y="162" width="54.5" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="219" y="173.5" class="svg-val">21.8 s</text>
+            <rect x="156" y="181" width="62.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="226" y="192.5" class="svg-val">24.8 s</text>
+            <rect x="156" y="200" width="56.0" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="220" y="211.5" class="svg-val">22.4 s</text>
 
-          <!-- GPT-6.2 Sol high -->
-          <text x="124" y="167" text-anchor="end" class="svg-sm-label">GPT-6.2 Sol</text>
-          <text x="124" y="180" text-anchor="end" class="svg-sm-sub">high (68.9 s)</text>
-          <rect x="132" y="150" width="32.7" height="11" rx="2" fill="var(--f1)"/>
-          <text x="170" y="159" class="svg-sm-val">21.8 s</text>
-          <rect x="132" y="164" width="37.1" height="11" rx="2" fill="var(--f2)"/>
-          <text x="174" y="173" class="svg-sm-val">24.8 s</text>
-          <rect x="132" y="178" width="33.6" height="11" rx="2" fill="var(--f3)"/>
-          <text x="171" y="187" class="svg-sm-val">22.4 s</text>
+            <!-- Gemini 4 Neon high -->
+            <text x="144" y="259" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+            <text x="144" y="277" text-anchor="end" class="svg-sub">high (344.7 s)</text>
+            <rect x="156" y="236" width="233.8" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="398" y="247.5" class="svg-val">93.5 s</text>
+            <rect x="156" y="255" width="313.3" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="477" y="266.5" class="svg-val">125.3 s</text>
+            <rect x="156" y="274" width="314.8" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="479" y="285.5" class="svg-val">125.9 s</text>
 
-          <!-- Gemini 4 Neon high -->
-          <text x="124" y="223" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
-          <text x="124" y="236" text-anchor="end" class="svg-sm-sub">high (344.7 s)</text>
-          <rect x="132" y="206" width="140.3" height="11" rx="2" fill="var(--f1)"/>
-          <text x="277" y="215" class="svg-sm-val">93.5 s</text>
-          <rect x="132" y="220" width="188.0" height="11" rx="2" fill="var(--f2)"/>
-          <text x="325" y="229" class="svg-sm-val">125.3 s</text>
-          <rect x="132" y="234" width="188.9" height="11" rx="2" fill="var(--f3)"/>
-          <text x="326" y="243" class="svg-sm-val">125.9 s</text>
+            <!-- Gemini 4 Neon xhigh -->
+            <text x="144" y="333" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+            <text x="144" y="351" text-anchor="end" class="svg-sub">xhigh (530.9 s)</text>
+            <rect x="156" y="310" width="383.3" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="547" y="321.5" class="svg-val">153.3 s</text>
+            <rect x="156" y="329" width="465.8" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="630" y="340.5" class="svg-val">186.3 s</text>
+            <rect x="156" y="348" width="478.3" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="642" y="359.5" class="svg-val">191.3 s</text>
 
-          <!-- Gemini 4 Neon xhigh -->
-          <text x="124" y="279" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
-          <text x="124" y="292" text-anchor="end" class="svg-sm-sub">xhigh (530.9 s)</text>
-          <rect x="132" y="262" width="230.0" height="11" rx="2" fill="var(--f1)"/>
-          <text x="367" y="271" class="svg-sm-val">153.3 s</text>
-          <rect x="132" y="276" width="279.4" height="11" rx="2" fill="var(--f2)"/>
-          <text x="416" y="285" class="svg-sm-val">186.3 s</text>
-          <rect x="132" y="290" width="286.9" height="11" rx="2" fill="var(--f3)"/>
-          <text x="424" y="299" class="svg-sm-val">191.3 s</text>
+            <!-- Qwen4 Q4 high -->
+            <text x="144" y="421" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+            <text x="144" y="439" text-anchor="end" class="svg-sub">high (106.0 s)</text>
+            <rect x="156" y="398" width="63.5" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="228" y="409.5" class="svg-val">25.4 s</text>
+            <rect x="156" y="417" width="120.3" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="284" y="428.5" class="svg-val">48.1 s</text>
+            <rect x="156" y="436" width="81.0" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="245" y="447.5" class="svg-val">32.4 s</text>
 
-          <!-- Qwen4 Q4 high -->
-          <text x="124" y="346" text-anchor="end" class="svg-sm-label-local">Qwen4 Q4</text>
-          <text x="124" y="359" text-anchor="end" class="svg-sm-sub">high (106.0 s)</text>
-          <rect x="132" y="329" width="38.1" height="11" rx="2" fill="var(--f1)"/>
-          <text x="175" y="338" class="svg-sm-val">25.4 s</text>
-          <rect x="132" y="343" width="72.2" height="11" rx="2" fill="var(--f2)"/>
-          <text x="209" y="352" class="svg-sm-val">48.1 s</text>
-          <rect x="132" y="357" width="48.6" height="11" rx="2" fill="var(--f3)"/>
-          <text x="186" y="366" class="svg-sm-val">32.4 s</text>
+            <!-- Baseline -->
+            <line x1="156" y1="6" x2="156" y2="470" stroke="var(--border-strong)" stroke-width="1.25"/>
 
-          <!-- X-axis labels -->
-          <text x="132" y="401" text-anchor="middle" class="svg-axis">0 s</text>
-          <text x="207" y="401" text-anchor="middle" class="svg-axis">50 s</text>
-          <text x="282" y="401" text-anchor="middle" class="svg-axis">100 s</text>
-          <text x="357" y="401" text-anchor="middle" class="svg-axis">150 s</text>
-          <text x="432" y="401" text-anchor="middle" class="svg-axis">200 s</text>
-        </svg>
+            <!-- X-axis labels -->
+            <text x="156" y="490" text-anchor="middle" class="svg-axis">0 s</text>
+            <text x="281" y="490" text-anchor="middle" class="svg-axis">50 s</text>
+            <text x="406" y="490" text-anchor="middle" class="svg-axis">100 s</text>
+            <text x="531" y="490" text-anchor="middle" class="svg-axis">150 s</text>
+            <text x="656" y="490" text-anchor="middle" class="svg-axis">200 s</text>
+          </svg>
+        </div>
 
-        <!-- Right panel: GitHub Copilot CLI -->
-        <svg class="chart-svg" viewBox="0 0 500 412" role="img" aria-label="Per-feature build wall time in seconds for GitHub Copilot CLI">
-          <text x="132" y="18" class="svg-panel-title">GitHub Copilot CLI 1.0.124</text>
+        <div class="chart-panel">
+          <p class="chart-panel-title">GitHub Copilot CLI 1.0.124</p>
+          <svg class="chart-svg" viewBox="0 0 760 502" role="img" aria-label="Per-feature build wall time in seconds for GitHub Copilot CLI">
+            <!-- Qwen4 highlight band -->
+            <rect x="6" y="386" width="748" height="76" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1"/>
+            <line x1="6" y1="377" x2="754" y2="377" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 4"/>
 
-          <!-- Gridlines: x0=132, scale=1.5 px/s -->
-          <line x1="132" y1="30" x2="132" y2="384" stroke="var(--border)" stroke-width="1"/>
-          <line x1="207" y1="30" x2="207" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
-          <line x1="282" y1="30" x2="282" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
-          <line x1="357" y1="30" x2="357" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
-          <line x1="432" y1="30" x2="432" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+            <!-- Gridlines: x0=156, scale=2.5 px/s (200s = 500px) -->
+            <line x1="281" y1="6" x2="281" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
+            <line x1="406" y1="6" x2="406" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
+            <line x1="531" y1="6" x2="531" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
+            <line x1="656" y1="6" x2="656" y2="470" stroke="var(--grid-line)" stroke-width="1"/>
 
-          <!-- Qwen4 highlight band -->
-          <rect x="2" y="320" width="496" height="58" rx="6" fill="var(--accent-soft)"/>
-          <line x1="2" y1="313" x2="498" y2="313" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+            <!-- Opus 5.5 default -->
+            <text x="144" y="37" text-anchor="end" class="svg-label">Opus 5.5</text>
+            <text x="144" y="55" text-anchor="end" class="svg-sub">default (123.8 s)</text>
+            <rect x="156" y="14" width="74.0" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="238" y="25.5" class="svg-val">29.6 s</text>
+            <rect x="156" y="33" width="115.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="279" y="44.5" class="svg-val">46.0 s</text>
+            <rect x="156" y="52" width="120.8" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="285" y="63.5" class="svg-val">48.3 s</text>
 
-          <!-- Opus 5.5 default -->
-          <text x="124" y="55" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
-          <text x="124" y="68" text-anchor="end" class="svg-sm-sub">default (123.8 s)</text>
-          <rect x="132" y="38" width="44.4" height="11" rx="2" fill="var(--f1)"/>
-          <text x="181" y="47" class="svg-sm-val">29.6 s</text>
-          <rect x="132" y="52" width="69.0" height="11" rx="2" fill="var(--f2)"/>
-          <text x="206" y="61" class="svg-sm-val">46.0 s</text>
-          <rect x="132" y="66" width="72.4" height="11" rx="2" fill="var(--f3)"/>
-          <text x="209" y="75" class="svg-sm-val">48.3 s</text>
+            <!-- Opus 5.5 high -->
+            <text x="144" y="111" text-anchor="end" class="svg-label">Opus 5.5</text>
+            <text x="144" y="129" text-anchor="end" class="svg-sub">high (127.6 s)</text>
+            <rect x="156" y="88" width="76.8" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="241" y="99.5" class="svg-val">30.7 s</text>
+            <rect x="156" y="107" width="123.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="287" y="118.5" class="svg-val">49.2 s</text>
+            <rect x="156" y="126" width="119.3" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="283" y="137.5" class="svg-val">47.7 s</text>
 
-          <!-- Opus 5.5 high -->
-          <text x="124" y="111" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
-          <text x="124" y="124" text-anchor="end" class="svg-sm-sub">high (127.6 s)</text>
-          <rect x="132" y="94" width="46.1" height="11" rx="2" fill="var(--f1)"/>
-          <text x="183" y="103" class="svg-sm-val">30.7 s</text>
-          <rect x="132" y="108" width="73.7" height="11" rx="2" fill="var(--f2)"/>
-          <text x="211" y="117" class="svg-sm-val">49.2 s</text>
-          <rect x="132" y="122" width="71.6" height="11" rx="2" fill="var(--f3)"/>
-          <text x="209" y="131" class="svg-sm-val">47.7 s</text>
+            <!-- GPT-6.2 Sol high -->
+            <text x="144" y="185" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+            <text x="144" y="203" text-anchor="end" class="svg-sub">high (82.1 s)</text>
+            <rect x="156" y="162" width="76.3" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="240" y="173.5" class="svg-val">30.5 s</text>
+            <rect x="156" y="181" width="62.8" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="227" y="192.5" class="svg-val">25.1 s</text>
+            <rect x="156" y="200" width="66.3" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="230" y="211.5" class="svg-val">26.5 s</text>
 
-          <!-- GPT-6.2 Sol high -->
-          <text x="124" y="167" text-anchor="end" class="svg-sm-label">GPT-6.2 Sol</text>
-          <text x="124" y="180" text-anchor="end" class="svg-sm-sub">high (82.1 s)</text>
-          <rect x="132" y="150" width="45.8" height="11" rx="2" fill="var(--f1)"/>
-          <text x="183" y="159" class="svg-sm-val">30.5 s</text>
-          <rect x="132" y="164" width="37.6" height="11" rx="2" fill="var(--f2)"/>
-          <text x="175" y="173" class="svg-sm-val">25.1 s</text>
-          <rect x="132" y="178" width="39.8" height="11" rx="2" fill="var(--f3)"/>
-          <text x="177" y="187" class="svg-sm-val">26.5 s</text>
+            <!-- Gemini 4 Neon high -->
+            <text x="144" y="259" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+            <text x="144" y="277" text-anchor="end" class="svg-sub">high (283.0 s)</text>
+            <rect x="156" y="236" width="229.8" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="394" y="247.5" class="svg-val">91.9 s</text>
+            <rect x="156" y="255" width="300.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="464" y="266.5" class="svg-val">120.0 s</text>
+            <rect x="156" y="274" width="178.0" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="342" y="285.5" class="svg-val">71.2 s</text>
 
-          <!-- Gemini 4 Neon high -->
-          <text x="124" y="223" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
-          <text x="124" y="236" text-anchor="end" class="svg-sm-sub">high (283.0 s)</text>
-          <rect x="132" y="206" width="137.9" height="11" rx="2" fill="var(--f1)"/>
-          <text x="275" y="215" class="svg-sm-val">91.9 s</text>
-          <rect x="132" y="220" width="179.9" height="11" rx="2" fill="var(--f2)"/>
-          <text x="317" y="229" class="svg-sm-val">120.0 s</text>
-          <rect x="132" y="234" width="106.7" height="11" rx="2" fill="var(--f3)"/>
-          <text x="244" y="243" class="svg-sm-val">71.2 s</text>
+            <!-- Gemini 4 Neon xhigh -->
+            <text x="144" y="333" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+            <text x="144" y="351" text-anchor="end" class="svg-sub">xhigh (421.5 s)</text>
+            <rect x="156" y="310" width="337.8" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="502" y="321.5" class="svg-val">135.1 s</text>
+            <rect x="156" y="329" width="416.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="580" y="340.5" class="svg-val">166.4 s</text>
+            <rect x="156" y="348" width="300.0" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="464" y="359.5" class="svg-val">120.0 s</text>
 
-          <!-- Gemini 4 Neon xhigh -->
-          <text x="124" y="279" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
-          <text x="124" y="292" text-anchor="end" class="svg-sm-sub">xhigh (421.5 s)</text>
-          <rect x="132" y="262" width="202.7" height="11" rx="2" fill="var(--f1)"/>
-          <text x="340" y="271" class="svg-sm-val">135.1 s</text>
-          <rect x="132" y="276" width="249.6" height="11" rx="2" fill="var(--f2)"/>
-          <text x="387" y="285" class="svg-sm-val">166.4 s</text>
-          <rect x="132" y="290" width="180.0" height="11" rx="2" fill="var(--f3)"/>
-          <text x="317" y="299" class="svg-sm-val">120.0 s</text>
+            <!-- Qwen4 Q4 high -->
+            <text x="144" y="421" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+            <text x="144" y="439" text-anchor="end" class="svg-sub">high (96.0 s)</text>
+            <rect x="156" y="398" width="65.5" height="14" rx="2.5" fill="var(--f1)"/>
+            <text x="230" y="409.5" class="svg-val">26.2 s</text>
+            <rect x="156" y="417" width="79.0" height="14" rx="2.5" fill="var(--f2)"/>
+            <text x="243" y="428.5" class="svg-val">31.6 s</text>
+            <rect x="156" y="436" width="95.5" height="14" rx="2.5" fill="var(--f3)"/>
+            <text x="260" y="447.5" class="svg-val">38.2 s</text>
 
-          <!-- Qwen4 Q4 high -->
-          <text x="124" y="346" text-anchor="end" class="svg-sm-label-local">Qwen4 Q4</text>
-          <text x="124" y="359" text-anchor="end" class="svg-sm-sub">high (96.0 s)</text>
-          <rect x="132" y="329" width="39.3" height="11" rx="2" fill="var(--f1)"/>
-          <text x="176" y="338" class="svg-sm-val">26.2 s</text>
-          <rect x="132" y="343" width="47.4" height="11" rx="2" fill="var(--f2)"/>
-          <text x="184" y="352" class="svg-sm-val">31.6 s</text>
-          <rect x="132" y="357" width="57.3" height="11" rx="2" fill="var(--f3)"/>
-          <text x="194" y="366" class="svg-sm-val">38.2 s</text>
+            <!-- Baseline -->
+            <line x1="156" y1="6" x2="156" y2="470" stroke="var(--border-strong)" stroke-width="1.25"/>
 
-          <!-- X-axis labels -->
-          <text x="132" y="401" text-anchor="middle" class="svg-axis">0 s</text>
-          <text x="207" y="401" text-anchor="middle" class="svg-axis">50 s</text>
-          <text x="282" y="401" text-anchor="middle" class="svg-axis">100 s</text>
-          <text x="357" y="401" text-anchor="middle" class="svg-axis">150 s</text>
-          <text x="432" y="401" text-anchor="middle" class="svg-axis">200 s</text>
-        </svg>
+            <!-- X-axis labels -->
+            <text x="156" y="490" text-anchor="middle" class="svg-axis">0 s</text>
+            <text x="281" y="490" text-anchor="middle" class="svg-axis">50 s</text>
+            <text x="406" y="490" text-anchor="middle" class="svg-axis">100 s</text>
+            <text x="531" y="490" text-anchor="middle" class="svg-axis">150 s</text>
+            <text x="656" y="490" text-anchor="middle" class="svg-axis">200 s</text>
+          </svg>
+        </div>
       </div>
       <figcaption>Inside GitHub Copilot CLI, Qwen4 finished the 3-feature build job in 96.0 s, faster than Opus 5.5 default (123.8 s) and Opus 5.5 high (127.6 s).</figcaption>
     </figure>
@@ -1234,79 +1461,81 @@ figcaption {
       <p>Frontier runs are priced from the Copilot API's reported nano AI units, converted at $0.01 per AI unit (the GitHub AI credit list rate; this is a stated assumption). Qwen4 marginal cost is active model-work seconds multiplied by the live Azure Spot price of $1.031/hour. Tokens are free on your own GPU.</p>
     </section>
 
-    <figure class="wide">
+    <figure class="chart-card">
       <p class="fig-title">Total cost per run (USD, all four tasks)</p>
       <p class="fig-sub">Frontier models show API credit cost ($0.01/unit assumption). Qwen4 shows marginal Spot GPU time only.</p>
       <div class="legend">
         <span class="legend-item"><span class="swatch" style="background: var(--bar-min);"></span>Minimal harness (frontier)</span>
-        <span class="legend-item"><span class="swatch" style="background: var(--bar-cli);"></span>GitHub Copilot CLI (frontier)</span>
+        <span class="legend-item"><span class="swatch swatch-cli"></span>GitHub Copilot CLI (frontier)</span>
         <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span>Qwen4 marginal (minimal)</span>
-        <span class="legend-item"><span class="swatch" style="background: var(--accent-mid);"></span>Qwen4 marginal (Copilot CLI)</span>
+        <span class="legend-item"><span class="swatch swatch-accent-mid"></span>Qwen4 marginal (Copilot CLI)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 720 408" role="img" aria-label="Horizontal bar chart of total cost in USD for six model configurations across Minimal harness and GitHub Copilot CLI">
-        <!-- Gridlines: x0=176, scale=140 px/$ ($3.20 = 448px) -->
-        <line x1="176" y1="16" x2="176" y2="378" stroke="var(--border)" stroke-width="1"/>
-        <line x1="316" y1="16" x2="316" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="456" y1="16" x2="456" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="596" y1="16" x2="596" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-
+      <svg class="chart-svg" viewBox="0 0 760 424" role="img" aria-label="Horizontal bar chart of total cost in USD for six model configurations across Minimal harness and GitHub Copilot CLI">
         <!-- Qwen4 highlight band -->
-        <rect x="4" y="311" width="712" height="58" rx="6" fill="var(--accent-soft)"/>
-        <line x1="4" y1="303" x2="716" y2="303" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="6" y="321" width="748" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1"/>
+        <line x1="6" y1="312" x2="754" y2="312" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Gridlines: x0=156, scale=160 px/$ ($3.00 = 480px) -->
+        <line x1="316" y1="10" x2="316" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="476" y1="10" x2="476" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="636" y1="10" x2="636" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
 
         <!-- Row 1: Opus 5.5 default -->
-        <text x="166" y="39" text-anchor="end" class="svg-label">Opus 5.5</text>
-        <text x="166" y="54" text-anchor="end" class="svg-sub">default</text>
-        <rect x="176" y="24" width="59.3" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="241" y="36.5" class="svg-val">$0.42</text>
-        <rect x="176" y="44" width="142.6" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="325" y="56.5" class="svg-val">$1.02</text>
+        <text x="144" y="34" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="144" y="51" text-anchor="end" class="svg-sub">default</text>
+        <rect x="156" y="20" width="67.8" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="232" y="31.5" class="svg-val">$0.42</text>
+        <rect x="156" y="40" width="163.0" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="328" y="51.5" class="svg-val">$1.02</text>
 
         <!-- Row 2: Opus 5.5 high -->
-        <text x="166" y="95" text-anchor="end" class="svg-label">Opus 5.5</text>
-        <text x="166" y="110" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="80" width="59.5" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="241" y="92.5" class="svg-val">$0.42</text>
-        <rect x="176" y="100" width="160.1" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="342" y="112.5" class="svg-val">$1.14</text>
+        <text x="144" y="94" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="144" y="111" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="80" width="68.0" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="232" y="91.5" class="svg-val">$0.42</text>
+        <rect x="156" y="100" width="183.0" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="348" y="111.5" class="svg-val">$1.14</text>
 
         <!-- Row 3: GPT-6.2 Sol high -->
-        <text x="166" y="151" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
-        <text x="166" y="166" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="136" width="37.5" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="219" y="148.5" class="svg-val">$0.27</text>
-        <rect x="176" y="156" width="59.9" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="242" y="168.5" class="svg-val">$0.43</text>
+        <text x="144" y="154" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+        <text x="144" y="171" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="140" width="42.9" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="207" y="151.5" class="svg-val">$0.27</text>
+        <rect x="156" y="160" width="68.5" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="233" y="171.5" class="svg-val">$0.43</text>
 
         <!-- Row 4: Gemini 4 Neon high -->
-        <text x="166" y="207" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
-        <text x="166" y="222" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="192" width="205.7" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="388" y="204.5" class="svg-val">$1.47</text>
-        <rect x="176" y="212" width="288.1" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="470" y="224.5" class="svg-val">$2.06</text>
+        <text x="144" y="214" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="144" y="231" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="200" width="235.1" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="399" y="211.5" class="svg-val">$1.47</text>
+        <rect x="156" y="220" width="329.3" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="494" y="231.5" class="svg-val">$2.06</text>
 
         <!-- Row 5: Gemini 4 Neon xhigh -->
-        <text x="166" y="263" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
-        <text x="166" y="278" text-anchor="end" class="svg-sub">xhigh</text>
-        <rect x="176" y="248" width="318.7" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="501" y="260.5" class="svg-val">$2.28 <tspan class="svg-val-note">(0/9 hard)</tspan></text>
-        <rect x="176" y="268" width="433.0" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="615" y="280.5" class="svg-val">$3.09</text>
+        <text x="144" y="274" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="144" y="291" text-anchor="end" class="svg-sub">xhigh</text>
+        <rect x="156" y="260" width="364.2" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="528" y="271.5" class="svg-val">$2.28 <tspan class="svg-val-note">(0/9 hard)</tspan></text>
+        <rect x="156" y="280" width="494.9" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="659" y="291.5" class="svg-val">$3.09</text>
 
         <!-- Row 6: Qwen4 Q4 high -->
-        <text x="166" y="335" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
-        <text x="166" y="350" text-anchor="end" class="svg-sub">high (local)</text>
-        <rect x="176" y="321" width="19.5" height="16" rx="2" fill="var(--accent)"/>
-        <text x="202" y="333.5" class="svg-val-local">$0.14 <tspan class="svg-val-note">marginal</tspan></text>
-        <rect x="176" y="341" width="19.9" height="16" rx="2" fill="var(--accent-mid)"/>
-        <text x="202" y="353.5" class="svg-val-local">$0.14 <tspan class="svg-val-note">marginal</tspan></text>
+        <text x="144" y="348" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+        <text x="144" y="365" text-anchor="end" class="svg-sub">high (local)</text>
+        <rect x="156" y="334" width="22.3" height="14" rx="2.5" fill="var(--accent)"/>
+        <text x="187" y="345.5" class="svg-val-local">$0.14 <tspan class="svg-val-note">marginal</tspan></text>
+        <rect x="156" y="354" width="22.7" height="14" rx="2.5" fill="var(--accent-mid)" stroke="var(--accent-mid-stroke)" stroke-width="1.25"/>
+        <text x="187" y="365.5" class="svg-val-local">$0.14 <tspan class="svg-val-note">marginal</tspan></text>
+
+        <!-- Baseline -->
+        <line x1="156" y1="10" x2="156" y2="390" stroke="var(--border-strong)" stroke-width="1.25"/>
 
         <!-- X-axis labels -->
-        <text x="176" y="396" text-anchor="middle" class="svg-axis">$0</text>
-        <text x="316" y="396" text-anchor="middle" class="svg-axis">$1.00</text>
-        <text x="456" y="396" text-anchor="middle" class="svg-axis">$2.00</text>
-        <text x="596" y="396" text-anchor="middle" class="svg-axis">$3.00</text>
+        <text x="156" y="412" text-anchor="middle" class="svg-axis">$0</text>
+        <text x="316" y="412" text-anchor="middle" class="svg-axis">$1.00</text>
+        <text x="476" y="412" text-anchor="middle" class="svg-axis">$2.00</text>
+        <text x="636" y="412" text-anchor="middle" class="svg-axis">$3.00</text>
       </svg>
       <figcaption>In the minimal harness, Qwen4's marginal GPU cost ($0.14) is about a third of Opus 5.5 high ($0.42) and half of GPT-6.2 Sol high ($0.27). Inside Copilot CLI, it is about one-eighth of Opus 5.5 high ($1.14).</figcaption>
     </figure>
@@ -1317,12 +1546,12 @@ figcaption {
       <p>Azure does not bill active seconds. It bills VM uptime. Our A100 VM was up for about 57 minutes in total (05:11 to 05:47 and 05:51 to 06:12 UTC). That covered both Qwen4 runs plus model loading, waiting between tasks, and the restart.</p>
 
       <div class="stat-strip">
-        <div class="stat-box accent">
+        <div class="stat-box">
           <p class="stat-label">Qwen4 marginal cost (2 runs)</p>
           <p class="stat-value">$0.28</p>
           <p class="stat-sub">16.4 min active work at $1.031/hr Spot</p>
         </div>
-        <div class="stat-box">
+        <div class="stat-box accent">
           <p class="stat-label">Real VM bill (Spot, 57 min)</p>
           <p class="stat-value">$0.98</p>
           <p class="stat-sub">Covered both runs, loading, waiting, restart</p>
@@ -1349,85 +1578,87 @@ figcaption {
       </ul>
     </section>
 
-    <figure class="wide">
+    <figure class="chart-card">
       <p class="fig-title">Hard task (IntervalSet): tool calls per run</p>
       <p class="fig-sub">Qwen4 needed 5 to 9 times as many tool calls as Opus 5.5 and GPT-6.2 Sol.</p>
       <div class="legend">
         <span class="legend-item"><span class="swatch" style="background: var(--bar-min);"></span>Minimal harness (frontier)</span>
-        <span class="legend-item"><span class="swatch" style="background: var(--bar-cli);"></span>GitHub Copilot CLI (frontier)</span>
+        <span class="legend-item"><span class="swatch swatch-cli"></span>GitHub Copilot CLI (frontier)</span>
         <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span>Qwen4 local (minimal)</span>
-        <span class="legend-item"><span class="swatch" style="background: var(--accent-mid);"></span>Qwen4 local (Copilot CLI)</span>
+        <span class="legend-item"><span class="swatch swatch-accent-mid"></span>Qwen4 local (Copilot CLI)</span>
       </div>
-      <svg class="chart-svg" viewBox="0 0 720 408" role="img" aria-label="Horizontal bar chart of tool calls on the hard IntervalSet task across Minimal harness and GitHub Copilot CLI">
-        <!-- Gridlines: x0=176, scale=15 px/call (30 calls = 450px) -->
-        <line x1="176" y1="16" x2="176" y2="378" stroke="var(--border)" stroke-width="1"/>
-        <line x1="251" y1="16" x2="251" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="326" y1="16" x2="326" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="401" y1="16" x2="401" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="476" y1="16" x2="476" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="551" y1="16" x2="551" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-        <line x1="626" y1="16" x2="626" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
-
+      <svg class="chart-svg" viewBox="0 0 760 424" role="img" aria-label="Horizontal bar chart of tool calls on the hard IntervalSet task across Minimal harness and GitHub Copilot CLI">
         <!-- Qwen4 highlight band -->
-        <rect x="4" y="311" width="712" height="58" rx="6" fill="var(--accent-soft)"/>
-        <line x1="4" y1="303" x2="716" y2="303" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+        <rect x="6" y="321" width="748" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent-border)" stroke-width="1"/>
+        <line x1="6" y1="312" x2="754" y2="312" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Gridlines: x0=156, scale=16 px/call (30 calls = 480px) -->
+        <line x1="236" y1="10" x2="236" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="316" y1="10" x2="316" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="396" y1="10" x2="396" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="476" y1="10" x2="476" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="556" y1="10" x2="556" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="636" y1="10" x2="636" y2="390" stroke="var(--grid-line)" stroke-width="1"/>
 
         <!-- Row 1: Opus 5.5 default -->
-        <text x="166" y="39" text-anchor="end" class="svg-label">Opus 5.5</text>
-        <text x="166" y="54" text-anchor="end" class="svg-sub">default</text>
-        <rect x="176" y="24" width="45" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="227" y="36.5" class="svg-val">3</text>
-        <rect x="176" y="44" width="60" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="242" y="56.5" class="svg-val">4</text>
+        <text x="144" y="34" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="144" y="51" text-anchor="end" class="svg-sub">default</text>
+        <rect x="156" y="20" width="48" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="212" y="31.5" class="svg-val">3</text>
+        <rect x="156" y="40" width="64" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="229" y="51.5" class="svg-val">4</text>
 
         <!-- Row 2: Opus 5.5 high -->
-        <text x="166" y="95" text-anchor="end" class="svg-label">Opus 5.5</text>
-        <text x="166" y="110" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="80" width="45" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="227" y="92.5" class="svg-val">3</text>
-        <rect x="176" y="100" width="60" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="242" y="112.5" class="svg-val">4</text>
+        <text x="144" y="94" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="144" y="111" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="80" width="48" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="212" y="91.5" class="svg-val">3</text>
+        <rect x="156" y="100" width="64" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="229" y="111.5" class="svg-val">4</text>
 
         <!-- Row 3: GPT-6.2 Sol high -->
-        <text x="166" y="151" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
-        <text x="166" y="166" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="136" width="75" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="257" y="148.5" class="svg-val">5</text>
-        <rect x="176" y="156" width="90" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="272" y="168.5" class="svg-val">6</text>
+        <text x="144" y="154" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+        <text x="144" y="171" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="140" width="80" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="244" y="151.5" class="svg-val">5</text>
+        <rect x="156" y="160" width="96" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="261" y="171.5" class="svg-val">6</text>
 
         <!-- Row 4: Gemini 4 Neon high -->
-        <text x="166" y="207" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
-        <text x="166" y="222" text-anchor="end" class="svg-sub">high</text>
-        <rect x="176" y="192" width="120" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="302" y="204.5" class="svg-val">8</text>
-        <rect x="176" y="212" width="135" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="317" y="224.5" class="svg-val">9</text>
+        <text x="144" y="214" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="144" y="231" text-anchor="end" class="svg-sub">high</text>
+        <rect x="156" y="200" width="128" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="292" y="211.5" class="svg-val">8</text>
+        <rect x="156" y="220" width="144" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="309" y="231.5" class="svg-val">9</text>
 
         <!-- Row 5: Gemini 4 Neon xhigh -->
-        <text x="166" y="263" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
-        <text x="166" y="278" text-anchor="end" class="svg-sub">xhigh</text>
-        <rect x="176" y="248" width="30" height="16" rx="2" fill="var(--bar-min)"/>
-        <text x="212" y="260.5" class="svg-val">2 <tspan class="svg-val-note">(stopped at 32k token cap)</tspan></text>
-        <rect x="176" y="268" width="165" height="16" rx="2" fill="var(--bar-cli)"/>
-        <text x="347" y="280.5" class="svg-val">11</text>
+        <text x="144" y="274" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="144" y="291" text-anchor="end" class="svg-sub">xhigh</text>
+        <rect x="156" y="260" width="32" height="14" rx="2.5" fill="var(--bar-min)"/>
+        <text x="196" y="271.5" class="svg-val">2 <tspan class="svg-val-note">(stopped at 32k token cap)</tspan></text>
+        <rect x="156" y="280" width="176" height="14" rx="2.5" fill="var(--bar-cli)" stroke="var(--bar-cli-stroke)" stroke-width="1.25"/>
+        <text x="341" y="291.5" class="svg-val">11</text>
 
         <!-- Row 6: Qwen4 Q4 high -->
-        <text x="166" y="335" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
-        <text x="166" y="350" text-anchor="end" class="svg-sub">high (local)</text>
-        <rect x="176" y="321" width="405" height="16" rx="2" fill="var(--accent)"/>
-        <text x="587" y="333.5" class="svg-val-local">27 <tspan class="svg-val-note">(28 req)</tspan></text>
-        <rect x="176" y="341" width="375" height="16" rx="2" fill="var(--accent-mid)"/>
-        <text x="557" y="353.5" class="svg-val-local">25 <tspan class="svg-val-note">(22 req, 8/9)</tspan></text>
+        <text x="144" y="348" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+        <text x="144" y="365" text-anchor="end" class="svg-sub">high (local)</text>
+        <rect x="156" y="334" width="432" height="14" rx="2.5" fill="var(--accent)"/>
+        <text x="596" y="345.5" class="svg-val-local">27 <tspan class="svg-val-note">(28 req)</tspan></text>
+        <rect x="156" y="354" width="400" height="14" rx="2.5" fill="var(--accent-mid)" stroke="var(--accent-mid-stroke)" stroke-width="1.25"/>
+        <text x="564" y="365.5" class="svg-val-local">25 <tspan class="svg-val-note">(22 req, 8/9)</tspan></text>
+
+        <!-- Baseline -->
+        <line x1="156" y1="10" x2="156" y2="390" stroke="var(--border-strong)" stroke-width="1.25"/>
 
         <!-- X-axis labels -->
-        <text x="176" y="396" text-anchor="middle" class="svg-axis">0</text>
-        <text x="251" y="396" text-anchor="middle" class="svg-axis">5</text>
-        <text x="326" y="396" text-anchor="middle" class="svg-axis">10</text>
-        <text x="401" y="396" text-anchor="middle" class="svg-axis">15</text>
-        <text x="476" y="396" text-anchor="middle" class="svg-axis">20</text>
-        <text x="551" y="396" text-anchor="middle" class="svg-axis">25</text>
-        <text x="626" y="396" text-anchor="middle" class="svg-axis">30</text>
+        <text x="156" y="412" text-anchor="middle" class="svg-axis">0</text>
+        <text x="236" y="412" text-anchor="middle" class="svg-axis">5</text>
+        <text x="316" y="412" text-anchor="middle" class="svg-axis">10</text>
+        <text x="396" y="412" text-anchor="middle" class="svg-axis">15</text>
+        <text x="476" y="412" text-anchor="middle" class="svg-axis">20</text>
+        <text x="556" y="412" text-anchor="middle" class="svg-axis">25</text>
+        <text x="636" y="412" text-anchor="middle" class="svg-axis">30</text>
       </svg>
       <figcaption>Tool calls on the hard task. Request counts were 4 (minimal) and 5 (Copilot CLI) for both Opus 5.5 runs and GPT-6.2 Sol high, 9 for Gemini 4 Neon high, and 28 (minimal) / 22 (Copilot CLI) for Qwen4.</figcaption>
     </figure>
@@ -1494,6 +1725,12 @@ figcaption {
     <div class="footer-card"><p>If this article was useful to you and you want to support more writing like it, you can <a href="https://github.com/sponsors/idanshimon">sponsor my work on GitHub</a>. 100% goes to me, no platform fees.</p><p class="back"><a href="../">&larr; More writing at Beyond AI</a></p></div>
   </article>
 </main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>Beyond AI &middot; Anonymous reading stats via Microsoft Clarity.</p>
+  </div>
+</footer>
 
 <script>
 (function () {
