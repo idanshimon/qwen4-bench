@@ -1,0 +1,81 @@
+{
+  "model": "neon-high",
+  "label": "Gemini 4 Neon, reasoning effort high (GitHub Copilot API)",
+  "reasoning": "high: reasoning_effort=high",
+  "task": "fix",
+  "started": "2026-12-10T00:32:47.878328",
+  "turns": [
+    {
+      "id": "FIX",
+      "wall_s": 40.31,
+      "requests": 5,
+      "tool_calls": 6,
+      "hit_step_cap": false,
+      "final": "Fixed the bugs in `textutils.py`:\n\n- **`slugify`**: Changed `re.sub(r\"[^a-z0-9]\", \"-\", text)` to `re.sub(r\"[^a-z0-9]+\", \"-\", text)` so consecutive non-alphanumeric characters collapse into a single hyphen.\n- **`wrap`**: Appended the final `cur` line to `lines` after the loop if non-empty (and made the width check explicit as `len(cur) + 1 + len(word) <= width`).\n- **`parse_duration`**: Rejected matches where no duration groups matched (`not any(m.groups())`), so empty/whitespace-only inputs raise `ValueError`.\n\nRan `pytest -v`: all 6 tests in `test_textutils.py` pass.",
+      "req_log": [
+        {
+          "wall_s": 3.658,
+          "retries": 0,
+          "prompt_tokens": 325,
+          "completion_tokens": 86,
+          "cached_tokens": 0,
+          "reasoning_chars": 618,
+          "reasoning_tokens": 23,
+          "nano_aiu": 226500000,
+          "timings": null
+        },
+        {
+          "wall_s": 20.445,
+          "retries": 0,
+          "prompt_tokens": 1919,
+          "completion_tokens": 2157,
+          "cached_tokens": 0,
+          "reasoning_chars": 4104,
+          "reasoning_tokens": 1764,
+          "nano_aiu": 3811200000,
+          "timings": null
+        },
+        {
+          "wall_s": 3.728,
+          "retries": 0,
+          "prompt_tokens": 4116,
+          "completion_tokens": 45,
+          "cached_tokens": 0,
+          "reasoning_chars": 853,
+          "reasoning_tokens": 26,
+          "nano_aiu": 1302300000,
+          "timings": null
+        },
+        {
+          "wall_s": 6.543,
+          "retries": 0,
+          "prompt_tokens": 4445,
+          "completion_tokens": 297,
+          "cached_tokens": 2067,
+          "reasoning_chars": 673,
+          "reasoning_tokens": 28,
+          "nano_aiu": 1189905000,
+          "timings": null
+        },
+        {
+          "wall_s": 5.603,
+          "retries": 0,
+          "prompt_tokens": 4784,
+          "completion_tokens": 207,
+          "cached_tokens": 2396,
+          "reasoning_chars": 1334,
+          "reasoning_tokens": 33,
+          "nano_aiu": 1062840000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:33:28.188577",
+  "grade": {
+    "hidden_passed": 12,
+    "hidden_total": 12,
+    "failed": [],
+    "tests_untouched": true
+  }
+}

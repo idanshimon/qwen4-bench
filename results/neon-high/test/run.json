@@ -1,0 +1,117 @@
+{
+  "model": "neon-high",
+  "label": "Gemini 4 Neon, reasoning effort high (GitHub Copilot API)",
+  "reasoning": "high: reasoning_effort=high",
+  "task": "test",
+  "started": "2026-12-10T00:33:28.351506",
+  "turns": [
+    {
+      "id": "TEST",
+      "wall_s": 93.91,
+      "requests": 8,
+      "tool_calls": 7,
+      "hit_step_cap": false,
+      "final": "Created `test_money.py` without modifying `money.py` and verified all tests pass (`pytest`: 177 passed).\n\nCovered behaviors:\n- **`Money` basics (`TestMoneyBasics`)**: default `\"USD\"` currency, custom currencies, equality/hashing, and immutability (`FrozenInstanceError`).\n- **`Money.parse` (`TestParse`)**: integers, 1- and 2-decimal values, negative and zero forms (`-0`, `-0.00`, etc.), leading zeros, surrounding whitespace, large amounts, custom currencies, and `ValueError` for invalid inputs (>2 decimals, empty/whitespace, missing whole/fractional digits, `+` signs, commas, symbols, non-numeric strings).\n- **`Money.__add__` (`TestAdd`)**: positive/negative/zero additions, custom currencies, exact decimal addition without float drift (`0.10 + 0.20 == 0.30`), non-mutation of operands, and `ValueError` on currency mismatch (including zero amounts and case mismatch).\n- **`Money.allocate` (`TestAllocate`)**: exact splits, remainder distribution one cent at a time to earliest parts, single ratios, zero amounts, mixed zero/positive ratios, negative amounts, currency preservation, sum-equals-self invariant across amounts and ratios, and `ValueError` on empty, all-zero, or negative ratios.\n- **`Money.__str__` (`TestStr`)**: positive, sub-dollar zero-padded cents, zero, negative, large amounts, custom currencies, and round-trip consistency with `Money.parse`.",
+      "req_log": [
+        {
+          "wall_s": 3.795,
+          "retries": 0,
+          "prompt_tokens": 336,
+          "completion_tokens": 35,
+          "cached_tokens": 0,
+          "reasoning_chars": 809,
+          "reasoning_tokens": 14,
+          "nano_aiu": 153300000,
+          "timings": null
+        },
+        {
+          "wall_s": 4.847,
+          "retries": 0,
+          "prompt_tokens": 910,
+          "completion_tokens": 45,
+          "cached_tokens": 0,
+          "reasoning_chars": 975,
+          "reasoning_tokens": 18,
+          "nano_aiu": 340500000,
+          "timings": null
+        },
+        {
+          "wall_s": 56.404,
+          "retries": 0,
+          "prompt_tokens": 1103,
+          "completion_tokens": 6300,
+          "cached_tokens": 0,
+          "reasoning_chars": 8999,
+          "reasoning_tokens": 3059,
+          "nano_aiu": 9780900000,
+          "timings": null
+        },
+        {
+          "wall_s": 4.596,
+          "retries": 0,
+          "prompt_tokens": 7444,
+          "completion_tokens": 48,
+          "cached_tokens": 0,
+          "reasoning_chars": 790,
+          "reasoning_tokens": 29,
+          "nano_aiu": 2305200000,
+          "timings": null
+        },
+        {
+          "wall_s": 5.038,
+          "retries": 0,
+          "prompt_tokens": 9743,
+          "completion_tokens": 95,
+          "cached_tokens": 7445,
+          "reasoning_chars": 866,
+          "reasoning_tokens": 40,
+          "nano_aiu": 943575000,
+          "timings": null
+        },
+        {
+          "wall_s": 4.379,
+          "retries": 0,
+          "prompt_tokens": 9967,
+          "completion_tokens": 123,
+          "cached_tokens": 7694,
+          "reasoning_chars": 706,
+          "reasoning_tokens": 27,
+          "nano_aiu": 981810000,
+          "timings": null
+        },
+        {
+          "wall_s": 5.17,
+          "retries": 0,
+          "prompt_tokens": 10812,
+          "completion_tokens": 63,
+          "cached_tokens": 0,
+          "reasoning_chars": 1222,
+          "reasoning_tokens": 46,
+          "nano_aiu": 3338100000,
+          "timings": null
+        },
+        {
+          "wall_s": 7.633,
+          "retries": 0,
+          "prompt_tokens": 11032,
+          "completion_tokens": 355,
+          "cached_tokens": 8763,
+          "reasoning_chars": 533,
+          "reasoning_tokens": 15,
+          "nano_aiu": 1344645000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:35:02.265252",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 17,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

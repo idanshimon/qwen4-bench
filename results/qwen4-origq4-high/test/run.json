@@ -1,0 +1,176 @@
+{
+  "model": "qwen4-origq4-high",
+  "label": "Qwen4-35B-A3B Q4_K_M, original weights (ggml-org GGUF), llama.cpp on 1x A100 80GB spot",
+  "reasoning": "high: chat_template_kwargs.reasoning_effort=high (template supports off/low/high/xhigh; high is also its default)",
+  "task": "test",
+  "started": "2026-12-10T00:44:01.810995",
+  "turns": [
+    {
+      "id": "TEST",
+      "wall_s": 48.68,
+      "requests": 7,
+      "tool_calls": 6,
+      "hit_step_cap": false,
+      "final": "Done. Created `test_money.py` with 44 pytest tests covering all documented behaviour of `Money`, and all pass (money.py unmodified):\n\n- **`parse`** \u2014 1/2/no decimals, sign handling, zero, whitespace stripping, currency argument, leading zeros, and 11 parametrized invalid inputs (3+ decimals, `.5`, `1.`, empty, commas, `+`/`--` signs, exponents, etc.) all raising `ValueError`.\n- **`__add__`** \u2014 basic sums, negatives, additive identity, currency preservation, mismatch raising `ValueError`, and immutability of operands.\n- **`allocate`** \u2014 exact and uneven splits, remainder distribution to earliest parts, cyclic wrap (via negative amounts where floor division leaves a remainder \u2265 part count), single/zero ratios, a brute-force invariant check that parts always sum to the original across cents \u221250..50, currency preservation, and error cases (empty, all-zero, negative ratios).\n- **`__str__`** \u2014 formatting, two-decimal padding, whole amounts, zero, negative values, alternate currencies, and f-string interpolation.\n\nOne note: my first run had a single failure, which was a bug in my test (defaulting `Money(0)` to USD while adding to EUR correctly raises) \u2014 fixed and re-verified: **44 passed**.",
+      "req_log": [
+        {
+          "wall_s": 0.692,
+          "retries": 0,
+          "prompt_tokens": 439,
+          "completion_tokens": 27,
+          "cached_tokens": 370,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 370,
+            "prompt_n": 69,
+            "prompt_ms": 136.127,
+            "prompt_per_token_ms": 1.9728550724637683,
+            "prompt_per_second": 506.8796050746729,
+            "predicted_n": 27,
+            "predicted_ms": 247.436,
+            "predicted_per_token_ms": 9.516769230769231,
+            "predicted_per_second": 105.07767665174025
+          }
+        },
+        {
+          "wall_s": 23.19,
+          "retries": 0,
+          "prompt_tokens": 965,
+          "completion_tokens": 2394,
+          "cached_tokens": 465,
+          "reasoning_chars": 1227,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 465,
+            "prompt_n": 500,
+            "prompt_ms": 214.509,
+            "prompt_per_token_ms": 0.42901799999999995,
+            "prompt_per_second": 2330.9045308122268,
+            "predicted_n": 2394,
+            "predicted_ms": 22702.951,
+            "predicted_per_token_ms": 9.487234015879649,
+            "predicted_per_second": 105.40479957869793
+          }
+        },
+        {
+          "wall_s": 1.266,
+          "retries": 0,
+          "prompt_tokens": 2923,
+          "completion_tokens": 35,
+          "cached_tokens": 961,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 961,
+            "prompt_n": 1962,
+            "prompt_ms": 586.021,
+            "prompt_per_token_ms": 0.2986855249745158,
+            "prompt_per_second": 3348.0028872685452,
+            "predicted_n": 35,
+            "predicted_ms": 328.556,
+            "predicted_per_token_ms": 9.663411764705883,
+            "predicted_per_second": 103.48312007694274
+          }
+        },
+        {
+          "wall_s": 1.597,
+          "retries": 0,
+          "prompt_tokens": 3240,
+          "completion_tokens": 123,
+          "cached_tokens": 2957,
+          "reasoning_chars": 75,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 2957,
+            "prompt_n": 283,
+            "prompt_ms": 170.162,
+            "prompt_per_token_ms": 0.6012791519434629,
+            "prompt_per_second": 1663.1210258459585,
+            "predicted_n": 123,
+            "predicted_ms": 1177.075,
+            "predicted_per_token_ms": 9.648155737704919,
+            "predicted_per_second": 103.6467514814264
+          }
+        },
+        {
+          "wall_s": 17.463,
+          "retries": 0,
+          "prompt_tokens": 3382,
+          "completion_tokens": 1775,
+          "cached_tokens": 3236,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 3236,
+            "prompt_n": 146,
+            "prompt_ms": 157.236,
+            "prompt_per_token_ms": 1.076958904109589,
+            "prompt_per_second": 928.540537790328,
+            "predicted_n": 1775,
+            "predicted_ms": 16922.933,
+            "predicted_per_token_ms": 9.539421082299889,
+            "predicted_per_second": 104.82816424316044
+          }
+        },
+        {
+          "wall_s": 0.832,
+          "retries": 0,
+          "prompt_tokens": 5180,
+          "completion_tokens": 35,
+          "cached_tokens": 5156,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 5156,
+            "prompt_n": 24,
+            "prompt_ms": 108.812,
+            "prompt_per_token_ms": 4.533833333333333,
+            "prompt_per_second": 220.5639083924567,
+            "predicted_n": 35,
+            "predicted_ms": 329.538,
+            "predicted_per_token_ms": 9.692294117647059,
+            "predicted_per_second": 103.1747476770509
+          }
+        },
+        {
+          "wall_s": 3.308,
+          "retries": 0,
+          "prompt_tokens": 5258,
+          "completion_tokens": 297,
+          "cached_tokens": 5214,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 5214,
+            "prompt_n": 44,
+            "prompt_ms": 117.179,
+            "prompt_per_token_ms": 2.6631590909090908,
+            "prompt_per_second": 375.4939024910607,
+            "predicted_n": 297,
+            "predicted_ms": 2839.191,
+            "predicted_per_token_ms": 9.591861486486486,
+            "predicted_per_second": 104.25505011814987
+          }
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:44:50.495264",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 34,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

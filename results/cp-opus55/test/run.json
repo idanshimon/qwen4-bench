@@ -1,0 +1,45 @@
+{
+  "model": "cp-opus55",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "claude-opus-5.5",
+  "reasoning": "CLI default (flag not set)",
+  "byok": false,
+  "task": "test",
+  "started": "2026-12-10T00:43:35.146675",
+  "turns": [
+    {
+      "wall_s": 41.36,
+      "exit": 0,
+      "session_id": "46a9e6da-1edf-4c7a-84d5-6d4556990f37",
+      "usage": {
+        "premiumRequests": 15,
+        "totalApiDurationMs": 38201,
+        "sessionDurationMs": 40635,
+        "codeChanges": {
+          "linesAdded": 0,
+          "linesRemoved": 0,
+          "filesModified": []
+        }
+      },
+      "nano_aiu_session_total": 17406200000,
+      "premium_requests_session_total": 15,
+      "model_calls": 5,
+      "tool_calls": 4,
+      "final": "I wrote `test_money.py` and all of it passes: 171 tests pass, plus one test that is marked as expected to fail because it covers a bug in `money.py`. I didn't change `money.py`.\n\n**What the tests cover:**\n- **`parse`:** the examples from the docstring, zero and negative zero, one or two decimal places, leading zeros, surrounding whitespace, very large amounts and a custom currency. It also checks that bad input raises `ValueError`, including three or more decimals, `\"1.\"`, `\".5\"`, `\"+1\"`, thousands separators, currency symbols, scientific notation and empty strings.\n- **Adding:** same currency, negative and zero amounts, the currency is kept, the inputs aren't changed, `0.1 + 0.2` comes out exact, and mixing currencies raises `ValueError`.\n- **`allocate`:** several fixed examples where leftover cents go to the earliest parts. One test runs 88 amount and ratio combinations (including negative amounts and a zero ratio) and checks the parts always add back up to the original amount. It also checks that currency is kept and the ratios list isn't changed. Empty, all-zero or negative ratios raise `ValueError`.\n- **`__str__`:** zero padding (`0.01`, `0.10`), negatives (`-0.50`), large values, other currencies, and that the output parses back to the same amount.\n- **General behaviour:** the default currency is USD, equality and hashing work, and a `Money` value can't be changed after it's created.\n\n**Bug found:** `allocate` can hand a leftover cent to a part whose ratio is 0. For exa",
+      "events_file": "turn-1796881415146.jsonl",
+      "nano_aiu": 17406200000,
+      "id": "TEST"
+    }
+  ],
+  "finished": "2026-12-10T00:44:16.517161",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 23,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

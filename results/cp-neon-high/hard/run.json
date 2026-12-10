@@ -1,0 +1,45 @@
+{
+  "model": "cp-neon-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gemini-4-neon",
+  "reasoning": "high",
+  "byok": false,
+  "task": "hard",
+  "started": "2026-12-10T00:58:09.968372",
+  "turns": [
+    {
+      "wall_s": 466.86,
+      "exit": 0,
+      "session_id": "e6c30aa0-57d1-4914-b2d6-f68c5bc5b309",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 460441,
+        "sessionDurationMs": 466002,
+        "codeChanges": {
+          "linesAdded": 1370,
+          "linesRemoved": 0,
+          "filesModified": [
+            "<scratch>/cp-neon-high/hard/workspace/intervals.py",
+            "<scratch>/cp-neon-high/hard/workspace/test_intervals.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 103091520000,
+      "premium_requests_session_total": 1,
+      "model_calls": 9,
+      "tool_calls": 9,
+      "final": "Created `intervals.py` (stdlib only) and `test_intervals.py`.\n\n- **`intervals.py`**: Implements `IntervalSet` backed by a `bisect`-based B+ tree with split/join range deletion:\n  - `add(start, end)` / `remove(start, end)` / `x in s` run in O(log n) worst-case (merging overlapping/touching intervals, splitting on removal, ignoring `end <= start`).\n  - `len(s)` and `s.total()` are O(1); iterating yields sorted `(start, end)` tuples; `s == t` compares contents.\n  - `s | t`, `s & t`, and `s - t` return new `IntervalSet`s in O(n + m) without modifying operands.\n  - `s.gaps(lo, hi)` returns uncovered intervals in `[lo, hi)` in O(log n + k).\n- **`test_intervals.py`**: 31 pytest tests covering R1\u2013R8, edge cases, B+ tree invariant checks across multiple fanouts, randomized differential testing against `set`, and large-scale performance (`31 passed in 0.44s`).",
+      "events_file": "turn-1796882289968.jsonl",
+      "nano_aiu": 103091520000,
+      "id": "HARD"
+    }
+  ],
+  "finished": "2026-12-10T01:05:56.836427",
+  "grade": {
+    "hidden_passed": 9,
+    "hidden_total": 9,
+    "failed": [],
+    "own_tests_green": true
+  }
+}

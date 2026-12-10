@@ -1,0 +1,45 @@
+{
+  "model": "cp-opus55",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "claude-opus-5.5",
+  "reasoning": "CLI default (flag not set)",
+  "byok": false,
+  "task": "hard",
+  "started": "2026-12-10T00:46:35.261563",
+  "turns": [
+    {
+      "wall_s": 55.14,
+      "exit": 0,
+      "session_id": "3e032d48-5502-40c2-996e-f316ad718721",
+      "usage": {
+        "premiumRequests": 15,
+        "totalApiDurationMs": 52281,
+        "sessionDurationMs": 54440,
+        "codeChanges": {
+          "linesAdded": 434,
+          "linesRemoved": 0,
+          "filesModified": [
+            "<scratch>/cp-opus55/hard/workspace/intervals.py",
+            "<scratch>/cp-opus55/hard/workspace/test_intervals.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 22987080000,
+      "premium_requests_session_total": 15,
+      "model_calls": 5,
+      "tool_calls": 4,
+      "final": "I created `intervals.py` and `test_intervals.py`. All 91 tests pass.\n\n**How `IntervalSet` works:**\n- It stores the intervals as two sorted lists, one of start values and one of end values. Intervals never overlap or touch.\n- **Adding (R1):** `add` uses `bisect` on the ends to find the first interval it overlaps or touches, and on the starts to find the last. Those intervals are replaced with one merged interval.\n- **Removing (R2):** `remove` finds the overlapping intervals the same way and keeps only the parts that stick out on the left or right. This splits an interval when needed.\n- **Empty or inverted ranges (R3):** `add` and `remove` do nothing when `end <= start`.\n- **Membership, length and total (R4):** `x in s` is a single `bisect` lookup. `len(s)` is the number of intervals, and `total()` adds up their lengths.\n- **Iteration and equality (R5):** iterating gives `(start, end)` tuples in ascending order. `==` compares contents. Instances can't be hashed because they can change.\n- **Union, intersection, difference (R6):** `|`, `&` and `-` each walk both sets once and return a new `IntervalSet`, leaving the originals unchanged.\n- **Gaps (R7):** `gaps(lo, hi)` starts at the right place with `bisect` and walks only the intervals inside `[lo, hi)`. It returns an empty list when `hi <= lo`.\n\n**Speed (R8):** finding the right spot always uses `bisect` and costs O(log n). After that, `add` and `remove` replace only the intervals they touch. The one caveat is that Python still h",
+      "events_file": "turn-1796881595261.jsonl",
+      "nano_aiu": 22987080000,
+      "id": "HARD"
+    }
+  ],
+  "finished": "2026-12-10T00:47:30.408577",
+  "grade": {
+    "hidden_passed": 9,
+    "hidden_total": 9,
+    "failed": [],
+    "own_tests_green": true
+  }
+}

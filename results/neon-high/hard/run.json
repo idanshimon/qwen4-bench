@@ -1,0 +1,125 @@
+{
+  "model": "neon-high",
+  "label": "Gemini 4 Neon, reasoning effort high (GitHub Copilot API)",
+  "reasoning": "high: reasoning_effort=high",
+  "task": "hard",
+  "started": "2026-12-10T00:46:35.258120",
+  "turns": [
+    {
+      "id": "HARD",
+      "wall_s": 246.9,
+      "requests": 9,
+      "tool_calls": 8,
+      "hit_step_cap": false,
+      "final": "Created `intervals.py` (stdlib-only) and `test_intervals.py`:\n\n- **`intervals.py`**: Implements `IntervalSet` storing canonical sorted, disjoint, non-touching half-open integer intervals `[start, end)` in parallel `_starts`/`_ends` lists with a maintained `_total` count:\n  - `add(start, end)` & `remove(start, end)` use `bisect_left`/`bisect_right` to locate and update only affected intervals, merging overlapping/touching intervals on add, splitting/trimming on remove, and treating `end <= start` as a no-op.\n  - `__contains__` (`x in s`) performs O(log n) binary search (handling non-integer values safely), `__len__` returns interval count, `total()` returns covered integer count in O(1), `__iter__` yields ascending `(start, end)` tuples, and `__eq__` compares canonical contents.\n  - `__or__` (`|`), `__and__` (`&`), and `__sub__` (`-`) use linear two-pointer sweeps returning new `IntervalSet` instances without mutating operands.\n  - `gaps(lo, hi)` uses `bisect` to return uncovered `(start, end)` intervals inside `[lo, hi)`.\n- **`test_intervals.py`**: Covers construction, edge cases, half-open boundaries, empty/inverted ranges, set algebra & immutability, `gaps`, randomized oracle verification against Python `set[int]`, and 50,000-interval performance tests (`32 passed` in `pytest -v`).",
+      "req_log": [
+        {
+          "wall_s": 3.889,
+          "retries": 0,
+          "prompt_tokens": 561,
+          "completion_tokens": 32,
+          "cached_tokens": 0,
+          "reasoning_chars": 593,
+          "reasoning_tokens": 13,
+          "nano_aiu": 216300000,
+          "timings": null
+        },
+        {
+          "wall_s": 43.158,
+          "retries": 0,
+          "prompt_tokens": 689,
+          "completion_tokens": 4079,
+          "cached_tokens": 0,
+          "reasoning_chars": 13459,
+          "reasoning_tokens": 4016,
+          "nano_aiu": 6325200000,
+          "timings": null
+        },
+        {
+          "wall_s": 7.645,
+          "retries": 0,
+          "prompt_tokens": 4811,
+          "completion_tokens": 377,
+          "cached_tokens": 0,
+          "reasoning_chars": 3002,
+          "reasoning_tokens": 329,
+          "nano_aiu": 2008800000,
+          "timings": null
+        },
+        {
+          "wall_s": 49.56,
+          "retries": 0,
+          "prompt_tokens": 5228,
+          "completion_tokens": 5133,
+          "cached_tokens": 2762,
+          "reasoning_chars": 11546,
+          "reasoning_tokens": 4817,
+          "nano_aiu": 8480730000,
+          "timings": null
+        },
+        {
+          "wall_s": 53.894,
+          "retries": 0,
+          "prompt_tokens": 10429,
+          "completion_tokens": 6053,
+          "cached_tokens": 5229,
+          "reasoning_chars": 7499,
+          "reasoning_tokens": 3011,
+          "nano_aiu": 10717935000,
+          "timings": null
+        },
+        {
+          "wall_s": 66.979,
+          "retries": 0,
+          "prompt_tokens": 16521,
+          "completion_tokens": 7986,
+          "cached_tokens": 10430,
+          "reasoning_chars": 9095,
+          "reasoning_tokens": 1224,
+          "nano_aiu": 13962750000,
+          "timings": null
+        },
+        {
+          "wall_s": 6.153,
+          "retries": 0,
+          "prompt_tokens": 24549,
+          "completion_tokens": 26,
+          "cached_tokens": 16522,
+          "reasoning_chars": 560,
+          "reasoning_tokens": 7,
+          "nano_aiu": 2694930000,
+          "timings": null
+        },
+        {
+          "wall_s": 4.543,
+          "retries": 0,
+          "prompt_tokens": 25501,
+          "completion_tokens": 52,
+          "cached_tokens": 22500,
+          "reasoning_chars": 677,
+          "reasoning_tokens": 33,
+          "nano_aiu": 1315800000,
+          "timings": null
+        },
+        {
+          "wall_s": 10.226,
+          "retries": 0,
+          "prompt_tokens": 25754,
+          "completion_tokens": 672,
+          "cached_tokens": 23452,
+          "reasoning_chars": 3176,
+          "reasoning_tokens": 324,
+          "nano_aiu": 2050380000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:50:42.161501",
+  "grade": {
+    "hidden_passed": 9,
+    "hidden_total": 9,
+    "failed": [],
+    "own_tests_green": true
+  }
+}

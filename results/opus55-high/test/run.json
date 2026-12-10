@@ -1,0 +1,73 @@
+{
+  "model": "opus55-high",
+  "label": "Claude Opus 5.5, thinking budget 16k (GitHub Copilot API)",
+  "reasoning": "high: thinking_budget=16000 (Copilot extended-thinking param)",
+  "task": "test",
+  "started": "2026-12-10T00:28:17.105646",
+  "turns": [
+    {
+      "id": "TEST",
+      "wall_s": 23.05,
+      "requests": 4,
+      "tool_calls": 3,
+      "hit_step_cap": false,
+      "final": "I wrote `test_money.py`, and all 100 tests pass. I didn't change `money.py`.\n\n**What's covered:**\n- **`parse`:** whole numbers, one or two decimal places, negative amounts, `\"-0\"`, leading zeros, surrounding spaces, very large amounts and a non-default currency. It also checks that bad input raises `ValueError`: an empty string, three decimal places, `\"1.\"`, `\".5\"`, `\"+1\"`, commas, scientific notation, `$` and stray spaces.\n- **`add`:** positive, negative and zero amounts, keeping the currency, and the `ValueError` when currencies don't match. There's also a check that a Money value can't be modified after it's created.\n- **`allocate`:** the leftover cents go to the earliest parts first (for example, 100 split three ways gives 34/33/33). It also covers a single ratio, zero ratios, a zero amount, negative amounts, and keeping the currency. A grid of amounts and ratio lists confirms the parts always add up to the original. Empty, all-zero or negative ratios raise `ValueError`.\n- **`__str__`:** always two decimal places, a sign on negatives (including `-0.01`), zero, and other currencies. A round-trip test checks that parsing the printed text gives back the same value.\n\n**Possible bug in `allocate`:** leftover cents can go to a part whose ratio is 0. For example, `Money(1).allocate([0, 1])` gives `[1, 0]`, so the zero-weight part gets the cent. The docstring's wording (\"earliest parts\") technically allows this, but it's probably not what you'd want. I didn't write a test that lo",
+      "req_log": [
+        {
+          "wall_s": 0.934,
+          "retries": 0,
+          "prompt_tokens": 727,
+          "completion_tokens": 50,
+          "cached_tokens": 563,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 176860000,
+          "timings": null
+        },
+        {
+          "wall_s": 14.346,
+          "retries": 0,
+          "prompt_tokens": 1478,
+          "completion_tokens": 1808,
+          "cached_tokens": 563,
+          "reasoning_chars": 681,
+          "reasoning_tokens": null,
+          "nano_aiu": 4084560000,
+          "timings": null
+        },
+        {
+          "wall_s": 1.15,
+          "retries": 0,
+          "prompt_tokens": 3240,
+          "completion_tokens": 69,
+          "cached_tokens": 1476,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 1049320000,
+          "timings": null
+        },
+        {
+          "wall_s": 6.431,
+          "retries": 0,
+          "prompt_tokens": 3365,
+          "completion_tokens": 613,
+          "cached_tokens": 3238,
+          "reasoning_chars": 140,
+          "reasoning_tokens": null,
+          "nano_aiu": 1354060000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:28:40.152436",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 11,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

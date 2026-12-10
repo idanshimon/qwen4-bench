@@ -1,0 +1,354 @@
+{
+  "model": "qwen4-origq4-high",
+  "label": "Qwen4-35B-A3B Q4_K_M, original weights (ggml-org GGUF), llama.cpp on 1x A100 80GB spot",
+  "reasoning": "high: chat_template_kwargs.reasoning_effort=high (template supports off/low/high/xhigh; high is also its default)",
+  "task": "build",
+  "started": "2026-12-10T00:41:56.061830",
+  "turns": [
+    {
+      "id": "F1-core",
+      "wall_s": 25.39,
+      "requests": 5,
+      "tool_calls": 5,
+      "hit_step_cap": false,
+      "final": "All 9 tests pass. Summary:\n\n**`kvstore.py`** \u2014 `KVStore(path, clock=time.time)` implemented with stdlib only:\n- **R1**: `set(key, value)` accepts any JSON-serializable value; `get(key, default=None)`.\n- **R2**: `delete(key)` returns `True`/`False` based on whether the key existed.\n- **R3**: `keys(prefix=\"\")` returns a sorted list of keys with the given prefix.\n- **R4**: Every mutation flushes to the JSON file; a new `KVStore` on the same path sees the data; a missing file loads as an empty store. The file stores a `{\"_ts\": clock(), \"data\": {...}}` envelope, and the loader also tolerates a plain JSON dict for backward compatibility.\n- **R5**: Writes are atomic \u2014 `tempfile.mkstemp` in the same directory, `fsync`, then `os.replace`; on failure the temp file is cleaned up. The injected `clock` timestamps each write.\n\n**`test_kvstore.py`** \u2014 9 pytest tests covering get/set defaults, all JSON value types, delete semantics, sorted/prefixed keys, cross-instance persistence (including deletions), missing-file behavior, atomic write verification (monkeypatched `os.replace` spy confirming same-dir temp file and no leftovers), file contents validity, and that the injected clock is used. One loader bug (envelope vs. raw dict mismatch) was found and fixed during the run; final result: **9 passed**.",
+      "req_log": [
+        {
+          "wall_s": 0.863,
+          "retries": 0,
+          "prompt_tokens": 538,
+          "completion_tokens": 29,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 538,
+            "prompt_ms": 315.565,
+            "prompt_per_token_ms": 0.5865520446096654,
+            "prompt_per_second": 1704.8785511701233,
+            "predicted_n": 29,
+            "predicted_ms": 268.172,
+            "predicted_per_token_ms": 9.57757142857143,
+            "predicted_per_second": 104.4106021508584
+          }
+        },
+        {
+          "wall_s": 15.013,
+          "retries": 0,
+          "prompt_tokens": 655,
+          "completion_tokens": 1543,
+          "cached_tokens": 566,
+          "reasoning_chars": 136,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 566,
+            "prompt_n": 89,
+            "prompt_ms": 137.831,
+            "prompt_per_token_ms": 1.5486629213483145,
+            "prompt_per_second": 645.7183072022985,
+            "predicted_n": 1543,
+            "predicted_ms": 14601.101,
+            "predicted_per_token_ms": 9.46893709468223,
+            "predicted_per_second": 105.6084743198475
+          }
+        },
+        {
+          "wall_s": 1.317,
+          "retries": 0,
+          "prompt_tokens": 2212,
+          "completion_tokens": 45,
+          "cached_tokens": 651,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 651,
+            "prompt_n": 1561,
+            "prompt_ms": 573.614,
+            "prompt_per_token_ms": 0.3674657270980141,
+            "prompt_per_second": 2721.342226654161,
+            "predicted_n": 45,
+            "predicted_ms": 420.913,
+            "predicted_per_token_ms": 9.566204545454546,
+            "predicted_per_second": 104.53466630871462
+          }
+        },
+        {
+          "wall_s": 3.974,
+          "retries": 0,
+          "prompt_tokens": 2651,
+          "completion_tokens": 370,
+          "cached_tokens": 2256,
+          "reasoning_chars": 378,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 2256,
+            "prompt_n": 395,
+            "prompt_ms": 195.021,
+            "prompt_per_token_ms": 0.49372405063291136,
+            "prompt_per_second": 2025.4229031745301,
+            "predicted_n": 370,
+            "predicted_ms": 3514.722,
+            "predicted_per_token_ms": 9.5249918699187,
+            "predicted_per_second": 104.98696625223843
+          }
+        },
+        {
+          "wall_s": 3.802,
+          "retries": 0,
+          "prompt_tokens": 3188,
+          "completion_tokens": 335,
+          "cached_tokens": 2647,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 2647,
+            "prompt_n": 541,
+            "prompt_ms": 258.3,
+            "prompt_per_token_ms": 0.47744916820702404,
+            "prompt_per_second": 2094.4638017808747,
+            "predicted_n": 335,
+            "predicted_ms": 3198.508,
+            "predicted_per_token_ms": 9.576371257485029,
+            "predicted_per_second": 104.42368754431754
+          }
+        }
+      ]
+    },
+    {
+      "id": "F2-ttl",
+      "wall_s": 48.14,
+      "requests": 4,
+      "tool_calls": 3,
+      "hit_step_cap": false,
+      "final": "All 15 tests pass. Summary of the changes:\n\n**`kvstore.py`** \u2014 added TTL expiry:\n- **R6**: `set(key, value, ttl=None)` stores entries as `{\"v\": value, \"e\": expiry_or_None}`. `get`, `keys`, and `delete` treat expired keys (`clock() >= expiry`) as missing \u2014 `get` returns the default, `keys` skips them, `delete` returns `False`.\n- **R7**: All expiry comparisons use `self.clock()`; `time.time` is only the default constructor value and is never called directly elsewhere.\n- **R8**: `purge()` deletes expired entries from the in-memory dict, persists via the atomic `_flush()` (only when something was removed), and returns the number removed.\n\n**`test_kvstore.py`** \u2014 kept all 9 prior tests (one updated for the new on-disk entry format) and added 6 expiry tests using a controllable `FakeClock`:\n- TTL expiry for `get` (with default) while non-expiring keys survive.\n- Expired keys hidden from `keys()` and prefix filtering.\n- `delete` on an expired key returns `False`; re-setting a key starts a fresh TTL.\n- `purge()` returns the correct count and is a no-op returning 0 when nothing is expired.\n- Purged keys persist to disk (verified by rewinding the clock and reopening).\n- Expiry honors the injected clock, not real wall-clock time (fake clock advanced past a 3600s TTL that real time would never expire).\n\nFinal result: **15 passed**.",
+      "req_log": [
+        {
+          "wall_s": 22.213,
+          "retries": 0,
+          "prompt_tokens": 3624,
+          "completion_tokens": 1678,
+          "cached_tokens": 3522,
+          "reasoning_chars": 2983,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 3522,
+            "prompt_n": 102,
+            "prompt_ms": 182.819,
+            "prompt_per_token_ms": 1.792343137254902,
+            "prompt_per_second": 557.9288804774121,
+            "predicted_n": 1678,
+            "predicted_ms": 21635.743,
+            "predicted_per_token_ms": 12.901456768038162,
+            "predicted_per_second": 77.51062674390244
+          }
+        },
+        {
+          "wall_s": 20.349,
+          "retries": 0,
+          "prompt_tokens": 4566,
+          "completion_tokens": 2050,
+          "cached_tokens": 3620,
+          "reasoning_chars": 842,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 3620,
+            "prompt_n": 946,
+            "prompt_ms": 346.817,
+            "prompt_per_token_ms": 0.3666141649048626,
+            "prompt_per_second": 2727.6632921684923,
+            "predicted_n": 2050,
+            "predicted_ms": 19629.391,
+            "predicted_per_token_ms": 9.579985846754514,
+            "predicted_per_second": 104.38428782635182
+          }
+        },
+        {
+          "wall_s": 1.404,
+          "retries": 0,
+          "prompt_tokens": 6431,
+          "completion_tokens": 45,
+          "cached_tokens": 4562,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 4562,
+            "prompt_n": 1869,
+            "prompt_ms": 582.565,
+            "prompt_per_token_ms": 0.31169876939539864,
+            "prompt_per_second": 3208.225691553732,
+            "predicted_n": 45,
+            "predicted_ms": 425.8,
+            "predicted_per_token_ms": 9.677272727272728,
+            "predicted_per_second": 103.33489901362142
+          }
+        },
+        {
+          "wall_s": 3.959,
+          "retries": 0,
+          "prompt_tokens": 6942,
+          "completion_tokens": 353,
+          "cached_tokens": 6475,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 6475,
+            "prompt_n": 467,
+            "prompt_ms": 212.904,
+            "prompt_per_token_ms": 0.4558972162740899,
+            "prompt_per_second": 2193.476872205313,
+            "predicted_n": 353,
+            "predicted_ms": 3386.781,
+            "predicted_per_token_ms": 9.621536931818182,
+            "predicted_per_second": 103.93349909545377
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-cli",
+      "wall_s": 32.42,
+      "requests": 5,
+      "tool_calls": 4,
+      "hit_step_cap": false,
+      "final": "All 24 tests pass. Summary:\n\n**`kvstore.py`** \u2014 added the CLI:\n- **R9**: `main(argv=None)` uses `argparse` with a global `--db PATH` option (default `kv.json`) placed before the subcommand, plus `if __name__ == \"__main__\": raise SystemExit(main())`.\n- **R10**: `set KEY VALUE [--ttl N]` \u2014 VALUE goes through `_parse_value`, which tries `json.loads` first and falls back to the raw string; `set` prints nothing and returns 0. TTL is passed through to the store (so it uses the default `time.time` clock via the constructor).\n- **R11**: `get KEY` prints `json.dumps(value)` and returns 0; a sentinel-based missing check (so a stored literal `null` still returns 0) makes missing keys print nothing and return 1.\n- **R12**: `del KEY` returns 0/1 from `store.delete`; `keys [PREFIX]` prints one key per line and returns 0.\n\n**`test_kvstore.py`** \u2014 added 9 CLI tests: set/get round-trip with silent set, missing-key exit code 1, `null` value handling, JSON-vs-string value parsing, `--ttl` pass-through, `del` both paths, `keys` with/without prefix, default `kv.json` path, and an in-process `main()` test with `capsys`. One harness fix was needed: subprocess runs `python -m kvstore` from `tmp_path`, so the project dir is injected via `PYTHONPATH`.\n\nFinal result: **24 passed** (15 prior + 9 new).",
+      "req_log": [
+        {
+          "wall_s": 6.051,
+          "retries": 0,
+          "prompt_tokens": 7462,
+          "completion_tokens": 570,
+          "cached_tokens": 7294,
+          "reasoning_chars": 336,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 7294,
+            "prompt_n": 168,
+            "prompt_ms": 196.137,
+            "prompt_per_token_ms": 1.167482142857143,
+            "prompt_per_second": 856.5441502623166,
+            "predicted_n": 570,
+            "predicted_ms": 5482.942,
+            "predicted_per_token_ms": 9.63610193321617,
+            "predicted_per_second": 103.77640325212266
+          }
+        },
+        {
+          "wall_s": 3.294,
+          "retries": 0,
+          "prompt_tokens": 7970,
+          "completion_tokens": 280,
+          "cached_tokens": 7458,
+          "reasoning_chars": 280,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 7458,
+            "prompt_n": 512,
+            "prompt_ms": 234.423,
+            "prompt_per_token_ms": 0.457857421875,
+            "prompt_per_second": 2184.0860325138747,
+            "predicted_n": 280,
+            "predicted_ms": 2689.608,
+            "predicted_per_token_ms": 9.640172043010754,
+            "predicted_per_second": 103.73258854078364
+          }
+        },
+        {
+          "wall_s": 13.566,
+          "retries": 0,
+          "prompt_tokens": 8207,
+          "completion_tokens": 1353,
+          "cached_tokens": 7966,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 7966,
+            "prompt_n": 241,
+            "prompt_ms": 179.714,
+            "prompt_per_token_ms": 0.745701244813278,
+            "prompt_per_second": 1341.019620062989,
+            "predicted_n": 1353,
+            "predicted_ms": 13020.26,
+            "predicted_per_token_ms": 9.630369822485207,
+            "predicted_per_second": 103.83817220239841
+          }
+        },
+        {
+          "wall_s": 3.696,
+          "retries": 0,
+          "prompt_tokens": 10057,
+          "completion_tokens": 312,
+          "cached_tokens": 9559,
+          "reasoning_chars": 254,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 9559,
+            "prompt_n": 498,
+            "prompt_ms": 219.093,
+            "prompt_per_token_ms": 0.4399457831325301,
+            "prompt_per_second": 2273.007353041859,
+            "predicted_n": 312,
+            "predicted_ms": 3005.265,
+            "predicted_per_token_ms": 9.663231511254018,
+            "predicted_per_second": 103.48505040320904
+          }
+        },
+        {
+          "wall_s": 4.432,
+          "retries": 0,
+          "prompt_tokens": 10958,
+          "completion_tokens": 370,
+          "cached_tokens": 10053,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 10053,
+            "prompt_n": 905,
+            "prompt_ms": 347.51,
+            "prompt_per_token_ms": 0.3839889502762431,
+            "prompt_per_second": 2604.2416045581426,
+            "predicted_n": 370,
+            "predicted_ms": 3579.305,
+            "predicted_per_token_ms": 9.7000135501355,
+            "predicted_per_second": 103.09263949286245
+          }
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:43:42.017680",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "met": 12,
+    "total": 12,
+    "own_tests_green": true,
+    "own_tests_summary": "24 passed in 0.70s"
+  }
+}

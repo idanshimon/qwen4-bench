@@ -1,0 +1,62 @@
+{
+  "model": "neon-xhigh",
+  "label": "Gemini 4 Neon, reasoning effort xhigh (GitHub Copilot API)",
+  "reasoning": "xhigh: reasoning_effort=xhigh",
+  "task": "hard",
+  "started": "2026-12-10T00:58:09.962092",
+  "turns": [
+    {
+      "id": "HARD",
+      "wall_s": 321.42,
+      "requests": 3,
+      "tool_calls": 2,
+      "hit_step_cap": false,
+      "final": "",
+      "req_log": [
+        {
+          "wall_s": 4.404,
+          "retries": 0,
+          "prompt_tokens": 561,
+          "completion_tokens": 49,
+          "cached_tokens": 0,
+          "reasoning_chars": 763,
+          "reasoning_tokens": 23,
+          "nano_aiu": 241800000,
+          "timings": null
+        },
+        {
+          "wall_s": 44.983,
+          "retries": 0,
+          "prompt_tokens": 724,
+          "completion_tokens": 3552,
+          "cached_tokens": 0,
+          "reasoning_chars": 10537,
+          "reasoning_tokens": 3476,
+          "nano_aiu": 5545200000,
+          "timings": null
+        },
+        {
+          "wall_s": 271.875,
+          "retries": 0,
+          "prompt_tokens": 4345,
+          "completion_tokens": 32000,
+          "cached_tokens": 0,
+          "reasoning_chars": 14124,
+          "reasoning_tokens": 32000,
+          "nano_aiu": 49303500000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T01:03:31.381159",
+  "grade": {
+    "hidden_passed": 0,
+    "hidden_total": 9,
+    "failed": [
+      "<collection error: intervals.py missing or not importable>"
+    ],
+    "own_tests_green": false
+  },
+  "note": "Final request hit max_tokens=32000 with all 32000 tokens spent on reasoning; no file was written."
+}

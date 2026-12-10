@@ -1,0 +1,1022 @@
+{
+ "cp-gpt62sol-high": {
+  "harness": "github-copilot-cli",
+  "reasoning": "high",
+  "total_wall_s": 205.7,
+  "total_cost_usd": 0.4278,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 82.1,
+    "cost_usd": 0.1811,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "F1-core": {
+      "wall_s": 30.52,
+      "cost_usd": 0.0754,
+      "requests": 4,
+      "tool_calls": 4
+     },
+     "F2-ttl": {
+      "wall_s": 25.05,
+      "cost_usd": 0.0583,
+      "requests": 4,
+      "tool_calls": 5
+     },
+     "F3-cli": {
+      "wall_s": 26.53,
+      "cost_usd": 0.0474,
+      "requests": 5,
+      "tool_calls": 6
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 14.83,
+    "cost_usd": 0.059,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "FIX": {
+      "wall_s": 14.83,
+      "cost_usd": 0.059,
+      "requests": 5,
+      "tool_calls": 9
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 82.49,
+    "cost_usd": 0.1401,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "HARD": {
+      "wall_s": 82.49,
+      "cost_usd": 0.1401,
+      "requests": 5,
+      "tool_calls": 6
+     }
+    }
+   },
+   "test": {
+    "wall_s": 26.27,
+    "cost_usd": 0.0476,
+    "quality": 1.0,
+    "note": "8 tests, 9/9 mutants",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "TEST": {
+      "wall_s": 26.27,
+      "cost_usd": 0.0476,
+      "requests": 5,
+      "tool_calls": 6
+     }
+    }
+   }
+  }
+ },
+ "cp-neon-high": {
+  "harness": "github-copilot-cli",
+  "reasoning": "high",
+  "total_wall_s": 905.6,
+  "total_cost_usd": 2.0581,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 283.03,
+    "cost_usd": 0.6469,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "F1-core": {
+      "wall_s": 91.93,
+      "cost_usd": 0.228,
+      "requests": 5,
+      "tool_calls": 5
+     },
+     "F2-ttl": {
+      "wall_s": 119.95,
+      "cost_usd": 0.2497,
+      "requests": 3,
+      "tool_calls": 5
+     },
+     "F3-cli": {
+      "wall_s": 71.15,
+      "cost_usd": 0.1692,
+      "requests": 6,
+      "tool_calls": 9
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 67.22,
+    "cost_usd": 0.1498,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "FIX": {
+      "wall_s": 67.22,
+      "cost_usd": 0.1498,
+      "requests": 4,
+      "tool_calls": 5
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 466.86,
+    "cost_usd": 1.0309,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "HARD": {
+      "wall_s": 466.86,
+      "cost_usd": 1.0309,
+      "requests": 9,
+      "tool_calls": 9
+     }
+    }
+   },
+   "test": {
+    "wall_s": 88.51,
+    "cost_usd": 0.2305,
+    "quality": 1.0,
+    "note": "23 tests, 9/9 mutants",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "TEST": {
+      "wall_s": 88.51,
+      "cost_usd": 0.2305,
+      "requests": 6,
+      "tool_calls": 6
+     }
+    }
+   }
+  }
+ },
+ "cp-neon-xhigh": {
+  "harness": "github-copilot-cli",
+  "reasoning": "xhigh",
+  "total_wall_s": 1284.1,
+  "total_cost_usd": 3.0929,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 421.54,
+    "cost_usd": 1.0333,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "F1-core": {
+      "wall_s": 135.14,
+      "cost_usd": 0.3284,
+      "requests": 5,
+      "tool_calls": 6
+     },
+     "F2-ttl": {
+      "wall_s": 166.43,
+      "cost_usd": 0.3881,
+      "requests": 6,
+      "tool_calls": 6
+     },
+     "F3-cli": {
+      "wall_s": 119.97,
+      "cost_usd": 0.3168,
+      "requests": 9,
+      "tool_calls": 11
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 78.53,
+    "cost_usd": 0.2245,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "FIX": {
+      "wall_s": 78.53,
+      "cost_usd": 0.2245,
+      "requests": 5,
+      "tool_calls": 8
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 610.5,
+    "cost_usd": 1.4264,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "HARD": {
+      "wall_s": 610.5,
+      "cost_usd": 1.4264,
+      "requests": 9,
+      "tool_calls": 11
+     }
+    }
+   },
+   "test": {
+    "wall_s": 173.5,
+    "cost_usd": 0.4087,
+    "quality": 1.0,
+    "note": "20 tests, 9/9 mutants",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "TEST": {
+      "wall_s": 173.5,
+      "cost_usd": 0.4087,
+      "requests": 6,
+      "tool_calls": 6
+     }
+    }
+   }
+  }
+ },
+ "cp-opus55": {
+  "harness": "github-copilot-cli",
+  "reasoning": "CLI default (flag not set)",
+  "total_wall_s": 232.3,
+  "total_cost_usd": 1.0188,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 123.82,
+    "cost_usd": 0.5382,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "F1-core": {
+      "wall_s": 29.58,
+      "cost_usd": 0.1373,
+      "requests": 4,
+      "tool_calls": 5
+     },
+     "F2-ttl": {
+      "wall_s": 45.99,
+      "cost_usd": 0.2036,
+      "requests": 4,
+      "tool_calls": 4
+     },
+     "F3-cli": {
+      "wall_s": 48.25,
+      "cost_usd": 0.1973,
+      "requests": 7,
+      "tool_calls": 9
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 11.99,
+    "cost_usd": 0.0766,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "FIX": {
+      "wall_s": 11.99,
+      "cost_usd": 0.0766,
+      "requests": 3,
+      "tool_calls": 2
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 55.14,
+    "cost_usd": 0.2299,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "HARD": {
+      "wall_s": 55.14,
+      "cost_usd": 0.2299,
+      "requests": 5,
+      "tool_calls": 4
+     }
+    }
+   },
+   "test": {
+    "wall_s": 41.36,
+    "cost_usd": 0.1741,
+    "quality": 1.0,
+    "note": "23 tests, 9/9 mutants",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "TEST": {
+      "wall_s": 41.36,
+      "cost_usd": 0.1741,
+      "requests": 5,
+      "tool_calls": 4
+     }
+    }
+   }
+  }
+ },
+ "cp-opus55-high": {
+  "harness": "github-copilot-cli",
+  "reasoning": "high",
+  "total_wall_s": 271.1,
+  "total_cost_usd": 1.1433,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 127.59,
+    "cost_usd": 0.5437,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "F1-core": {
+      "wall_s": 30.71,
+      "cost_usd": 0.141,
+      "requests": 4,
+      "tool_calls": 4
+     },
+     "F2-ttl": {
+      "wall_s": 49.15,
+      "cost_usd": 0.2181,
+      "requests": 4,
+      "tool_calls": 4
+     },
+     "F3-cli": {
+      "wall_s": 47.73,
+      "cost_usd": 0.1846,
+      "requests": 6,
+      "tool_calls": 5
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 15.64,
+    "cost_usd": 0.0903,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "FIX": {
+      "wall_s": 15.64,
+      "cost_usd": 0.0903,
+      "requests": 4,
+      "tool_calls": 3
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 67.19,
+    "cost_usd": 0.2651,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "HARD": {
+      "wall_s": 67.19,
+      "cost_usd": 0.2651,
+      "requests": 5,
+      "tool_calls": 4
+     }
+    }
+   },
+   "test": {
+    "wall_s": 60.66,
+    "cost_usd": 0.2442,
+    "quality": 1.0,
+    "note": "32 tests, 9/9 mutants",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "TEST": {
+      "wall_s": 60.66,
+      "cost_usd": 0.2442,
+      "requests": 6,
+      "tool_calls": 5
+     }
+    }
+   }
+  }
+ },
+ "cp-qwen4-origq4-high": {
+  "harness": "github-copilot-cli",
+  "reasoning": "high",
+  "total_wall_s": 495.9,
+  "total_cost_usd": 0.142,
+  "mean_quality": 0.972,
+  "tasks": {
+   "build": {
+    "wall_s": 96.02,
+    "cost_usd": 0.0275,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "F1-core": {
+      "wall_s": 26.18,
+      "cost_usd": 0.0075,
+      "requests": 5,
+      "tool_calls": 4
+     },
+     "F2-ttl": {
+      "wall_s": 31.62,
+      "cost_usd": 0.0091,
+      "requests": 5,
+      "tool_calls": 4
+     },
+     "F3-cli": {
+      "wall_s": 38.22,
+      "cost_usd": 0.0109,
+      "requests": 12,
+      "tool_calls": 11
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 21.0,
+    "cost_usd": 0.006,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "FIX": {
+      "wall_s": 21.0,
+      "cost_usd": 0.006,
+      "requests": 5,
+      "tool_calls": 8
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 333.63,
+    "cost_usd": 0.0955,
+    "quality": 0.8888888888888888,
+    "note": "8/9 hidden, own tests green",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "HARD": {
+      "wall_s": 333.63,
+      "cost_usd": 0.0955,
+      "requests": 22,
+      "tool_calls": 25
+     }
+    }
+   },
+   "test": {
+    "wall_s": 45.23,
+    "cost_usd": 0.013,
+    "quality": 1.0,
+    "note": "22 tests, 9/9 mutants",
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "features": {
+     "TEST": {
+      "wall_s": 45.23,
+      "cost_usd": 0.013,
+      "requests": 7,
+      "tool_calls": 7
+     }
+    }
+   }
+  }
+ },
+ "gpt62sol-high": {
+  "harness": "bench.py (minimal loop)",
+  "reasoning": "high: reasoning.effort=high",
+  "total_wall_s": 166.2,
+  "total_cost_usd": 0.2678,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 68.93,
+    "cost_usd": 0.1112,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 64784,
+    "completion_tokens": 7371,
+    "features": {
+     "F1-core": {
+      "wall_s": 21.77,
+      "cost_usd": 0.0267,
+      "requests": 4,
+      "tool_calls": 4
+     },
+     "F2-ttl": {
+      "wall_s": 24.75,
+      "cost_usd": 0.0428,
+      "requests": 4,
+      "tool_calls": 5
+     },
+     "F3-cli": {
+      "wall_s": 22.41,
+      "cost_usd": 0.0417,
+      "requests": 4,
+      "tool_calls": 5
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 11.85,
+    "cost_usd": 0.0152,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 7660,
+    "completion_tokens": 752,
+    "features": {
+     "FIX": {
+      "wall_s": 11.85,
+      "cost_usd": 0.0152,
+      "requests": 6,
+      "tool_calls": 6
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 65.94,
+    "cost_usd": 0.1099,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 19644,
+    "completion_tokens": 8501,
+    "features": {
+     "HARD": {
+      "wall_s": 65.94,
+      "cost_usd": 0.1099,
+      "requests": 4,
+      "tool_calls": 5
+     }
+    }
+   },
+   "test": {
+    "wall_s": 19.51,
+    "cost_usd": 0.0315,
+    "quality": 1.0,
+    "note": "8 tests, 9/9 mutants",
+    "prompt_tokens": 7062,
+    "completion_tokens": 2130,
+    "features": {
+     "TEST": {
+      "wall_s": 19.51,
+      "cost_usd": 0.0315,
+      "requests": 4,
+      "tool_calls": 5
+     }
+    }
+   }
+  }
+ },
+ "neon-high": {
+  "harness": "bench.py (minimal loop)",
+  "reasoning": "high: reasoning_effort=high",
+  "total_wall_s": 725.9,
+  "total_cost_usd": 1.4693,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 344.73,
+    "cost_usd": 0.7238,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 397987,
+    "completion_tokens": 31796,
+    "features": {
+     "F1-core": {
+      "wall_s": 93.5,
+      "cost_usd": 0.155,
+      "requests": 7,
+      "tool_calls": 6
+     },
+     "F2-ttl": {
+      "wall_s": 125.32,
+      "cost_usd": 0.2671,
+      "requests": 6,
+      "tool_calls": 5
+     },
+     "F3-cli": {
+      "wall_s": 125.91,
+      "cost_usd": 0.3017,
+      "requests": 7,
+      "tool_calls": 6
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 40.31,
+    "cost_usd": 0.0759,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 15589,
+    "completion_tokens": 2792,
+    "features": {
+     "FIX": {
+      "wall_s": 40.31,
+      "cost_usd": 0.0759,
+      "requests": 5,
+      "tool_calls": 6
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 246.9,
+    "cost_usd": 0.4777,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 114043,
+    "completion_tokens": 24410,
+    "features": {
+     "HARD": {
+      "wall_s": 246.9,
+      "cost_usd": 0.4777,
+      "requests": 9,
+      "tool_calls": 8
+     }
+    }
+   },
+   "test": {
+    "wall_s": 93.91,
+    "cost_usd": 0.1919,
+    "quality": 1.0,
+    "note": "17 tests, 9/9 mutants",
+    "prompt_tokens": 51347,
+    "completion_tokens": 7064,
+    "features": {
+     "TEST": {
+      "wall_s": 93.91,
+      "cost_usd": 0.1919,
+      "requests": 8,
+      "tool_calls": 7
+     }
+    }
+   }
+  }
+ },
+ "neon-xhigh": {
+  "harness": "bench.py (minimal loop)",
+  "reasoning": "xhigh: reasoning_effort=xhigh",
+  "total_wall_s": 1149.0,
+  "total_cost_usd": 2.2767,
+  "mean_quality": 0.75,
+  "tasks": {
+   "build": {
+    "wall_s": 530.88,
+    "cost_usd": 1.1224,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 583147,
+    "completion_tokens": 53136,
+    "features": {
+     "F1-core": {
+      "wall_s": 153.32,
+      "cost_usd": 0.292,
+      "requests": 7,
+      "tool_calls": 6
+     },
+     "F2-ttl": {
+      "wall_s": 186.28,
+      "cost_usd": 0.4084,
+      "requests": 5,
+      "tool_calls": 4
+     },
+     "F3-cli": {
+      "wall_s": 191.28,
+      "cost_usd": 0.422,
+      "requests": 6,
+      "tool_calls": 5
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 78.53,
+    "cost_usd": 0.1582,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 37146,
+    "completion_tokens": 6610,
+    "features": {
+     "FIX": {
+      "wall_s": 78.53,
+      "cost_usd": 0.1582,
+      "requests": 7,
+      "tool_calls": 9
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 321.42,
+    "cost_usd": 0.5509,
+    "quality": 0.0,
+    "note": "0/9 hidden, own tests RED",
+    "prompt_tokens": 5630,
+    "completion_tokens": 35601,
+    "features": {
+     "HARD": {
+      "wall_s": 321.42,
+      "cost_usd": 0.5509,
+      "requests": 3,
+      "tool_calls": 2
+     }
+    }
+   },
+   "test": {
+    "wall_s": 218.15,
+    "cost_usd": 0.4452,
+    "quality": 1.0,
+    "note": "25 tests, 9/9 mutants",
+    "prompt_tokens": 160750,
+    "completion_tokens": 21018,
+    "features": {
+     "TEST": {
+      "wall_s": 218.15,
+      "cost_usd": 0.4452,
+      "requests": 10,
+      "tool_calls": 9
+     }
+    }
+   }
+  }
+ },
+ "opus55": {
+  "harness": "bench.py (minimal loop)",
+  "reasoning": "API default (no reasoning_effort / thinking param sent)",
+  "total_wall_s": 138.3,
+  "total_cost_usd": 0.4235,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 63.62,
+    "cost_usd": 0.2037,
+    "quality": 1.0,
+    "note": "12/12 req, own tests RED",
+    "prompt_tokens": 29227,
+    "completion_tokens": 7918,
+    "features": {
+     "F1-core": {
+      "wall_s": 24.46,
+      "cost_usd": 0.0759,
+      "requests": 4,
+      "tool_calls": 3
+     },
+     "F2-ttl": {
+      "wall_s": 21.58,
+      "cost_usd": 0.068,
+      "requests": 2,
+      "tool_calls": 1
+     },
+     "F3-cli": {
+      "wall_s": 17.58,
+      "cost_usd": 0.0598,
+      "requests": 2,
+      "tool_calls": 1
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 7.1,
+    "cost_usd": 0.0223,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 4755,
+    "completion_tokens": 651,
+    "features": {
+     "FIX": {
+      "wall_s": 7.1,
+      "cost_usd": 0.0223,
+      "requests": 3,
+      "tool_calls": 2
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 42.04,
+    "cost_usd": 0.1307,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 11038,
+    "completion_tokens": 5382,
+    "features": {
+     "HARD": {
+      "wall_s": 42.04,
+      "cost_usd": 0.1307,
+      "requests": 4,
+      "tool_calls": 3
+     }
+    }
+   },
+   "test": {
+    "wall_s": 25.58,
+    "cost_usd": 0.0668,
+    "quality": 1.0,
+    "note": "15 tests, 9/9 mutants",
+    "prompt_tokens": 8087,
+    "completion_tokens": 2642,
+    "features": {
+     "TEST": {
+      "wall_s": 25.58,
+      "cost_usd": 0.0668,
+      "requests": 4,
+      "tool_calls": 3
+     }
+    }
+   }
+  }
+ },
+ "opus55-high": {
+  "harness": "bench.py (minimal loop)",
+  "reasoning": "high: thinking_budget=16000 (Copilot extended-thinking param)",
+  "total_wall_s": 136.8,
+  "total_cost_usd": 0.4248,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 66.63,
+    "cost_usd": 0.2099,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 29670,
+    "completion_tokens": 8172,
+    "features": {
+     "F1-core": {
+      "wall_s": 26.52,
+      "cost_usd": 0.0797,
+      "requests": 4,
+      "tool_calls": 3
+     },
+     "F2-ttl": {
+      "wall_s": 21.16,
+      "cost_usd": 0.0663,
+      "requests": 2,
+      "tool_calls": 1
+     },
+     "F3-cli": {
+      "wall_s": 18.95,
+      "cost_usd": 0.0639,
+      "requests": 2,
+      "tool_calls": 1
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 7.46,
+    "cost_usd": 0.0234,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 4758,
+    "completion_tokens": 707,
+    "features": {
+     "FIX": {
+      "wall_s": 7.46,
+      "cost_usd": 0.0234,
+      "requests": 3,
+      "tool_calls": 2
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 39.7,
+    "cost_usd": 0.1249,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 10961,
+    "completion_tokens": 5113,
+    "features": {
+     "HARD": {
+      "wall_s": 39.7,
+      "cost_usd": 0.1249,
+      "requests": 4,
+      "tool_calls": 3
+     }
+    }
+   },
+   "test": {
+    "wall_s": 23.05,
+    "cost_usd": 0.0666,
+    "quality": 1.0,
+    "note": "11 tests, 9/9 mutants",
+    "prompt_tokens": 8810,
+    "completion_tokens": 2540,
+    "features": {
+     "TEST": {
+      "wall_s": 23.05,
+      "cost_usd": 0.0666,
+      "requests": 4,
+      "tool_calls": 3
+     }
+    }
+   }
+  }
+ },
+ "qwen4-origq4-high": {
+  "harness": "bench.py (minimal loop)",
+  "reasoning": "high: chat_template_kwargs.reasoning_effort=high (template supports off/low/high/xhigh; high is also its default)",
+  "total_wall_s": 485.4,
+  "total_cost_usd": 0.139,
+  "mean_quality": 1.0,
+  "tasks": {
+   "build": {
+    "wall_s": 105.95,
+    "cost_usd": 0.0304,
+    "quality": 1.0,
+    "note": "12/12 req, own tests green",
+    "prompt_tokens": 75461,
+    "completion_tokens": 9333,
+    "features": {
+     "F1-core": {
+      "wall_s": 25.39,
+      "cost_usd": 0.0073,
+      "requests": 5,
+      "tool_calls": 5
+     },
+     "F2-ttl": {
+      "wall_s": 48.14,
+      "cost_usd": 0.0138,
+      "requests": 4,
+      "tool_calls": 3
+     },
+     "F3-cli": {
+      "wall_s": 32.42,
+      "cost_usd": 0.0093,
+      "requests": 5,
+      "tool_calls": 4
+     }
+    }
+   },
+   "fix": {
+    "wall_s": 18.3,
+    "cost_usd": 0.0052,
+    "quality": 1.0,
+    "note": "12/12 hidden",
+    "prompt_tokens": 7481,
+    "completion_tokens": 1639,
+    "features": {
+     "FIX": {
+      "wall_s": 18.3,
+      "cost_usd": 0.0052,
+      "requests": 5,
+      "tool_calls": 4
+     }
+    }
+   },
+   "hard": {
+    "wall_s": 312.5,
+    "cost_usd": 0.0895,
+    "quality": 1.0,
+    "note": "9/9 hidden, own tests green",
+    "prompt_tokens": 337830,
+    "completion_tokens": 21541,
+    "features": {
+     "HARD": {
+      "wall_s": 312.5,
+      "cost_usd": 0.0895,
+      "requests": 28,
+      "tool_calls": 27
+     }
+    }
+   },
+   "test": {
+    "wall_s": 48.68,
+    "cost_usd": 0.0139,
+    "quality": 1.0,
+    "note": "34 tests, 9/9 mutants",
+    "prompt_tokens": 21387,
+    "completion_tokens": 4686,
+    "features": {
+     "TEST": {
+      "wall_s": 48.68,
+      "cost_usd": 0.0139,
+      "requests": 7,
+      "tool_calls": 6
+     }
+    }
+   }
+  }
+ }
+}

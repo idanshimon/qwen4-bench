@@ -1,0 +1,92 @@
+{
+  "model": "gpt62sol-high",
+  "label": "GPT-6.2 Sol, reasoning effort high (GitHub Copilot Responses API)",
+  "reasoning": "high: reasoning.effort=high",
+  "task": "fix",
+  "started": "2026-12-10T00:28:11.837966",
+  "turns": [
+    {
+      "id": "FIX",
+      "wall_s": 11.85,
+      "requests": 6,
+      "tool_calls": 6,
+      "hit_step_cap": false,
+      "final": "Fixed three bugs in `textutils.py`: `slugify` now collapses consecutive separators into one hyphen, `wrap` counts spaces toward the width and keeps the final line, and `parse_duration` rejects empty or whitespace-only input.\n\nThe tests and docstrings were unchanged. `python -m pytest -q`: **6 passed**.",
+      "req_log": [
+        {
+          "wall_s": 1.411,
+          "retries": 0,
+          "prompt_tokens": 218,
+          "completion_tokens": 53,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 96600000,
+          "timings": null
+        },
+        {
+          "wall_s": 1.181,
+          "retries": 0,
+          "prompt_tokens": 738,
+          "completion_tokens": 23,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 170600000,
+          "timings": null
+        },
+        {
+          "wall_s": 2.776,
+          "retries": 0,
+          "prompt_tokens": 1293,
+          "completion_tokens": 177,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 496950000,
+          "timings": null
+        },
+        {
+          "wall_s": 2.945,
+          "retries": 0,
+          "prompt_tokens": 1502,
+          "completion_tokens": 402,
+          "cached_tokens": 1227,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 479720000,
+          "timings": null
+        },
+        {
+          "wall_s": 1.272,
+          "retries": 0,
+          "prompt_tokens": 1925,
+          "completion_tokens": 23,
+          "cached_tokens": 1436,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 156310000,
+          "timings": null
+        },
+        {
+          "wall_s": 1.932,
+          "retries": 0,
+          "prompt_tokens": 1984,
+          "completion_tokens": 74,
+          "cached_tokens": 1859,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 120540000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:28:23.688668",
+  "grade": {
+    "hidden_passed": 12,
+    "hidden_total": 12,
+    "failed": [],
+    "tests_untouched": true
+  }
+}

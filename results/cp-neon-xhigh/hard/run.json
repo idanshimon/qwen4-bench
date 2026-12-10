@@ -1,0 +1,45 @@
+{
+  "model": "cp-neon-xhigh",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gemini-4-neon",
+  "reasoning": "xhigh",
+  "byok": false,
+  "task": "hard",
+  "started": "2026-12-10T00:58:09.968339",
+  "turns": [
+    {
+      "wall_s": 610.5,
+      "exit": 0,
+      "session_id": "34574d40-5a7c-40b8-993c-9f1c8c40dcfd",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 605154,
+        "sessionDurationMs": 609653,
+        "codeChanges": {
+          "linesAdded": 1736,
+          "linesRemoved": 2,
+          "filesModified": [
+            "<scratch>/cp-neon-xhigh/hard/workspace/intervals.py",
+            "<scratch>/cp-neon-xhigh/hard/workspace/test_intervals.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 142644030000,
+      "premium_requests_session_total": 1,
+      "model_calls": 9,
+      "tool_calls": 11,
+      "final": "Created `intervals.py` (stdlib-only) and `test_intervals.py`:\n\n- **`intervals.py`**: `IntervalSet` backed by a `bisect`-routed B+ tree with subtree counts/totals and split/join rebalancing:\n  - `add`/`remove` (R1\u2013R3): O(log n) worst-case (fast single-leaf path + O(log n) split/join), merging overlapping/touching ranges, splitting on removal, ignoring `end <= start`.\n  - Queries (R4\u2013R5, R7): O(log n) `x in s`, O(1) `len(s)` and `total()`, ascending `(start, end)` iteration, content-based `==`, O(log n + k) `gaps(lo, hi)`.\n  - Set ops (R6): O(n + m) `|`, `&`, `-` returning new `IntervalSet` instances without mutating operands.\n- **`test_intervals.py`**: 44 pytest tests covering R1\u2013R8, B+ tree invariants, differential fuzzing against a `set[int]` oracle, and 50k-interval scaling checks \u2014 all passing (`44 passed in 0.37s`).",
+      "events_file": "turn-1796882289968.jsonl",
+      "nano_aiu": 142644030000,
+      "id": "HARD"
+    }
+  ],
+  "finished": "2026-12-10T01:08:20.472573",
+  "grade": {
+    "hidden_passed": 9,
+    "hidden_total": 9,
+    "failed": [],
+    "own_tests_green": true
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "model": "cp-neon-xhigh",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gemini-4-neon",
+  "reasoning": "xhigh",
+  "byok": false,
+  "task": "build",
+  "started": "2026-12-10T00:41:18.172022",
+  "turns": [
+    {
+      "wall_s": 135.14,
+      "exit": 0,
+      "session_id": "08c4f54f-efb8-49b9-9a72-132577e5a070",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 132086,
+        "sessionDurationMs": 134210,
+        "codeChanges": {
+          "linesAdded": 364,
+          "linesRemoved": 0,
+          "filesModified": [
+            "<scratch>/cp-neon-xhigh/build/workspace/kvstore.py",
+            "<scratch>/cp-neon-xhigh/build/workspace/test_kvstore.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 32841735000,
+      "premium_requests_session_total": 1,
+      "model_calls": 5,
+      "tool_calls": 6,
+      "final": "Created `kvstore.py` (stdlib-only) and `test_kvstore.py`:\n\n- **`KVStore(path, clock=time.time)`** in `kvstore.py`:\n  - **R1**: `set(key, value)` validates/normalizes JSON-serializable values and `get(key, default=None)` returns isolated copies (preserving stored `None`/falsy values).\n  - **R2**: `delete(key)` removes existing keys, persists atomically, and returns `True`/`False`.\n  - **R3**: `keys(prefix=\"\")` returns a sorted list of matching keys.\n  - **R4**: Loads from the JSON file at `path` (missing file starts empty) and persists updates across instances.\n  - **R5**: Writes to a same-directory temp file via `tempfile.mkstemp`, flushes/fsyncs, and swaps via `os.replace`, cleaning up on failure.\n\nVerified with `pytest -v test_kvstore.py`: **28 passed**.",
+      "events_file": "turn-1796881278172.jsonl",
+      "nano_aiu": 32841735000,
+      "id": "F1-core"
+    },
+    {
+      "wall_s": 166.43,
+      "exit": 0,
+      "session_id": "08c4f54f-efb8-49b9-9a72-132577e5a070",
+      "usage": {
+        "premiumRequests": 2,
+        "totalApiDurationMs": 294795,
+        "sessionDurationMs": 299762,
+        "codeChanges": {
+          "linesAdded": 715,
+          "linesRemoved": 14,
+          "filesModified": [
+            "<scratch>/cp-neon-xhigh/build/workspace/kvstore.py",
+            "<scratch>/cp-neon-xhigh/build/workspace/test_kvstore.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 71650860000,
+      "premium_requests_session_total": 2,
+      "model_calls": 6,
+      "tool_calls": 6,
+      "final": "Added TTL expiry support to `kvstore.py` and extended `test_kvstore.py`:\n\n- **R6**: `set(key, value, ttl=None)` persists each entry as `{\"value\": ..., \"expires_at\": ...}` (computing `expires_at = self._clock() + ttl` when `ttl` is set). Expired keys (`now >= expires_at`) are treated as missing by `get`, `keys`, and `delete`.\n- **R7**: All expiry checks and computations exclusively call the injected `self._clock()` (never `time.time` directly).\n- **R8**: `purge()` physically removes expired keys, persists atomically via temp file + `os.replace`, and returns the number of removed keys.\n\nVerified with `pytest -v test_kvstore.py`: **43 passed**.",
+      "events_file": "turn-1796881413328.jsonl",
+      "nano_aiu": 38809125000,
+      "id": "F2-ttl"
+    },
+    {
+      "wall_s": 119.97,
+      "exit": 0,
+      "session_id": "08c4f54f-efb8-49b9-9a72-132577e5a070",
+      "usage": {
+        "premiumRequests": 3,
+        "totalApiDurationMs": 408816,
+        "sessionDurationMs": 419396,
+        "codeChanges": {
+          "linesAdded": 1028,
+          "linesRemoved": 17,
+          "filesModified": [
+            "<scratch>/cp-neon-xhigh/build/workspace/kvstore.py",
+            "<scratch>/cp-neon-xhigh/build/workspace/test_kvstore.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 103326510000,
+      "premium_requests_session_total": 3,
+      "model_calls": 9,
+      "tool_calls": 11,
+      "final": "Added the CLI (`main(argv=None) -> int` and `if __name__ == \"__main__\": raise SystemExit(main())`) to `kvstore.py` and extended `test_kvstore.py`:\n\n- **R9**: `--db PATH` option (default `kv.json`) accepted before the subcommand.\n- **R10**: `set KEY VALUE [--ttl N]` parses valid JSON values (falling back to storing raw strings), prints nothing, and returns `0`.\n- **R11**: `get KEY` prints the stored value as JSON and returns `0` (distinguishing stored `null` from missing keys); missing/expired keys print nothing and return `1`.\n- **R12**: `del KEY` returns `0` if deleted else `1`; `keys [PREFIX]` prints sorted matching keys one per line and returns `0`.\n\nVerified with `pytest -q test_kvstore.py`: **67 passed**.",
+      "events_file": "turn-1796881579756.jsonl",
+      "nano_aiu": 31675650000,
+      "id": "F3-cli"
+    }
+  ],
+  "finished": "2026-12-10T00:48:19.730974",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "met": 12,
+    "total": 12,
+    "own_tests_green": true,
+    "own_tests_summary": "67 passed in 0.40s"
+  }
+}

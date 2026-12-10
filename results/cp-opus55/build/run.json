@@ -1,0 +1,111 @@
+{
+  "model": "cp-opus55",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "claude-opus-5.5",
+  "reasoning": "CLI default (flag not set)",
+  "byok": false,
+  "task": "build",
+  "started": "2026-12-10T00:41:18.172044",
+  "turns": [
+    {
+      "wall_s": 29.58,
+      "exit": 0,
+      "session_id": "0ae43919-d85d-4e09-9e17-19c7f8994bee",
+      "usage": {
+        "premiumRequests": 15,
+        "totalApiDurationMs": 26214,
+        "sessionDurationMs": 28650,
+        "codeChanges": {
+          "linesAdded": 212,
+          "linesRemoved": 0,
+          "filesModified": [
+            "<scratch>/cp-opus55/build/workspace/test_kvstore.py",
+            "<scratch>/cp-opus55/build/workspace/kvstore.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 13729500000,
+      "premium_requests_session_total": 15,
+      "model_calls": 4,
+      "tool_calls": 5,
+      "final": "I created `kvstore.py` and `test_kvstore.py`, and all 12 tests pass.\n\n- **R1:** `set` rejects values that can't be saved as JSON and leaves the existing value unchanged. It stores its own copy, and `get` returns a copy, so changing those objects later doesn't change the stored data. `get(key, default)` returns the default only when the key is missing, so a key stored as `None` returns `None`.\n- **R2:** `delete` returns `True` if the key existed and `False` otherwise.\n- **R3:** `keys(prefix=\"\")` returns a sorted list of matching keys.\n- **R4:** Every change saves the JSON file right away, and a new `KVStore` on the same path sees the data. A missing file gives an empty store.\n- **R5:** Each save writes a temp file in the same directory, flushes it to disk, then uses `os.replace`. If a write fails, the temp file is deleted and the in-memory data goes back to what it was, so memory and the file stay the same.\n\nA few things to know:\n- **`clock`:** it's accepted and stored, but nothing uses it yet because none of the requirements needed it.\n- **Keys:** they must be strings, since JSON object keys are always strings. Any other key type raises a `TypeError`.\n- **Corrupt file:** if the file holds valid JSON that isn't an object, the store raises a `ValueError` instead of treating it as empty.\n\nThe tests also check that a failed write leaves the old file and no stray temp file behind.",
+      "events_file": "turn-1796881278172.jsonl",
+      "nano_aiu": 13729500000,
+      "id": "F1-core"
+    },
+    {
+      "wall_s": 45.99,
+      "exit": 0,
+      "session_id": "0ae43919-d85d-4e09-9e17-19c7f8994bee",
+      "usage": {
+        "premiumRequests": 30,
+        "totalApiDurationMs": 68515,
+        "sessionDurationMs": 73935,
+        "codeChanges": {
+          "linesAdded": 221,
+          "linesRemoved": 1,
+          "filesModified": [
+            "<scratch>/cp-opus55/build/workspace/test_kvstore.py",
+            "<scratch>/cp-opus55/build/workspace/kvstore.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 34092860000,
+      "premium_requests_session_total": 30,
+      "model_calls": 4,
+      "tool_calls": 4,
+      "final": "I added expiry to `kvstore.py` and extended the tests. All 27 tests pass.\n\n- **R6:** `set(key, value, ttl=None)` stores an expiry time of `clock() + ttl`. A key counts as expired from that exact moment, and `get`, `keys` and `delete` then treat it as missing (`delete` returns `False`).\n  - Calling `set` without a ttl removes any earlier expiry on that key.\n  - Calling `set` on an expired key brings it back with the new value.\n  - A ttl that is zero, negative or NaN raises `ValueError`. One that isn't a number (including `True`/`False`) raises `TypeError`.\n- **R7:** All expiry checks call `self.clock()`. One test replaces `time.time` with a function that fails if called, and runs every method to prove it's never used directly.\n- **R8:** `purge()` deletes expired keys from memory and the file, saves, and returns how many it removed. It doesn't write the file if nothing has expired. If the save fails, nothing is removed.\n\n**File format change:** expiry times have to survive a reload, so the file is now `{\"format\": \"kvstore/2\", \"data\": {...}, \"expires\": {...}}`. Files in the old flat `{key: value}` format still load. The catch is that an old file whose data happens to include a key `\"format\"` with the value `\"kvstore/2\"` would be misread as the new format.\n\n**Not purged automatically:** expired keys are hidden but stay in the file until `purge()` runs. `delete` on an expired key returns `False` and does not remove it.",
+      "events_file": "turn-1796881307755.jsonl",
+      "nano_aiu": 20363360000,
+      "id": "F2-ttl"
+    },
+    {
+      "wall_s": 48.25,
+      "exit": 0,
+      "session_id": "0ae43919-d85d-4e09-9e17-19c7f8994bee",
+      "usage": {
+        "premiumRequests": 45,
+        "totalApiDurationMs": 112143,
+        "sessionDurationMs": 122211,
+        "codeChanges": {
+          "linesAdded": 317,
+          "linesRemoved": 3,
+          "filesModified": [
+            "<scratch>/cp-opus55/build/workspace/test_kvstore.py",
+            "<scratch>/cp-opus55/build/workspace/kvstore.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 53818680000,
+      "premium_requests_session_total": 45,
+      "model_calls": 7,
+      "tool_calls": 9,
+      "final": "I added the CLI to `kvstore.py` (`main(argv=None) -> int` plus the `if __name__ == \"__main__\"` line), and all 36 tests pass.\n\n- **R9:** `--db PATH` goes before the subcommand and defaults to `kv.json`.\n- **R10:** `set KEY VALUE [--ttl N]` reads VALUE as JSON when it's valid, so `42`, `[1,2]` and `null` are stored as JSON values. Anything else, like `hello world`, is stored as a string. It prints nothing and returns 0.\n- **R11:** `get KEY` prints the value as JSON and returns 0. A missing or expired key prints nothing and returns 1. A key stored as `null` still counts as found: it prints `null` and returns 0.\n- **R12:** `del KEY` returns 0 if it deleted the key and 1 otherwise. `keys [PREFIX]` prints one key per line, sorted.\n\n**Bad input:** an invalid `--ttl` (negative, zero or not a number), an unknown subcommand or a missing subcommand prints a usage message and exits with code 2.\n\n**Tests:** the new tests cover each subcommand and its exit codes, JSON versus string values, expiry through the CLI using a fake clock, the default `kv.json` path, and running `kvstore.py` as a script in a subprocess.",
+      "events_file": "turn-1796881353760.jsonl",
+      "nano_aiu": 19725820000,
+      "id": "F3-cli"
+    }
+  ],
+  "finished": "2026-12-10T00:43:22.016552",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "met": 12,
+    "total": 12,
+    "own_tests_green": true,
+    "own_tests_summary": "36 passed in 0.22s"
+  }
+}

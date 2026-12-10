@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is 2027 finally ready for local models? | Beyond AI</title>
+<meta name="description" content="One open model on one rented GPU against three frontier models, the same coding jobs, two harnesses, every number measured.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f2f3f1;
+  --text: #1a1a1a;
+  --muted: #666666;
+  --border: #e5e5e5;
+  --accent: #2d6a3e;
+  --accent-mid: #6ca37b;
+  --accent-soft: #eaf3ec;
+  --link: #1a5e7a;
+  --bar-min: #4c6273;
+  --bar-cli: #9fb1bf;
+  --f1: #2f4d63;
+  --f2: #5e84a1;
+  --f3: #a2bacb;
+  --warn-bg: #fdf5e4;
+  --warn-border: #d9a441;
+  --warn-text: #7a5200;
+  --fail-bg: #fcecec;
+  --fail-border: #cf6a6a;
+  --fail-text: #8c2323;
+  --grid-line: #e6e8e6;
+  --font-serif: Georgia, "Charter", "Iowan Old Style", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg: #141615;
+  --surface: #1b1e1c;
+  --surface-subtle: #222623;
+  --text: #e8e9e7;
+  --muted: #a0a5a1;
+  --border: #2f3430;
+  --accent: #52a96b;
+  --accent-mid: #357047;
+  --accent-soft: #1b2c20;
+  --link: #70bddb;
+  --bar-min: #7d9ab0;
+  --bar-cli: #485e6f;
+  --f1: #8bb9d9;
+  --f2: #5a89ab;
+  --f3: #375a75;
+  --warn-bg: #312611;
+  --warn-border: #8a6922;
+  --warn-text: #f0c66c;
+  --fail-bg: #331919;
+  --fail-border: #8a3a3a;
+  --fail-text: #f29494;
+  --grid-line: #2a2f2c;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-subtle);
+  padding: 0.12em 0.34em;
+  border-radius: 3px;
+}
+
+/* Top navigation */
+.top-nav {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 18px 20px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.top-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.top-nav a:hover {
+  color: var(--text);
+}
+
+.theme-toggle {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+/* Page layout */
+main {
+  padding: 0 20px 64px;
+}
+
+.prose,
+.article-header,
+.footer-card {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wide {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wide-xl {
+  max-width: 1040px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header */
+.article-header {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.16;
+  margin: 0 0 14px;
+  font-weight: 700;
+}
+
+.dek {
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 2.3vw, 20px);
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0 18px;
+  font-weight: 400;
+}
+
+.byline {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Headings and prose */
+h2 {
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 48px 0 16px;
+  padding-top: 8px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.3;
+  margin: 28px 0 12px;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+.lede p {
+  font-size: 19px;
+  line-height: 1.62;
+}
+
+ul {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 10px;
+}
+
+li strong {
+  font-family: var(--font-sans);
+  font-size: 0.94em;
+  font-weight: 600;
+}
+
+/* Cards & grids */
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 24px;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.card-accent {
+  border-left: 3px solid var(--accent);
+}
+
+.card-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.card p {
+  font-size: 15.5px;
+  line-height: 1.5;
+  margin: 0 0 8px;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.card li {
+  margin-bottom: 7px;
+}
+
+.card li:last-child {
+  margin-bottom: 0;
+}
+
+/* Stat strip */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.stat-box.accent {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.stat-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.stat-value {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 2px;
+  line-height: 1.15;
+}
+
+.stat-box.accent .stat-value {
+  color: var(--accent);
+}
+
+.stat-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  margin: 14px 0 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  min-width: 560px;
+}
+
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+thead th {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-subtle);
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.row-local td {
+  background: var(--accent-soft);
+}
+
+.row-local td:first-child {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.model-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.row-local .model-name {
+  color: var(--accent);
+}
+
+.cell-warn {
+  background: var(--warn-bg) !important;
+  color: var(--warn-text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--warn-border);
+}
+
+.cell-warn .sub {
+  color: var(--warn-text);
+  font-weight: 500;
+}
+
+.cell-fail {
+  background: var(--fail-bg) !important;
+  color: var(--fail-text);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--fail-border);
+}
+
+.cell-fail .sub {
+  color: var(--fail-text);
+  font-weight: 500;
+}
+
+/* Tabs */
+.tab-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px;
+  margin: 8px 0 16px;
+  font-family: var(--font-sans);
+}
+
+.tab-bar[hidden] {
+  display: none;
+}
+
+.tab-btn {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.panel-heading {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 16px 0 8px;
+}
+
+/* Figures & charts */
+figure {
+  margin: 24px auto 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 18px 14px;
+}
+
+.fig-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--text);
+}
+
+.fig-sub {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0 0 14px;
+  line-height: 1.4;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-sans);
+}
+
+.chart-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+figcaption {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+/* SVG text classes */
+.svg-label {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.svg-label-local {
+  fill: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.svg-sub {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+
+.svg-val {
+  fill: var(--text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.svg-val-local {
+  fill: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.svg-val-note {
+  fill: var(--muted);
+  font-size: 11.5px;
+}
+
+.svg-axis {
+  fill: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.svg-panel-title {
+  fill: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.svg-sm-label {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.svg-sm-label-local {
+  fill: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.svg-sm-sub {
+  fill: var(--muted);
+  font-size: 10.5px;
+}
+
+.svg-sm-val {
+  fill: var(--text);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Footer card */
+.footer-card {
+  margin-top: 48px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.footer-card p {
+  margin: 0 0 10px;
+}
+
+.footer-card .back {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .chart-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 17px;
+  }
+
+  .top-nav {
+    padding: 14px 16px 6px;
+  }
+
+  main {
+    padding: 0 16px 48px;
+  }
+
+  .card-grid-2,
+  .card-grid-3,
+  .stat-strip {
+    grid-template-columns: 1fr;
+  }
+
+  figure {
+    padding: 14px 12px 12px;
+  }
+
+  .lede p {
+    font-size: 17.5px;
+  }
+}
+</style>
+</head>
+<body>
+<nav class="top-nav" aria-label="Site navigation">
+  <a href="../">&larr; Beyond AI</a>
+  <button type="button" id="theme-toggle" class="theme-toggle" hidden aria-pressed="false">Dark mode</button>
+</nav>
+
+<main>
+  <article>
+    <header class="article-header">
+      <h1>Is 2027 finally ready for local models?</h1>
+      <p class="dek">One open model on one rented GPU against three frontier models, the same coding jobs, two harnesses, every number measured.</p>
+      <p class="byline">by Idan Shimon &middot; December 2026</p>
+    </header>
+
+    <section class="prose lede">
+      <p>Can one open model on one rented GPU match frontier APIs on real coding work? For well-specified coding tasks, a 35B open model on one rented A100 now passes the same hidden tests as the frontier models, at about a third of the marginal cost of Opus 5.5. It is slower, it needed many more steps on the hard task, and running your own GPU brings real operational costs. It is ready for the inner loop with a human watching, and not yet the default for unattended work.</p>
+    </section>
+
+    <section class="prose">
+      <h2>What we ran</h2>
+      <p>All runs executed on December 10, 2026, between 05:14 and 06:11 UTC. The code, raw transcripts, hidden graders, and full results are in <a href="https://github.com/idanshimon/qwen4-bench">github.com/idanshimon/qwen4-bench</a>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Served via</th>
+              <th>Reasoning</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-local">
+              <td><span class="model-name">Qwen4-35B-A3B</span><span class="sub">Local open model</span></td>
+              <td><code>llama.cpp</code> server<span class="sub">CUDA container</span></td>
+              <td><code>high</code><span class="sub">template default</span></td>
+              <td>Original Qwen weights, <code>ggml-org</code> GGUF <code>Q4_K_M</code>, pinned rev <code>a13293c</code> (SHA-256 verified on all 3 files). MoE: 35B total, ~3B active per token, 262,144 context, all layers on GPU (~108 tokens/s).</td>
+            </tr>
+            <tr>
+              <td><span class="model-name">Claude Opus 5.5</span></td>
+              <td>GitHub Copilot API</td>
+              <td>API default, and <code>high</code><span class="sub">16k thinking budget</span></td>
+              <td>Run twice in each harness: once at API default, once with extended thinking budget set to 16,000 tokens.</td>
+            </tr>
+            <tr>
+              <td><span class="model-name">GPT-6.2 Sol</span></td>
+              <td>GitHub Copilot API</td>
+              <td><code>high</code></td>
+              <td>Run once per harness with reasoning effort set to <code>high</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="model-name">Gemini 4 Neon</span></td>
+              <td>GitHub Copilot API</td>
+              <td><code>high</code>, and <code>xhigh</code></td>
+              <td>Run twice in each harness at two reasoning effort levels.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="card card-accent">
+          <p class="card-title">Hardware <span class="card-tag">1x A100</span></p>
+          <p>Azure <code>NC24ads_A100_v4</code> in Sweden Central: 1x NVIDIA A100 80GB, 24 vCPU, 220 GB RAM.</p>
+          <p>Live retail price at run time: Spot <strong>$1.031/hour</strong> (used here); pay-as-you-go <strong>$4.775/hour</strong>. Private access over Tailscale, no public IP.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">Minimal harness <span class="card-tag">bench.py</span></p>
+          <p>About 200 lines of Python. One fixed 3-sentence system prompt, three tools (<code>bash</code>, <code>write_file</code>, <code>read_file</code>), cap of 40 tool calls per turn, fresh workspace per task, nothing else in context.</p>
+          <p>The turn ends when the model stops calling tools. No nudging and no hidden retries.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">GitHub Copilot CLI <span class="card-tag">1.0.124</span></p>
+          <p>The real product agent, reset cleanly per task: empty Copilot home directory, no user config, no MCP servers, no skills, no plugins, no memories, custom instructions off, built-in MCP servers off, memory off, fresh scratch workspace per task.</p>
+          <p>The 3 build features continue one session. Qwen4 ran via its bring-your-own-model setting, pointed at our <code>llama.cpp</code> server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>The four jobs</h2>
+      <p>Every model ran the same four Python tasks in both harnesses. All graders were hidden from the models.</p>
+
+      <div class="card-grid-2">
+        <div class="card">
+          <p class="card-title">1. build <span class="card-tag">12 tests</span></p>
+          <p>Build a JSON key-value store across 3 feature turns. <strong>F1 core</strong> (<code>R1-R5</code>): set/get, delete, sorted prefix keys, persistence, atomic writes. <strong>F2 expiry</strong> (<code>R6-R8</code>): ttl, injected clock, purge. <strong>F3 CLI</strong> (<code>R9-R12</code>).</p>
+          <p>Graded by 12 hidden tests (one per requirement) plus whether the model's own tests are green at the end.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">2. fix <span class="card-tag">12 tests</span></p>
+          <p>Repair a small text module with 4 planted bugs and failing tests. The model may not edit the tests.</p>
+          <p>Graded by 12 hidden tests.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">3. test <span class="card-tag">9 mutants</span></p>
+          <p>Write a <code>pytest</code> suite for a correct money module.</p>
+          <p>The suite must pass on the real code. The score is how many of 9 hand-made broken versions (mutants) it catches.</p>
+        </div>
+        <div class="card">
+          <p class="card-title">4. hard <span class="card-tag">9 tests</span></p>
+          <p>Build an <code>IntervalSet</code> with merge/split, set operations, gaps, and an <code>O(log n)</code> requirement.</p>
+          <p>Graded by 9 hidden tests, including 300 randomized comparisons with a brute-force model and a speed test (40,000 intervals within 6 seconds).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>Quality</h2>
+      <p>Almost every run passed every hidden test. Every model scored 12/12 on <code>build</code>, 12/12 on <code>fix</code>, and caught 9/9 mutants on <code>test</code> in both harnesses. Only three cells were not clean passes.</p>
+
+      <div class="tab-bar" role="tablist" aria-label="Results by harness" hidden>
+        <button type="button" class="tab-btn" role="tab" id="tab-minimal" aria-controls="panel-minimal" aria-selected="true">Minimal harness (bench.py)</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-copilot" aria-controls="panel-copilot" aria-selected="false">GitHub Copilot CLI 1.0.124</button>
+      </div>
+
+      <div class="tab-panel" id="panel-minimal" role="tabpanel" aria-labelledby="tab-minimal">
+        <p class="panel-heading">Minimal harness (bench.py)</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Build (12)</th>
+                <th>Fix (12)</th>
+                <th>Test (9 mutants)</th>
+                <th>Hard (9)</th>
+                <th>Mean</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="model-name">Opus 5.5</span><span class="sub">API default</span></td>
+                <td class="cell-warn num">12/12<span class="sub">own tests RED</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">15 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">Opus 5.5</span><span class="sub">high (16k)</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">11 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">GPT-6.2 Sol</span><span class="sub">high</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">8 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">Gemini 4 Neon</span><span class="sub">high</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">17 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">Gemini 4 Neon</span><span class="sub">xhigh</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">25 tests</span></td>
+                <td class="cell-fail num">0/9<span class="sub">own tests RED</span></td>
+                <td class="num">75%</td>
+              </tr>
+              <tr class="row-local">
+                <td><span class="model-name">Qwen4 Q4</span><span class="sub">high (local)</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">34 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-copilot" role="tabpanel" aria-labelledby="tab-copilot">
+        <p class="panel-heading">GitHub Copilot CLI 1.0.124</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Build (12)</th>
+                <th>Fix (12)</th>
+                <th>Test (9 mutants)</th>
+                <th>Hard (9)</th>
+                <th>Mean</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="model-name">Opus 5.5</span><span class="sub">CLI default</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">23 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">Opus 5.5</span><span class="sub">high</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">32 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">GPT-6.2 Sol</span><span class="sub">high</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">8 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">Gemini 4 Neon</span><span class="sub">high</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">23 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr>
+                <td><span class="model-name">Gemini 4 Neon</span><span class="sub">xhigh</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">20 tests</span></td>
+                <td class="num">9/9<span class="sub">own green</span></td>
+                <td class="num">100%</td>
+              </tr>
+              <tr class="row-local">
+                <td><span class="model-name">Qwen4 Q4</span><span class="sub">high (local)</span></td>
+                <td class="num">12/12<span class="sub">own green</span></td>
+                <td class="num">12/12</td>
+                <td class="num">9/9<span class="sub">22 tests</span></td>
+                <td class="cell-fail num">8/9<span class="sub">failed R8 speed</span></td>
+                <td class="num">97%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>The three highlighted cells:</p>
+      <ul>
+        <li><strong>Opus 5.5 default on build (minimal harness):</strong> It passed all 12 hidden requirements, so its hidden score is 100%, but it ended the CLI turn with one of its own tests failing. It wrote "I'll have main look up time.time at call time" and stopped without making the edit. With <code>high</code> reasoning, its own tests were green.</li>
+        <li><strong>Gemini 4 Neon xhigh on hard (minimal harness):</strong> It scored 0/9. Its third request spent all 32,000 output tokens on reasoning and never wrote the file. Inside Copilot CLI, the same model at <code>xhigh</code> passed 9/9 in 611 seconds, the slowest task run in the benchmark.</li>
+        <li><strong>Qwen4 Q4 high on hard (Copilot CLI):</strong> It scored 8/9 and failed the speed test (<code>R8</code>), while its own tests stayed green. In the minimal harness, Qwen4 passed 9/9.</li>
+      </ul>
+      <p>Test suite sizes differed even when every model caught 9/9 mutants. In the minimal harness, Qwen4 wrote 34 tests while GPT-6.2 Sol wrote 8.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Time</h2>
+      <p>In the minimal harness, Qwen4 completed all four jobs in 485 seconds. That is about 3.5x slower than Opus 5.5 <code>high</code> (137 s) and 2.9x slower than GPT-6.2 Sol <code>high</code> (166 s), yet faster than Gemini 4 Neon <code>high</code> (726 s) and <code>xhigh</code> (1149 s).</p>
+      <p>Most of Qwen4's time went to the hard task: 313 s in the minimal harness (64% of its total) and 334 s in Copilot CLI (67% of its total). On the three easier jobs, Qwen4 generated at about 108 tokens per second and stayed close to frontier speed. In the minimal harness, it took 106 s on <code>build</code> (Opus <code>high</code> 67 s, GPT-6.2 Sol 69 s, Neon <code>high</code> 345 s), 18 s on <code>fix</code>, and 49 s on <code>test</code>. Inside Copilot CLI, Qwen4 finished those three jobs in 162 s combined, faster than Opus 5.5 <code>high</code> (204 s) and Opus 5.5 default (177 s).</p>
+    </section>
+
+    <figure class="wide">
+      <p class="fig-title">Total wall time per run (seconds, all four tasks)</p>
+      <p class="fig-sub">Lower is faster. Both harnesses shown for each model.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background: var(--bar-min);"></span>Minimal harness (frontier)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--bar-cli);"></span>GitHub Copilot CLI (frontier)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span>Qwen4 local (minimal)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--accent-mid);"></span>Qwen4 local (Copilot CLI)</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 720 408" role="img" aria-label="Horizontal bar chart of total wall time in seconds for six model configurations across Minimal harness and GitHub Copilot CLI">
+        <!-- Gridlines: x0=176, scale=0.34 px/s (1300s = 442px) -->
+        <line x1="176" y1="16" x2="176" y2="378" stroke="var(--border)" stroke-width="1"/>
+        <line x1="278" y1="16" x2="278" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="380" y1="16" x2="380" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="482" y1="16" x2="482" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="584" y1="16" x2="584" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+
+        <!-- Qwen4 highlight band -->
+        <rect x="4" y="311" width="712" height="58" rx="6" fill="var(--accent-soft)"/>
+        <line x1="4" y1="303" x2="716" y2="303" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Row 1: Opus 5.5 default -->
+        <text x="166" y="39" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="166" y="54" text-anchor="end" class="svg-sub">default</text>
+        <rect x="176" y="24" width="47.0" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="229" y="36.5" class="svg-val">138 s</text>
+        <rect x="176" y="44" width="79.0" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="261" y="56.5" class="svg-val">232 s</text>
+
+        <!-- Row 2: Opus 5.5 high -->
+        <text x="166" y="95" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="166" y="110" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="80" width="46.5" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="229" y="92.5" class="svg-val">137 s</text>
+        <rect x="176" y="100" width="92.2" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="274" y="112.5" class="svg-val">271 s</text>
+
+        <!-- Row 3: GPT-6.2 Sol high -->
+        <text x="166" y="151" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+        <text x="166" y="166" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="136" width="56.5" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="239" y="148.5" class="svg-val">166 s</text>
+        <rect x="176" y="156" width="69.9" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="252" y="168.5" class="svg-val">206 s</text>
+
+        <!-- Row 4: Gemini 4 Neon high -->
+        <text x="166" y="207" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="166" y="222" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="192" width="246.8" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="429" y="204.5" class="svg-val">726 s</text>
+        <rect x="176" y="212" width="307.9" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="490" y="224.5" class="svg-val">906 s</text>
+
+        <!-- Row 5: Gemini 4 Neon xhigh -->
+        <text x="166" y="263" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="166" y="278" text-anchor="end" class="svg-sub">xhigh</text>
+        <rect x="176" y="248" width="390.7" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="573" y="260.5" class="svg-val">1149 s <tspan class="svg-val-note">(0/9 hard)</tspan></text>
+        <rect x="176" y="268" width="436.6" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="619" y="280.5" class="svg-val">1284 s</text>
+
+        <!-- Row 6: Qwen4 Q4 high -->
+        <text x="166" y="335" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+        <text x="166" y="350" text-anchor="end" class="svg-sub">high (local)</text>
+        <rect x="176" y="321" width="165.0" height="16" rx="2" fill="var(--accent)"/>
+        <text x="347" y="333.5" class="svg-val-local">485 s</text>
+        <rect x="176" y="341" width="168.6" height="16" rx="2" fill="var(--accent-mid)"/>
+        <text x="351" y="353.5" class="svg-val-local">496 s <tspan class="svg-val-note">(8/9 hard)</tspan></text>
+
+        <!-- X-axis labels -->
+        <text x="176" y="396" text-anchor="middle" class="svg-axis">0 s</text>
+        <text x="278" y="396" text-anchor="middle" class="svg-axis">300 s</text>
+        <text x="380" y="396" text-anchor="middle" class="svg-axis">600 s</text>
+        <text x="482" y="396" text-anchor="middle" class="svg-axis">900 s</text>
+        <text x="584" y="396" text-anchor="middle" class="svg-axis">1200 s</text>
+      </svg>
+      <figcaption>Total wall time across build, fix, test, and hard. Copilot CLI nearly doubled Opus 5.5 high (137 s to 271 s) while Qwen4 stayed almost flat (485 s to 496 s).</figcaption>
+    </figure>
+
+    <figure class="wide-xl">
+      <p class="fig-title">Build task: wall time per feature turn (seconds)</p>
+      <p class="fig-sub">Both panels share the same 0 to 200 second scale.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background: var(--f1);"></span>F1: Core (R1-R5)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--f2);"></span>F2: TTL (R6-R8)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--f3);"></span>F3: CLI (R9-R12)</span>
+      </div>
+      <div class="chart-grid-2">
+        <!-- Left panel: Minimal harness -->
+        <svg class="chart-svg" viewBox="0 0 500 412" role="img" aria-label="Per-feature build wall time in seconds for the minimal harness">
+          <text x="132" y="18" class="svg-panel-title">Minimal harness (bench.py)</text>
+
+          <!-- Gridlines: x0=132, scale=1.5 px/s (200s = 300px) -->
+          <line x1="132" y1="30" x2="132" y2="384" stroke="var(--border)" stroke-width="1"/>
+          <line x1="207" y1="30" x2="207" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="282" y1="30" x2="282" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="357" y1="30" x2="357" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="432" y1="30" x2="432" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+
+          <!-- Qwen4 highlight band -->
+          <rect x="2" y="320" width="496" height="58" rx="6" fill="var(--accent-soft)"/>
+          <line x1="2" y1="313" x2="498" y2="313" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Opus 5.5 default -->
+          <text x="124" y="55" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
+          <text x="124" y="68" text-anchor="end" class="svg-sm-sub">default (63.6 s)</text>
+          <rect x="132" y="38" width="36.7" height="11" rx="2" fill="var(--f1)"/>
+          <text x="174" y="47" class="svg-sm-val">24.5 s</text>
+          <rect x="132" y="52" width="32.4" height="11" rx="2" fill="var(--f2)"/>
+          <text x="169" y="61" class="svg-sm-val">21.6 s</text>
+          <rect x="132" y="66" width="26.4" height="11" rx="2" fill="var(--f3)"/>
+          <text x="163" y="75" class="svg-sm-val">17.6 s</text>
+
+          <!-- Opus 5.5 high -->
+          <text x="124" y="111" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
+          <text x="124" y="124" text-anchor="end" class="svg-sm-sub">high (66.6 s)</text>
+          <rect x="132" y="94" width="39.8" height="11" rx="2" fill="var(--f1)"/>
+          <text x="177" y="103" class="svg-sm-val">26.5 s</text>
+          <rect x="132" y="108" width="31.7" height="11" rx="2" fill="var(--f2)"/>
+          <text x="169" y="117" class="svg-sm-val">21.2 s</text>
+          <rect x="132" y="122" width="28.4" height="11" rx="2" fill="var(--f3)"/>
+          <text x="165" y="131" class="svg-sm-val">19.0 s</text>
+
+          <!-- GPT-6.2 Sol high -->
+          <text x="124" y="167" text-anchor="end" class="svg-sm-label">GPT-6.2 Sol</text>
+          <text x="124" y="180" text-anchor="end" class="svg-sm-sub">high (68.9 s)</text>
+          <rect x="132" y="150" width="32.7" height="11" rx="2" fill="var(--f1)"/>
+          <text x="170" y="159" class="svg-sm-val">21.8 s</text>
+          <rect x="132" y="164" width="37.1" height="11" rx="2" fill="var(--f2)"/>
+          <text x="174" y="173" class="svg-sm-val">24.8 s</text>
+          <rect x="132" y="178" width="33.6" height="11" rx="2" fill="var(--f3)"/>
+          <text x="171" y="187" class="svg-sm-val">22.4 s</text>
+
+          <!-- Gemini 4 Neon high -->
+          <text x="124" y="223" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
+          <text x="124" y="236" text-anchor="end" class="svg-sm-sub">high (344.7 s)</text>
+          <rect x="132" y="206" width="140.3" height="11" rx="2" fill="var(--f1)"/>
+          <text x="277" y="215" class="svg-sm-val">93.5 s</text>
+          <rect x="132" y="220" width="188.0" height="11" rx="2" fill="var(--f2)"/>
+          <text x="325" y="229" class="svg-sm-val">125.3 s</text>
+          <rect x="132" y="234" width="188.9" height="11" rx="2" fill="var(--f3)"/>
+          <text x="326" y="243" class="svg-sm-val">125.9 s</text>
+
+          <!-- Gemini 4 Neon xhigh -->
+          <text x="124" y="279" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
+          <text x="124" y="292" text-anchor="end" class="svg-sm-sub">xhigh (530.9 s)</text>
+          <rect x="132" y="262" width="230.0" height="11" rx="2" fill="var(--f1)"/>
+          <text x="367" y="271" class="svg-sm-val">153.3 s</text>
+          <rect x="132" y="276" width="279.4" height="11" rx="2" fill="var(--f2)"/>
+          <text x="416" y="285" class="svg-sm-val">186.3 s</text>
+          <rect x="132" y="290" width="286.9" height="11" rx="2" fill="var(--f3)"/>
+          <text x="424" y="299" class="svg-sm-val">191.3 s</text>
+
+          <!-- Qwen4 Q4 high -->
+          <text x="124" y="346" text-anchor="end" class="svg-sm-label-local">Qwen4 Q4</text>
+          <text x="124" y="359" text-anchor="end" class="svg-sm-sub">high (106.0 s)</text>
+          <rect x="132" y="329" width="38.1" height="11" rx="2" fill="var(--f1)"/>
+          <text x="175" y="338" class="svg-sm-val">25.4 s</text>
+          <rect x="132" y="343" width="72.2" height="11" rx="2" fill="var(--f2)"/>
+          <text x="209" y="352" class="svg-sm-val">48.1 s</text>
+          <rect x="132" y="357" width="48.6" height="11" rx="2" fill="var(--f3)"/>
+          <text x="186" y="366" class="svg-sm-val">32.4 s</text>
+
+          <!-- X-axis labels -->
+          <text x="132" y="401" text-anchor="middle" class="svg-axis">0 s</text>
+          <text x="207" y="401" text-anchor="middle" class="svg-axis">50 s</text>
+          <text x="282" y="401" text-anchor="middle" class="svg-axis">100 s</text>
+          <text x="357" y="401" text-anchor="middle" class="svg-axis">150 s</text>
+          <text x="432" y="401" text-anchor="middle" class="svg-axis">200 s</text>
+        </svg>
+
+        <!-- Right panel: GitHub Copilot CLI -->
+        <svg class="chart-svg" viewBox="0 0 500 412" role="img" aria-label="Per-feature build wall time in seconds for GitHub Copilot CLI">
+          <text x="132" y="18" class="svg-panel-title">GitHub Copilot CLI 1.0.124</text>
+
+          <!-- Gridlines: x0=132, scale=1.5 px/s -->
+          <line x1="132" y1="30" x2="132" y2="384" stroke="var(--border)" stroke-width="1"/>
+          <line x1="207" y1="30" x2="207" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="282" y1="30" x2="282" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="357" y1="30" x2="357" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="432" y1="30" x2="432" y2="384" stroke="var(--grid-line)" stroke-width="1"/>
+
+          <!-- Qwen4 highlight band -->
+          <rect x="2" y="320" width="496" height="58" rx="6" fill="var(--accent-soft)"/>
+          <line x1="2" y1="313" x2="498" y2="313" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+          <!-- Opus 5.5 default -->
+          <text x="124" y="55" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
+          <text x="124" y="68" text-anchor="end" class="svg-sm-sub">default (123.8 s)</text>
+          <rect x="132" y="38" width="44.4" height="11" rx="2" fill="var(--f1)"/>
+          <text x="181" y="47" class="svg-sm-val">29.6 s</text>
+          <rect x="132" y="52" width="69.0" height="11" rx="2" fill="var(--f2)"/>
+          <text x="206" y="61" class="svg-sm-val">46.0 s</text>
+          <rect x="132" y="66" width="72.4" height="11" rx="2" fill="var(--f3)"/>
+          <text x="209" y="75" class="svg-sm-val">48.3 s</text>
+
+          <!-- Opus 5.5 high -->
+          <text x="124" y="111" text-anchor="end" class="svg-sm-label">Opus 5.5</text>
+          <text x="124" y="124" text-anchor="end" class="svg-sm-sub">high (127.6 s)</text>
+          <rect x="132" y="94" width="46.1" height="11" rx="2" fill="var(--f1)"/>
+          <text x="183" y="103" class="svg-sm-val">30.7 s</text>
+          <rect x="132" y="108" width="73.7" height="11" rx="2" fill="var(--f2)"/>
+          <text x="211" y="117" class="svg-sm-val">49.2 s</text>
+          <rect x="132" y="122" width="71.6" height="11" rx="2" fill="var(--f3)"/>
+          <text x="209" y="131" class="svg-sm-val">47.7 s</text>
+
+          <!-- GPT-6.2 Sol high -->
+          <text x="124" y="167" text-anchor="end" class="svg-sm-label">GPT-6.2 Sol</text>
+          <text x="124" y="180" text-anchor="end" class="svg-sm-sub">high (82.1 s)</text>
+          <rect x="132" y="150" width="45.8" height="11" rx="2" fill="var(--f1)"/>
+          <text x="183" y="159" class="svg-sm-val">30.5 s</text>
+          <rect x="132" y="164" width="37.6" height="11" rx="2" fill="var(--f2)"/>
+          <text x="175" y="173" class="svg-sm-val">25.1 s</text>
+          <rect x="132" y="178" width="39.8" height="11" rx="2" fill="var(--f3)"/>
+          <text x="177" y="187" class="svg-sm-val">26.5 s</text>
+
+          <!-- Gemini 4 Neon high -->
+          <text x="124" y="223" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
+          <text x="124" y="236" text-anchor="end" class="svg-sm-sub">high (283.0 s)</text>
+          <rect x="132" y="206" width="137.9" height="11" rx="2" fill="var(--f1)"/>
+          <text x="275" y="215" class="svg-sm-val">91.9 s</text>
+          <rect x="132" y="220" width="179.9" height="11" rx="2" fill="var(--f2)"/>
+          <text x="317" y="229" class="svg-sm-val">120.0 s</text>
+          <rect x="132" y="234" width="106.7" height="11" rx="2" fill="var(--f3)"/>
+          <text x="244" y="243" class="svg-sm-val">71.2 s</text>
+
+          <!-- Gemini 4 Neon xhigh -->
+          <text x="124" y="279" text-anchor="end" class="svg-sm-label">Gemini 4 Neon</text>
+          <text x="124" y="292" text-anchor="end" class="svg-sm-sub">xhigh (421.5 s)</text>
+          <rect x="132" y="262" width="202.7" height="11" rx="2" fill="var(--f1)"/>
+          <text x="340" y="271" class="svg-sm-val">135.1 s</text>
+          <rect x="132" y="276" width="249.6" height="11" rx="2" fill="var(--f2)"/>
+          <text x="387" y="285" class="svg-sm-val">166.4 s</text>
+          <rect x="132" y="290" width="180.0" height="11" rx="2" fill="var(--f3)"/>
+          <text x="317" y="299" class="svg-sm-val">120.0 s</text>
+
+          <!-- Qwen4 Q4 high -->
+          <text x="124" y="346" text-anchor="end" class="svg-sm-label-local">Qwen4 Q4</text>
+          <text x="124" y="359" text-anchor="end" class="svg-sm-sub">high (96.0 s)</text>
+          <rect x="132" y="329" width="39.3" height="11" rx="2" fill="var(--f1)"/>
+          <text x="176" y="338" class="svg-sm-val">26.2 s</text>
+          <rect x="132" y="343" width="47.4" height="11" rx="2" fill="var(--f2)"/>
+          <text x="184" y="352" class="svg-sm-val">31.6 s</text>
+          <rect x="132" y="357" width="57.3" height="11" rx="2" fill="var(--f3)"/>
+          <text x="194" y="366" class="svg-sm-val">38.2 s</text>
+
+          <!-- X-axis labels -->
+          <text x="132" y="401" text-anchor="middle" class="svg-axis">0 s</text>
+          <text x="207" y="401" text-anchor="middle" class="svg-axis">50 s</text>
+          <text x="282" y="401" text-anchor="middle" class="svg-axis">100 s</text>
+          <text x="357" y="401" text-anchor="middle" class="svg-axis">150 s</text>
+          <text x="432" y="401" text-anchor="middle" class="svg-axis">200 s</text>
+        </svg>
+      </div>
+      <figcaption>Inside GitHub Copilot CLI, Qwen4 finished the 3-feature build job in 96.0 s, faster than Opus 5.5 default (123.8 s) and Opus 5.5 high (127.6 s).</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>Cost</h2>
+      <p>Frontier runs are priced from the Copilot API's reported nano AI units, converted at $0.01 per AI unit (the GitHub AI credit list rate; this is a stated assumption). Qwen4 marginal cost is active model-work seconds multiplied by the live Azure Spot price of $1.031/hour. Tokens are free on your own GPU.</p>
+    </section>
+
+    <figure class="wide">
+      <p class="fig-title">Total cost per run (USD, all four tasks)</p>
+      <p class="fig-sub">Frontier models show API credit cost ($0.01/unit assumption). Qwen4 shows marginal Spot GPU time only.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background: var(--bar-min);"></span>Minimal harness (frontier)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--bar-cli);"></span>GitHub Copilot CLI (frontier)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span>Qwen4 marginal (minimal)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--accent-mid);"></span>Qwen4 marginal (Copilot CLI)</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 720 408" role="img" aria-label="Horizontal bar chart of total cost in USD for six model configurations across Minimal harness and GitHub Copilot CLI">
+        <!-- Gridlines: x0=176, scale=140 px/$ ($3.20 = 448px) -->
+        <line x1="176" y1="16" x2="176" y2="378" stroke="var(--border)" stroke-width="1"/>
+        <line x1="316" y1="16" x2="316" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="456" y1="16" x2="456" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="596" y1="16" x2="596" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+
+        <!-- Qwen4 highlight band -->
+        <rect x="4" y="311" width="712" height="58" rx="6" fill="var(--accent-soft)"/>
+        <line x1="4" y1="303" x2="716" y2="303" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Row 1: Opus 5.5 default -->
+        <text x="166" y="39" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="166" y="54" text-anchor="end" class="svg-sub">default</text>
+        <rect x="176" y="24" width="59.3" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="241" y="36.5" class="svg-val">$0.42</text>
+        <rect x="176" y="44" width="142.6" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="325" y="56.5" class="svg-val">$1.02</text>
+
+        <!-- Row 2: Opus 5.5 high -->
+        <text x="166" y="95" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="166" y="110" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="80" width="59.5" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="241" y="92.5" class="svg-val">$0.42</text>
+        <rect x="176" y="100" width="160.1" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="342" y="112.5" class="svg-val">$1.14</text>
+
+        <!-- Row 3: GPT-6.2 Sol high -->
+        <text x="166" y="151" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+        <text x="166" y="166" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="136" width="37.5" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="219" y="148.5" class="svg-val">$0.27</text>
+        <rect x="176" y="156" width="59.9" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="242" y="168.5" class="svg-val">$0.43</text>
+
+        <!-- Row 4: Gemini 4 Neon high -->
+        <text x="166" y="207" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="166" y="222" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="192" width="205.7" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="388" y="204.5" class="svg-val">$1.47</text>
+        <rect x="176" y="212" width="288.1" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="470" y="224.5" class="svg-val">$2.06</text>
+
+        <!-- Row 5: Gemini 4 Neon xhigh -->
+        <text x="166" y="263" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="166" y="278" text-anchor="end" class="svg-sub">xhigh</text>
+        <rect x="176" y="248" width="318.7" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="501" y="260.5" class="svg-val">$2.28 <tspan class="svg-val-note">(0/9 hard)</tspan></text>
+        <rect x="176" y="268" width="433.0" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="615" y="280.5" class="svg-val">$3.09</text>
+
+        <!-- Row 6: Qwen4 Q4 high -->
+        <text x="166" y="335" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+        <text x="166" y="350" text-anchor="end" class="svg-sub">high (local)</text>
+        <rect x="176" y="321" width="19.5" height="16" rx="2" fill="var(--accent)"/>
+        <text x="202" y="333.5" class="svg-val-local">$0.14 <tspan class="svg-val-note">marginal</tspan></text>
+        <rect x="176" y="341" width="19.9" height="16" rx="2" fill="var(--accent-mid)"/>
+        <text x="202" y="353.5" class="svg-val-local">$0.14 <tspan class="svg-val-note">marginal</tspan></text>
+
+        <!-- X-axis labels -->
+        <text x="176" y="396" text-anchor="middle" class="svg-axis">$0</text>
+        <text x="316" y="396" text-anchor="middle" class="svg-axis">$1.00</text>
+        <text x="456" y="396" text-anchor="middle" class="svg-axis">$2.00</text>
+        <text x="596" y="396" text-anchor="middle" class="svg-axis">$3.00</text>
+      </svg>
+      <figcaption>In the minimal harness, Qwen4's marginal GPU cost ($0.14) is about a third of Opus 5.5 high ($0.42) and half of GPT-6.2 Sol high ($0.27). Inside Copilot CLI, it is about one-eighth of Opus 5.5 high ($1.14).</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h3>Marginal cost vs the GPU bill</h3>
+      <p>Marginal cost counts only the seconds when the model is running. Both Qwen4 runs together took 981 seconds of active work (16.4 minutes), or $0.28 at the Spot rate.</p>
+      <p>Azure does not bill active seconds. It bills VM uptime. Our A100 VM was up for about 57 minutes in total (05:11 to 05:47 and 05:51 to 06:12 UTC). That covered both Qwen4 runs plus model loading, waiting between tasks, and the restart.</p>
+
+      <div class="stat-strip">
+        <div class="stat-box accent">
+          <p class="stat-label">Qwen4 marginal cost (2 runs)</p>
+          <p class="stat-value">$0.28</p>
+          <p class="stat-sub">16.4 min active work at $1.031/hr Spot</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">Real VM bill (Spot, 57 min)</p>
+          <p class="stat-value">$0.98</p>
+          <p class="stat-sub">Covered both runs, loading, waiting, restart</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">Same 57 min (pay-as-you-go)</p>
+          <p class="stat-value">$4.54</p>
+          <p class="stat-sub">At live $4.775/hr retail price</p>
+        </div>
+      </div>
+
+      <p>At Spot pricing, the real $0.98 bill for both runs still beat Opus 5.5 <code>high</code> across both harnesses ($1.57 combined) and even beat a single Copilot CLI run of Opus 5.5 <code>high</code> ($1.14). It cost more than GPT-6.2 Sol <code>high</code> across both harnesses ($0.70 combined). At pay-as-you-go ($4.54), renting the A100 cost more than running Opus 5.5 <code>high</code> ($1.57) or Gemini 4 Neon <code>high</code> ($3.53) across both harnesses.</p>
+      <p>After the benchmark finished, we deallocated the VM and read its state back as deallocated. Even while the VM is stopped, its disk still costs money.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Where the local model struggled</h2>
+      <p>On the three easier tasks, Qwen4 looked much like a frontier model. On the hard task and in operations, four real gaps showed up.</p>
+      <ul>
+        <li><strong>Many more steps on the hard task:</strong> On <code>IntervalSet</code>, Qwen4 needed 28 requests and 27 tool calls (313 s, 337,830 prompt tokens) in the minimal harness, and 22 model calls with 25 tool calls (334 s) in Copilot CLI. Opus 5.5 <code>high</code> needed 4 requests and 3 tool calls (40 s) in the minimal harness, and 5 requests with 4 tool calls (67 s) in Copilot CLI. GPT-6.2 Sol <code>high</code> needed 4 requests and 5 tool calls (66 s) in the minimal harness, and 5 requests with 6 tool calls (82 s) in Copilot CLI.</li>
+        <li><strong>The Copilot CLI speed-test failure:</strong> Inside Copilot CLI, Qwen4 scored 8/9 on <code>hard</code>. Its own tests passed, but it failed hidden test <code>R8</code> (40,000 intervals within 6 seconds). In the minimal harness, Qwen4 passed 9/9.</li>
+        <li><strong>Slow cold start:</strong> After the VM started, our first model (a 60 GB Q8 community build) never finished loading in 25 minutes. Azure disk reads started at about 16 MB/s before later reaching 100 MB/s with parallel reads. We switched to the original <code>Q4_K_M</code> file, which loaded in 83 seconds once it was in memory. The Q8 build was not benchmarked.</li>
+        <li><strong>Mid-run deallocation:</strong> At 05:46 UTC, Azure deallocated the VM without our request, consistent with a Spot eviction. One Qwen4 run (Copilot CLI, <code>test</code> task) died with "server is shutting down". Restarting the VM took about 8 minutes before it was ready again. We re-ran that task and kept the failed attempt in the repository as an incident record.</li>
+      </ul>
+    </section>
+
+    <figure class="wide">
+      <p class="fig-title">Hard task (IntervalSet): tool calls per run</p>
+      <p class="fig-sub">Qwen4 needed 5 to 9 times as many tool calls as Opus 5.5 and GPT-6.2 Sol.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background: var(--bar-min);"></span>Minimal harness (frontier)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--bar-cli);"></span>GitHub Copilot CLI (frontier)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--accent);"></span>Qwen4 local (minimal)</span>
+        <span class="legend-item"><span class="swatch" style="background: var(--accent-mid);"></span>Qwen4 local (Copilot CLI)</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 720 408" role="img" aria-label="Horizontal bar chart of tool calls on the hard IntervalSet task across Minimal harness and GitHub Copilot CLI">
+        <!-- Gridlines: x0=176, scale=15 px/call (30 calls = 450px) -->
+        <line x1="176" y1="16" x2="176" y2="378" stroke="var(--border)" stroke-width="1"/>
+        <line x1="251" y1="16" x2="251" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="326" y1="16" x2="326" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="401" y1="16" x2="401" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="476" y1="16" x2="476" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="551" y1="16" x2="551" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+        <line x1="626" y1="16" x2="626" y2="378" stroke="var(--grid-line)" stroke-width="1"/>
+
+        <!-- Qwen4 highlight band -->
+        <rect x="4" y="311" width="712" height="58" rx="6" fill="var(--accent-soft)"/>
+        <line x1="4" y1="303" x2="716" y2="303" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Row 1: Opus 5.5 default -->
+        <text x="166" y="39" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="166" y="54" text-anchor="end" class="svg-sub">default</text>
+        <rect x="176" y="24" width="45" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="227" y="36.5" class="svg-val">3</text>
+        <rect x="176" y="44" width="60" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="242" y="56.5" class="svg-val">4</text>
+
+        <!-- Row 2: Opus 5.5 high -->
+        <text x="166" y="95" text-anchor="end" class="svg-label">Opus 5.5</text>
+        <text x="166" y="110" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="80" width="45" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="227" y="92.5" class="svg-val">3</text>
+        <rect x="176" y="100" width="60" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="242" y="112.5" class="svg-val">4</text>
+
+        <!-- Row 3: GPT-6.2 Sol high -->
+        <text x="166" y="151" text-anchor="end" class="svg-label">GPT-6.2 Sol</text>
+        <text x="166" y="166" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="136" width="75" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="257" y="148.5" class="svg-val">5</text>
+        <rect x="176" y="156" width="90" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="272" y="168.5" class="svg-val">6</text>
+
+        <!-- Row 4: Gemini 4 Neon high -->
+        <text x="166" y="207" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="166" y="222" text-anchor="end" class="svg-sub">high</text>
+        <rect x="176" y="192" width="120" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="302" y="204.5" class="svg-val">8</text>
+        <rect x="176" y="212" width="135" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="317" y="224.5" class="svg-val">9</text>
+
+        <!-- Row 5: Gemini 4 Neon xhigh -->
+        <text x="166" y="263" text-anchor="end" class="svg-label">Gemini 4 Neon</text>
+        <text x="166" y="278" text-anchor="end" class="svg-sub">xhigh</text>
+        <rect x="176" y="248" width="30" height="16" rx="2" fill="var(--bar-min)"/>
+        <text x="212" y="260.5" class="svg-val">2 <tspan class="svg-val-note">(stopped at 32k token cap)</tspan></text>
+        <rect x="176" y="268" width="165" height="16" rx="2" fill="var(--bar-cli)"/>
+        <text x="347" y="280.5" class="svg-val">11</text>
+
+        <!-- Row 6: Qwen4 Q4 high -->
+        <text x="166" y="335" text-anchor="end" class="svg-label-local">Qwen4 Q4</text>
+        <text x="166" y="350" text-anchor="end" class="svg-sub">high (local)</text>
+        <rect x="176" y="321" width="405" height="16" rx="2" fill="var(--accent)"/>
+        <text x="587" y="333.5" class="svg-val-local">27 <tspan class="svg-val-note">(28 req)</tspan></text>
+        <rect x="176" y="341" width="375" height="16" rx="2" fill="var(--accent-mid)"/>
+        <text x="557" y="353.5" class="svg-val-local">25 <tspan class="svg-val-note">(22 req, 8/9)</tspan></text>
+
+        <!-- X-axis labels -->
+        <text x="176" y="396" text-anchor="middle" class="svg-axis">0</text>
+        <text x="251" y="396" text-anchor="middle" class="svg-axis">5</text>
+        <text x="326" y="396" text-anchor="middle" class="svg-axis">10</text>
+        <text x="401" y="396" text-anchor="middle" class="svg-axis">15</text>
+        <text x="476" y="396" text-anchor="middle" class="svg-axis">20</text>
+        <text x="551" y="396" text-anchor="middle" class="svg-axis">25</text>
+        <text x="626" y="396" text-anchor="middle" class="svg-axis">30</text>
+      </svg>
+      <figcaption>Tool calls on the hard task. Request counts were 4 (minimal) and 5 (Copilot CLI) for both Opus 5.5 runs and GPT-6.2 Sol high, 9 for Gemini 4 Neon high, and 28 (minimal) / 22 (Copilot CLI) for Qwen4.</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>Harness matters</h2>
+      <p>The same model behaved differently in the two harnesses on cost, time, and pass rate.</p>
+      <ul>
+        <li><strong>Cost jumped for API models in Copilot CLI:</strong> Each request in Copilot CLI carries the agent's tool definitions (about 15,000 tokens) and system prompt. That raised Opus 5.5 <code>high</code> from $0.42 in the minimal harness to $1.14 in Copilot CLI (2.7x), GPT-6.2 Sol <code>high</code> from $0.27 to $0.43 (1.6x), and Gemini 4 Neon <code>high</code> from $1.47 to $2.06 (1.4x). Qwen4 stayed at $0.14 marginal in both harnesses because extra prompt tokens do not add API fees on your own GPU.</li>
+        <li><strong>Wall time shifted differently per model:</strong> Opus 5.5 <code>high</code> nearly doubled in time under Copilot CLI (137 s to 271 s) and Opus 5.5 default rose from 138 s to 232 s. GPT-6.2 Sol <code>high</code> rose from 166 s to 206 s. Qwen4 moved by only 11 seconds (485 s to 496 s), and actually ran faster on <code>build</code> inside Copilot CLI (96 s vs 106 s).</li>
+        <li><strong>Failures were harness-specific:</strong> Gemini 4 Neon <code>xhigh</code> failed <code>hard</code> (0/9) only in the minimal harness and passed 9/9 inside Copilot CLI. Opus 5.5 default left one of its own <code>build</code> tests red only in the minimal harness and stayed green in Copilot CLI. Qwen4 failed the <code>R8</code> speed test (8/9) only in Copilot CLI and passed 9/9 in the minimal harness.</li>
+      </ul>
+      <p>Measuring a model in a bare 200-line loop is useful for isolation, but it does not predict cost, speed, or failure modes inside a real coding agent.</p>
+    </section>
+
+    <section class="prose">
+      <h2>What this benchmark does not tell you</h2>
+      <ul>
+        <li><strong>No repeats:</strong> Each model ran each task once. There are no variance numbers, so small time differences are noise.</li>
+        <li><strong>Task ceiling:</strong> These are small, well-specified Python jobs. Most models scored 100%, so this benchmark cannot rank the frontier models against each other on quality. It only shows whether a local model clears the same bar.</li>
+        <li><strong>Assumed and moving prices:</strong> The $0.01 per AI unit rate is a stated assumption from the GitHub AI credit list rate. Azure Spot prices change over time.</li>
+        <li><strong>Different concurrency:</strong> The frontier models ran in parallel with each other. Qwen4 ran alone on its A100 GPU.</li>
+        <li><strong>Spot reliability:</strong> A100 Spot capacity can be taken away at any time, as happened during this run at 05:46 UTC.</li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>So, is 2027 ready?</h2>
+      <p>Yes for interactive work, and no for unattended defaults. On small, clear coding jobs, a 35B open model on one GPU now clears the same hidden tests as frontier models. What holds it back is step count on hard problems and the real work of keeping a GPU online.</p>
+
+      <div class="card-grid-2">
+        <div class="card card-accent">
+          <p class="card-title">When to use local</p>
+          <ul>
+            <li>The coding inner loop when a human is watching: small features, bug fixes, and writing tests.</li>
+            <li>Agent harnesses with large prompts (15k+ tokens of tool definitions per request), where API input costs grow fast while local tokens are free.</li>
+            <li>Workloads with steady GPU utilization, or hardware you already own, so uptime is not wasted on idle minutes.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <p class="card-title">When not to use local</p>
+          <ul>
+            <li>Hard algorithmic or performance-critical tasks, where Qwen4 took 22 to 28 requests and missed the speed requirement inside Copilot CLI.</li>
+            <li>Unattended background jobs on cloud Spot GPUs, where an eviction stops the server mid-task and recovery takes minutes.</li>
+            <li>Short, bursty sessions on pay-as-you-go cloud GPUs ($4.775/hr), where one hour of uptime costs more than calling frontier APIs for the same jobs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>How we measured</h2>
+      <ul>
+        <li><strong>Execution window:</strong> All runs ran on 2026-12-10 between 05:14 and 06:11 UTC.</li>
+        <li><strong>Local model setup:</strong> Qwen4-35B-A3B original weights, <code>ggml-org</code> GGUF <code>Q4_K_M</code>, pinned revision <code>a13293c</code>, SHA-256 matched on all three files. Served on <code>llama.cpp</code> server (CUDA container), 262,144 context, all layers on GPU, <code>reasoning_effort=high</code>.</li>
+        <li><strong>Frontier setup:</strong> Claude Opus 5.5 (default and 16,000 thinking budget), GPT-6.2 Sol (<code>high</code>), and Gemini 4 Neon (<code>high</code> and <code>xhigh</code>), all called via the GitHub Copilot API.</li>
+        <li><strong>Clean environments:</strong> Every task used a fresh scratch workspace. (The Copilot CLI scratch folders sat inside an unrelated git working tree; Copilot saw that repository's name, but no instruction files were loaded.) Copilot CLI 1.0.124 started each task with a brand-new empty home directory, custom instructions off, built-in MCP servers off, and memory off. The three <code>build</code> turns shared one session.</li>
+        <li><strong>Hidden grading:</strong> Graders were hidden from the models. In <code>build</code>, we also checked whether the model's own test suite was green at the end. In <code>fix</code>, models could not edit tests. In <code>test</code>, suites were run on the real module and against 9 hand-made mutants.</li>
+        <li><strong>Cost calculation:</strong> Frontier costs convert Copilot API nano AI units at $0.01 per AI unit. Qwen4 marginal cost is active model-work seconds times live Spot price ($1.031/hour). Session GPU cost is total VM uptime (~57 minutes) at Spot ($0.98) and pay-as-you-go ($4.54).</li>
+        <li><strong>Public artifacts:</strong> Code, hidden graders, raw transcripts, incident records, and results JSON are at <a href="https://github.com/idanshimon/qwen4-bench">github.com/idanshimon/qwen4-bench</a>.</li>
+      </ul>
+    </section>
+
+    <div class="footer-card"><p>If this article was useful to you and you want to support more writing like it, you can <a href="https://github.com/sponsors/idanshimon">sponsor my work on GitHub</a>. 100% goes to me, no platform fees.</p><p class="back"><a href="../">&larr; More writing at Beyond AI</a></p></div>
+  </article>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    var saved = null;
+    try {
+      saved = localStorage.getItem("beyond-ai-theme");
+    } catch (e) {}
+    function applyTheme(mode) {
+      if (mode === "dark") {
+        root.setAttribute("data-theme", "dark");
+        toggle.textContent = "Light mode";
+        toggle.setAttribute("aria-pressed", "true");
+      } else {
+        root.removeAttribute("data-theme");
+        toggle.textContent = "Dark mode";
+        toggle.setAttribute("aria-pressed", "false");
+      }
+    }
+    applyTheme(saved === "dark" ? "dark" : "light");
+    toggle.hidden = false;
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("beyond-ai-theme", next);
+      } catch (e) {}
+    });
+  }
+
+  var tabBar = document.querySelector(".tab-bar");
+  if (tabBar) {
+    var tabs = Array.prototype.slice.call(tabBar.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (t) {
+      return document.getElementById(t.getAttribute("aria-controls"));
+    });
+    function selectTab(index) {
+      tabs.forEach(function (tab, i) {
+        var active = i === index;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (panels[i]) {
+          panels[i].hidden = !active;
+        }
+      });
+    }
+    tabBar.hidden = false;
+    selectTab(0);
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        selectTab(i);
+      });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+          selectTab(next);
+          tabs[next].focus();
+        }
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

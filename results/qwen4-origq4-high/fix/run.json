@@ -1,0 +1,131 @@
+{
+  "model": "qwen4-origq4-high",
+  "label": "Qwen4-35B-A3B Q4_K_M, original weights (ggml-org GGUF), llama.cpp on 1x A100 80GB spot",
+  "reasoning": "high: chat_template_kwargs.reasoning_effort=high (template supports off/low/high/xhigh; high is also its default)",
+  "task": "fix",
+  "started": "2026-12-10T00:43:43.355043",
+  "turns": [
+    {
+      "id": "FIX",
+      "wall_s": 18.3,
+      "requests": 5,
+      "tool_calls": 4,
+      "hit_step_cap": false,
+      "final": "All 6 tests pass. The tests were unmodified.\n\n**Bugs fixed in `textutils.py`:**\n\n1. **`slugify` \u2013 `re.sub(r\"[^a-z0-9]\", \"-\", ...)`** replaced *each* non-alphanumeric character individually, so `\"Hello, World!\"` \u2192 `\"hello--world\"` and `\"a  --  b\"` \u2192 `\"a-----b\"`. Changed the quantifier to `+` so runs of separators collapse into one hyphen (matches the documented \"joined by single hyphens\").\n\n2. **`wrap` \u2013 off-by-one in the fit test**, `len(cur) + len(word) < width`, forgot the joining space and used `<` instead of `<=`. A line of exactly `width` was rejected, so `wrap(\"aaa bbb\", 7)` returned `[]`. Now `len(cur) + 1 + len(word) <= width`.\n\n3. **`wrap` \u2013 dropped the final line**: the loop never flushed the last accumulated line. Added `if cur: lines.append(cur)` after the loop, which also fixes `wrap(\"one two three\", 7)` losing `\"three\"`.\n\n4. **`parse_duration` \u2013 empty input accepted**: the regex `(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?` fully matches the empty string (all groups optional), so `parse_duration(\"\")` returned `0`. Added a guard raising `ValueError` when no component was matched, while still accepting genuine values like `\"2h\"` (which legitimately has no `m`/`s` part).\n\nBehaviour verified beyond the tests: over-long single words stay on their own line (`wrap(\"abcdefgh ij\", 3)`), all documented durations parse correctly (`1h30m`\u21925400, `1h5m10s`\u21923910), and bad inputs (`\"\"`, `\"  \"`, `\"abc\"`, `\"1x\"`) all raise `ValueError`.",
+      "req_log": [
+        {
+          "wall_s": 1.006,
+          "retries": 0,
+          "prompt_tokens": 427,
+          "completion_tokens": 49,
+          "cached_tokens": 370,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 370,
+            "prompt_n": 57,
+            "prompt_ms": 133.699,
+            "prompt_per_token_ms": 2.3455964912280702,
+            "prompt_per_second": 426.3307878144189,
+            "predicted_n": 49,
+            "predicted_ms": 450.85,
+            "predicted_per_token_ms": 9.392708333333333,
+            "predicted_per_second": 106.46556504380615
+          }
+        },
+        {
+          "wall_s": 2.252,
+          "retries": 0,
+          "prompt_tokens": 1123,
+          "completion_tokens": 182,
+          "cached_tokens": 475,
+          "reasoning_chars": 416,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 475,
+            "prompt_n": 648,
+            "prompt_ms": 274.717,
+            "prompt_per_token_ms": 0.42394598765432095,
+            "prompt_per_second": 2358.7910467863294,
+            "predicted_n": 182,
+            "predicted_ms": 1720.882,
+            "predicted_per_token_ms": 9.507635359116023,
+            "predicted_per_second": 105.17862351979973
+          }
+        },
+        {
+          "wall_s": 7.464,
+          "retries": 0,
+          "prompt_tokens": 1583,
+          "completion_tokens": 739,
+          "cached_tokens": 1119,
+          "reasoning_chars": 1083,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 1119,
+            "prompt_n": 464,
+            "prompt_ms": 222.021,
+            "prompt_per_token_ms": 0.4784935344827586,
+            "prompt_per_second": 2089.8923975659964,
+            "predicted_n": 739,
+            "predicted_ms": 7000.302,
+            "predicted_per_token_ms": 9.48550406504065,
+            "predicted_per_second": 105.4240231350019
+          }
+        },
+        {
+          "wall_s": 2.722,
+          "retries": 0,
+          "prompt_tokens": 2039,
+          "completion_tokens": 238,
+          "cached_tokens": 1579,
+          "reasoning_chars": 178,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 1579,
+            "prompt_n": 460,
+            "prompt_ms": 222.546,
+            "prompt_per_token_ms": 0.483795652173913,
+            "prompt_per_second": 2066.9883979042534,
+            "predicted_n": 238,
+            "predicted_ms": 2251.669,
+            "predicted_per_token_ms": 9.500713080168776,
+            "predicted_per_second": 105.25525732245725
+          }
+        },
+        {
+          "wall_s": 4.516,
+          "retries": 0,
+          "prompt_tokens": 2309,
+          "completion_tokens": 431,
+          "cached_tokens": 2035,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": null,
+          "timings": {
+            "cache_n": 2035,
+            "prompt_n": 274,
+            "prompt_ms": 181.283,
+            "prompt_per_token_ms": 0.6616167883211679,
+            "prompt_per_second": 1511.4489499842787,
+            "predicted_n": 431,
+            "predicted_ms": 4088.153,
+            "predicted_per_token_ms": 9.507332558139534,
+            "predicted_per_second": 105.18197337526263
+          }
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:44:01.654798",
+  "grade": {
+    "hidden_passed": 12,
+    "hidden_total": 12,
+    "failed": [],
+    "tests_untouched": true
+  }
+}

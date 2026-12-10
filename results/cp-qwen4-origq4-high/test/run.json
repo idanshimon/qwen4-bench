@@ -1,0 +1,47 @@
+{
+  "model": "cp-qwen4-origq4-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "qwen4-orig-q4",
+  "reasoning": "high",
+  "byok": true,
+  "task": "test",
+  "started": "2026-12-10T01:04:30.588247",
+  "turns": [
+    {
+      "wall_s": 45.23,
+      "exit": 0,
+      "session_id": "86fcd289-6864-43ea-9374-25fef779b50c",
+      "usage": {
+        "premiumRequests": 0,
+        "totalApiDurationMs": 41433,
+        "sessionDurationMs": 44180,
+        "codeChanges": {
+          "linesAdded": 194,
+          "linesRemoved": 4,
+          "filesModified": [
+            "<scratch>/cp-qwen4-origq4-high/test/workspace/test_money.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 0,
+      "premium_requests_session_total": 0,
+      "model_calls": 7,
+      "tool_calls": 7,
+      "final": "Created `test_money.py` with 60 passing pytest cases covering:\n\n- **parse**: valid amounts (whitespace, padding, leading zeros, negatives, large values), invalid inputs raising `ValueError`, currency defaults/custom\n- **add**: same-currency sums, negatives, zero, currency preservation, operand purity, mismatch error\n- **allocate**: even/uneven splits, remainders to earliest parts, exact totals across exhaustive small cases, zero ratios, negative amounts, empty/all-zero/negative ratio errors\n- **__str__**: formatting of positive/negative/zero cents, custom currency, parse\u2192str roundtrip\n\nAll 60 tests pass; `money.py` untouched.",
+      "events_file": "turn-1796882670588.jsonl",
+      "nano_aiu": 0,
+      "id": "TEST"
+    }
+  ],
+  "finished": "2026-12-10T01:05:15.836822",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 22,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

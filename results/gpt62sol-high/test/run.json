@@ -1,0 +1,73 @@
+{
+  "model": "gpt62sol-high",
+  "label": "GPT-6.2 Sol, reasoning effort high (GitHub Copilot Responses API)",
+  "reasoning": "high: reasoning.effort=high",
+  "task": "test",
+  "started": "2026-12-10T00:28:23.847303",
+  "turns": [
+    {
+      "id": "TEST",
+      "wall_s": 19.51,
+      "requests": 4,
+      "tool_calls": 5,
+      "hit_step_cap": false,
+      "final": "Added `test_money.py` with 60 pytest cases covering parsing, addition, allocation, and string formatting. The tests check exact cent arithmetic, currency mismatches, allocation order and total preservation, and invalid inputs.\n\nAll 60 tests passed with `python -m pytest -q`. `money.py` was not modified.",
+      "req_log": [
+        {
+          "wall_s": 1.574,
+          "retries": 0,
+          "prompt_tokens": 230,
+          "completion_tokens": 56,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 102000000,
+          "timings": null
+        },
+        {
+          "wall_s": 13.462,
+          "retries": 0,
+          "prompt_tokens": 926,
+          "completion_tokens": 1947,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 441,
+          "nano_aiu": 2132200000,
+          "timings": null
+        },
+        {
+          "wall_s": 2.197,
+          "retries": 0,
+          "prompt_tokens": 2894,
+          "completion_tokens": 58,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 778200000,
+          "timings": null
+        },
+        {
+          "wall_s": 2.1,
+          "retries": 0,
+          "prompt_tokens": 3012,
+          "completion_tokens": 69,
+          "cached_tokens": 2828,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 139980000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:28:43.353011",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 8,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

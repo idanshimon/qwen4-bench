@@ -1,0 +1,47 @@
+{
+  "model": "cp-neon-xhigh",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gemini-4-neon",
+  "reasoning": "xhigh",
+  "byok": false,
+  "task": "test",
+  "started": "2026-12-10T00:49:39.683324",
+  "turns": [
+    {
+      "wall_s": 173.5,
+      "exit": 0,
+      "session_id": "30c54d6f-8d21-4faf-b917-df674d171607",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 170309,
+        "sessionDurationMs": 172696,
+        "codeChanges": {
+          "linesAdded": 408,
+          "linesRemoved": 0,
+          "filesModified": [
+            "<scratch>/cp-neon-xhigh/test/workspace/test_money.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 40867050000,
+      "premium_requests_session_total": 1,
+      "model_calls": 6,
+      "tool_calls": 6,
+      "final": "Created `test_money.py` without modifying `money.py` and verified it with `pytest`.\n\n**Coverage in `test_money.py`:**\n- **Basics**: default/custom currency, `frozen=True` immutability, equality, and hashing.\n- **`Money.parse`**: whole/1-decimal/2-decimal, negative and `-0` values, leading zeros, whitespace stripping, custom currencies, large exact values, and `ValueError` cases (>2 decimals, empty/whitespace, malformed signs/dots/separators, symbols, non-numeric/scientific/NaN/inf).\n- **`Money.__add__`**: same-currency addition, zero identity, negative values, exact decimal arithmetic, algebraic properties, and currency mismatch `ValueError`s.\n- **`Money.allocate`**: even/uneven splits, earliest-part remainder distribution, zero/negative amounts, mixed zero ratios, currency preservation, total conservation invariant, and invalid ratio `ValueError`s (empty, all-zero, negative).\n- **`Money.__str__`**: zero, zero-padded cents, sub-dollar negatives, currencies, and `str`/`parse` round-trips.\n\n**Result:** `pytest -q test_money.py` \u2014 **270 passed in 0.06s**.",
+      "events_file": "turn-1796881779683.jsonl",
+      "nano_aiu": 40867050000,
+      "id": "TEST"
+    }
+  ],
+  "finished": "2026-12-10T00:52:33.194753",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 20,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

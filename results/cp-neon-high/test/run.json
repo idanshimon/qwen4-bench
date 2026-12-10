@@ -1,0 +1,47 @@
+{
+  "model": "cp-neon-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gemini-4-neon",
+  "reasoning": "high",
+  "byok": false,
+  "task": "test",
+  "started": "2026-12-10T00:47:09.527664",
+  "turns": [
+    {
+      "wall_s": 88.51,
+      "exit": 0,
+      "session_id": "f81fc707-fc76-488c-a953-87b09cbdfb7f",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 85593,
+        "sessionDurationMs": 87608,
+        "codeChanges": {
+          "linesAdded": 240,
+          "linesRemoved": 0,
+          "filesModified": [
+            "<scratch>/cp-neon-high/test/workspace/test_money.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 23052000000,
+      "premium_requests_session_total": 1,
+      "model_calls": 6,
+      "tool_calls": 6,
+      "final": "Created `test_money.py` with pytest coverage for all documented `Money` behaviours without modifying `money.py`:\n\n- **Dataclass basics**: default USD currency, custom currencies, equality/hashing, and immutability (`FrozenInstanceError`).\n- **`Money.parse`**: documented examples, zero/negative-zero, whitespace trimming, 0\u20132 decimals, custom currency, large values, and `ValueError` on >2 decimals or malformed strings.\n- **`Money.__add__`**: positive, negative, zero, large values, custom currencies, commutativity, and `ValueError` on currency mismatch (including zero amounts and case sensitivity).\n- **`Money.allocate`**: even splits, remainder distribution to earliest parts, unequal/single/zero-containing ratios, negative and zero amounts, currency preservation, total-equals-`self` invariant, and `ValueError` on empty, all-zero, or negative ratios.\n- **`Money.__str__`**: zero-padding, negative formatting, custom currencies, large values, and `parse` round-tripping.\n\nRan `pytest -v test_money.py`: **155 passed**.",
+      "events_file": "turn-1796881629527.jsonl",
+      "nano_aiu": 23052000000,
+      "id": "TEST"
+    }
+  ],
+  "finished": "2026-12-10T00:48:38.045816",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 23,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

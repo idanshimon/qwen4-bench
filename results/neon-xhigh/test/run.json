@@ -1,0 +1,139 @@
+{
+  "model": "neon-xhigh",
+  "label": "Gemini 4 Neon, reasoning effort xhigh (GitHub Copilot API)",
+  "reasoning": "xhigh: reasoning_effort=xhigh",
+  "task": "test",
+  "started": "2026-12-10T00:47:38.976318",
+  "turns": [
+    {
+      "id": "TEST",
+      "wall_s": 218.15,
+      "requests": 10,
+      "tool_calls": 9,
+      "hit_step_cap": false,
+      "final": "Created `test_money.py` with comprehensive pytest coverage for `money.Money` (without modifying `money.py`):\n\n- **Basics (`TestMoneyBasics`)**: default `\"USD\"` currency, custom currencies, equality, immutability (`FrozenInstanceError`), and hashability.\n- **`Money.parse` (`TestParse`)**: documented examples (`'12.34'`, `'-0.5'`, `'7'`), whole numbers, 1- and 2-decimal amounts, negative and zero variants, leading zeros, surrounding whitespace, large exact amounts, custom currencies, and `ValueError` cases (3+ decimals, empty/whitespace, leading/trailing dot, invalid signs, commas/non-dot separators, extra text, scientific notation, etc.).\n- **`Money.__add__` (`TestAdd`)**: positive/negative/zero sums, exact arithmetic (`0.1 + 0.2 == 0.3`), currency preservation, commutativity/associativity, and `ValueError` on currency mismatch (including zero amounts and case differences).\n- **`Money.allocate` (`TestAllocate`)**: even splits, remainder distribution one cent at a time to earliest parts, unequal/single/scaled/mixed-zero ratios, zero/negative/large amounts, currency preservation, non-mutation of input list, total-conservation invariant across amounts and ratios, and `ValueError` for empty, all-zero, or negative ratios.\n- **`Money.__str__` (`TestStr`)**: zero-padded cents, whole amounts, sub-dollar and larger negative amounts, custom currencies, large values, and round-trip consistency with `Money.parse`.\n\nVerified with `pytest`: **225 passed in 0.05s** (with 100% line coverage o",
+      "req_log": [
+        {
+          "wall_s": 4.902,
+          "retries": 0,
+          "prompt_tokens": 336,
+          "completion_tokens": 37,
+          "cached_tokens": 0,
+          "reasoning_chars": 501,
+          "reasoning_tokens": 16,
+          "nano_aiu": 156300000,
+          "timings": null
+        },
+        {
+          "wall_s": 3.124,
+          "retries": 0,
+          "prompt_tokens": 912,
+          "completion_tokens": 41,
+          "cached_tokens": 0,
+          "reasoning_chars": 798,
+          "reasoning_tokens": 14,
+          "nano_aiu": 335100000,
+          "timings": null
+        },
+        {
+          "wall_s": 143.548,
+          "retries": 0,
+          "prompt_tokens": 1101,
+          "completion_tokens": 17550,
+          "cached_tokens": 0,
+          "reasoning_chars": 13232,
+          "reasoning_tokens": 13455,
+          "nano_aiu": 26655300000,
+          "timings": null
+        },
+        {
+          "wall_s": 4.167,
+          "retries": 0,
+          "prompt_tokens": 18693,
+          "completion_tokens": 33,
+          "cached_tokens": 0,
+          "reasoning_chars": 1449,
+          "reasoning_tokens": 14,
+          "nano_aiu": 5657400000,
+          "timings": null
+        },
+        {
+          "wall_s": 5.633,
+          "retries": 0,
+          "prompt_tokens": 21053,
+          "completion_tokens": 101,
+          "cached_tokens": 18694,
+          "reasoning_chars": 1257,
+          "reasoning_tokens": 47,
+          "nano_aiu": 1139610000,
+          "timings": null
+        },
+        {
+          "wall_s": 4.803,
+          "retries": 0,
+          "prompt_tokens": 21247,
+          "completion_tokens": 214,
+          "cached_tokens": 19004,
+          "reasoning_chars": 466,
+          "reasoning_tokens": 41,
+          "nano_aiu": 1278960000,
+          "timings": null
+        },
+        {
+          "wall_s": 14.288,
+          "retries": 0,
+          "prompt_tokens": 22348,
+          "completion_tokens": 1332,
+          "cached_tokens": 19198,
+          "reasoning_chars": 2276,
+          "reasoning_tokens": 155,
+          "nano_aiu": 3230970000,
+          "timings": null
+        },
+        {
+          "wall_s": 18.5,
+          "retries": 0,
+          "prompt_tokens": 24047,
+          "completion_tokens": 1220,
+          "cached_tokens": 21462,
+          "reasoning_chars": 1390,
+          "reasoning_tokens": 44,
+          "nano_aiu": 2927430000,
+          "timings": null
+        },
+        {
+          "wall_s": 9.621,
+          "retries": 0,
+          "prompt_tokens": 25313,
+          "completion_tokens": 55,
+          "cached_tokens": 21998,
+          "reasoning_chars": 2143,
+          "reasoning_tokens": 34,
+          "nano_aiu": 1406970000,
+          "timings": null
+        },
+        {
+          "wall_s": 6.576,
+          "retries": 0,
+          "prompt_tokens": 25700,
+          "completion_tokens": 435,
+          "cached_tokens": 23264,
+          "reasoning_chars": 542,
+          "reasoning_tokens": 51,
+          "nano_aiu": 1732260000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:51:17.123100",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 25,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

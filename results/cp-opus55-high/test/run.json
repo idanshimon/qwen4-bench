@@ -1,0 +1,47 @@
+{
+  "model": "cp-opus55-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "claude-opus-5.5",
+  "reasoning": "high",
+  "byok": false,
+  "task": "test",
+  "started": "2026-12-10T00:43:42.543020",
+  "turns": [
+    {
+      "wall_s": 60.66,
+      "exit": 0,
+      "session_id": "87a8ed3a-07ee-4301-8d7c-de7bc10a20f0",
+      "usage": {
+        "premiumRequests": 15,
+        "totalApiDurationMs": 57229,
+        "sessionDurationMs": 59830,
+        "codeChanges": {
+          "linesAdded": 301,
+          "linesRemoved": 0,
+          "filesModified": [
+            "<scratch>/cp-opus55-high/test/workspace/test_money.py"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 24420160000,
+      "premium_requests_session_total": 15,
+      "model_calls": 6,
+      "tool_calls": 5,
+      "final": "I wrote `test_money.py` and the suite passes: 234 tests pass and 5 are marked as expected failures (`xfail`) because they cover two bugs I found. I didn't change `money.py`.\n\n**What's tested:**\n- **`parse`:** the examples in the docstring, whole numbers, one and two decimal places, negative numbers, zero and negative zero, leading zeros, very large amounts (checked to be exact), surrounding whitespace, and the currency argument. It also checks that about 20 bad inputs raise `ValueError`, including 3 decimal places, `1.`, `.5`, `+5`, `1,000`, `1e3`, `$5`, `nan` and an empty string.\n- **`+` (add):** same currency, negative amounts and zero, order doesn't matter, the originals aren't changed, `0.1 + 0.2 == 0.3` exactly, and different currencies raise an error (currency codes are case-sensitive).\n- **`allocate`:** exact expected splits, extra cents going to the earliest parts, negative amounts, the currency carried through, and the inputs left unchanged. For both a fixed set of amounts and every small combination, it checks that the parts add back up to the original. Empty, all-zero or negative ratios raise `ValueError`.\n- **`__str__`:** amounts with zero padding, negative amounts below one unit (e.g. `-0.50`), no thousands separators, other currencies, and that printing then parsing gives back the same value.\n\n**Bugs found:** each is a test that fails now and will start failing the suite once it's fixed, so the marker then needs removing.\n1. **`allocate` can give money to a part",
+      "events_file": "turn-1796881422543.jsonl",
+      "nano_aiu": 24420160000,
+      "id": "TEST"
+    }
+  ],
+  "finished": "2026-12-10T00:44:43.211295",
+  "grade": {
+    "suite_exists": true,
+    "green_on_original": true,
+    "money_untouched": true,
+    "n_tests": 32,
+    "mutants_killed": 9,
+    "mutants_total": 9,
+    "survived": []
+  }
+}

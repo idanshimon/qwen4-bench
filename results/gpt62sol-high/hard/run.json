@@ -1,0 +1,70 @@
+{
+  "model": "gpt62sol-high",
+  "label": "GPT-6.2 Sol, reasoning effort high (GitHub Copilot Responses API)",
+  "reasoning": "high: reasoning.effort=high",
+  "task": "hard",
+  "started": "2026-12-10T00:46:35.258117",
+  "turns": [
+    {
+      "id": "HARD",
+      "wall_s": 65.94,
+      "requests": 4,
+      "tool_calls": 5,
+      "hit_step_cap": false,
+      "final": "Implemented `IntervalSet` in `intervals.py` using only the standard library. It uses bisect over bounded blocks in a balanced tree, so updates avoid shifting a flat list and meet the requested amortized complexity.\n\nAdded `test_intervals.py` with boundary cases, set-operation independence checks, and randomized comparisons against Python sets. `pytest -q`: **50 passed**.",
+      "req_log": [
+        {
+          "wall_s": 6.477,
+          "retries": 0,
+          "prompt_tokens": 444,
+          "completion_tokens": 352,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 317,
+          "nano_aiu": 440800000,
+          "timings": null
+        },
+        {
+          "wall_s": 52.006,
+          "retries": 0,
+          "prompt_tokens": 1135,
+          "completion_tokens": 7798,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 2402,
+          "nano_aiu": 8078450000,
+          "timings": null
+        },
+        {
+          "wall_s": 2.258,
+          "retries": 0,
+          "prompt_tokens": 8973,
+          "completion_tokens": 62,
+          "cached_tokens": 1069,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 2045390000,
+          "timings": null
+        },
+        {
+          "wall_s": 4.781,
+          "retries": 0,
+          "prompt_tokens": 9092,
+          "completion_tokens": 289,
+          "cached_tokens": 8907,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 206,
+          "nano_aiu": 421020000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T00:47:41.193444",
+  "grade": {
+    "hidden_passed": 9,
+    "hidden_total": 9,
+    "failed": [],
+    "own_tests_green": true
+  }
+}
