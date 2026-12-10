@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).parent
 SPOT_PER_HOUR = 1.030922      # prices.azure.com, queried 2026-12-10, NC24ads_A100_v4 Spot, swedencentral
 PAYG_PER_HOUR = 4.775
 USD_PER_AIU = 0.01
-TASKS = ["build", "fix", "test", "hard"]
+TASKS = ["build", "fix", "test", "hard", "snake3d"]
 
 
 def turn_cost(run, t):
@@ -37,6 +37,7 @@ def quality(task, g):
     if task == "test":
         if not g.get("suite_exists"): return 0.0, "no test suite written"
         return (g["mutants_killed"] / g["mutants_total"]) * (1 if g["green_on_original"] else 0), f"{g['n_tests']} tests, {g['mutants_killed']}/{g['mutants_total']} mutants"
+    if task == "snake3d": return g["met"] / g["total"], f"{g['met']}/{g['total']} req"
     if task == "hard": return g["hidden_passed"] / max(1, g["hidden_total"]), f"{g['hidden_passed']}/{g['hidden_total']} hidden, own tests {'green' if g['own_tests_green'] else 'RED'}"
 
 

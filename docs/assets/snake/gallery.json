@@ -1,0 +1,35 @@
+{
+ "cp-gpt62sol-high": {
+  "eaten": 3
+ },
+ "cp-neon-high": {
+  "eaten": 3
+ },
+ "cp-neon-xhigh": {
+  "eaten": 3
+ },
+ "cp-opus55": {
+  "eaten": 3
+ },
+ "cp-opus55-high": {
+  "eaten": 3
+ },
+ "cp-qwen4-origq4-high": {
+  "eaten": 3
+ },
+ "gpt62sol-high": {
+  "eaten": 3
+ },
+ "neon-high": {
+  "eaten": 3
+ },
+ "opus55": {
+  "eaten": 3
+ },
+ "opus55-high": {
+  "eaten": 3
+ },
+ "qwen4-origq4-high": {
+  "eaten": 3
+ }
+}

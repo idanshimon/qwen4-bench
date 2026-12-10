@@ -34,6 +34,10 @@ def grade_hard(ws):
         return {"hidden_passed": 0, "hidden_total": 9, "failed": ["<collection error: intervals.py missing or not importable>"], "own_tests_green": False}
     return {"hidden_passed": len(p), "hidden_total": total, "failed": f, "own_tests_green": own.returncode == 0}
 
+def grade_snake3d(ws):
+    sys.path.insert(0, HERE); from hidden_snake3d import grade
+    return grade(ws)
+
 def grade_test(ws):
     sys.path.insert(0, HERE); from mutants import MUTANTS
     orig = open(os.path.join(HERE, "..", "fixtures", "testme", "money.py")).read()
@@ -56,4 +60,4 @@ def grade_test(ws):
 
 if __name__ == "__main__":
     task, ws = sys.argv[1], os.path.abspath(sys.argv[2])
-    print(json.dumps({"build": grade_build, "fix": grade_fix, "test": grade_test, "hard": grade_hard}[task](ws)))
+    print(json.dumps({"build": grade_build, "fix": grade_fix, "test": grade_test, "hard": grade_hard, "snake3d": grade_snake3d}[task](ws)))

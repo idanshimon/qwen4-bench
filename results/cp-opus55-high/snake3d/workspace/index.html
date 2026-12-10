@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D Snake</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1117; color: #e6edf3;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; overflow: hidden; }
+  #c { display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+  #c.dragging { cursor: grabbing; }
+  #hud { position: fixed; top: 12px; left: 14px; pointer-events: none; text-shadow: 0 1px 3px #000; }
+  #score { font-size: 26px; font-weight: 700; }
+  #help { margin-top: 6px; font-size: 13px; line-height: 1.5; opacity: .8; }
+  #status { position: fixed; left: 50%; top: 42%; transform: translate(-50%, -50%);
+    font-size: 30px; font-weight: 700; text-align: center; pointer-events: none;
+    text-shadow: 0 2px 8px #000; white-space: pre-line; }
+  #status.over { color: #ff6b6b; }
+  #status small { display: block; font-size: 16px; font-weight: 400; color: #e6edf3; margin-top: 8px; }
+  #nogl { display: none; position: fixed; inset: 0; align-items: center; justify-content: center; font-size: 20px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="score">Score: 0</div>
+  <div id="help">
+    Arrows: move on x/z plane &nbsp;·&nbsp; W / S: up / down<br>
+    Drag: rotate view &nbsp;·&nbsp; Wheel: zoom &nbsp;·&nbsp; Space / R: restart
+  </div>
+</div>
+<div id="status"></div>
+<div id="nogl">WebGL is not available in this browser.</div>
+<script>
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- game logic
+  var N = 10;
+  var TICK_MS = 180;
+
+  function hashSeed(seed) {
+    if (typeof seed === 'number' && isFinite(seed)) return (Math.floor(seed) >>> 0);
+    var s = String(seed), h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h;
+  }
+  function mulberry32(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  var snake, dir, food, score, alive, won, rng, timer = null, startOnKey = true, ticks = 0;
+
+  function inBounds(p) {
+    return p[0] >= 0 && p[0] < N && p[1] >= 0 && p[1] < N && p[2] >= 0 && p[2] < N;
+  }
+  function same(a, b) { return a[0] === b[0] && a[1] === b[1] && a[2] === b[2]; }
+
+  function spawnFood() {
+    var occ = {};
+    for (var i = 0; i < snake.length; i++) occ[snake[i].join(',')] = true;
+    var free = [];
+    for (var x = 0; x < N; x++) for (var y = 0; y < N; y++) for (var z = 0; z < N; z++) {
+      if (!occ[x + ',' + y + ',' + z]) free.push([x, y, z]);
+    }
+    if (free.length === 0) return null;
+    return free[Math.floor(rng() * free.length)];
+  }
+
+  function newGame(seed) {
+    if (seed === undefined || seed === null) seed = (Math.random() * 4294967296) >>> 0;
+    rng = mulberry32(hashSeed(seed));
+    var c = Math.floor(N / 2);
+    snake = [[c, c, c], [c - 1, c, c], [c - 2, c, c]];
+    dir = [1, 0, 0];
+    score = 0;
+    alive = true;
+    won = false;
+    ticks = 0;
+    food = spawnFood();
+    updateHud();
+  }
+
+  function setDir(dx, dy, dz) {
+    var d = [Number(dx), Number(dy), Number(dz)];
+    var nz = 0;
+    for (var i = 0; i < 3; i++) {
+      if (d[i] !== 0 && d[i] !== 1 && d[i] !== -1) return false;
+      if (d[i] !== 0) nz++;
+    }
+    if (nz !== 1 || !alive) return false;
+    // Ignore a turn that would go straight back into the neck.
+    if (snake.length > 1) {
+      var h = snake[0], nk = snake[1];
+      if (h[0] + d[0] === nk[0] && h[1] + d[1] === nk[1] && h[2] + d[2] === nk[2]) return false;
+    }
+    dir = d;
+    return true;
+  }
+
+  function step() {
+    if (!alive) return;
+    ticks++;
+    var h = snake[0];
+    var nh = [h[0] + dir[0], h[1] + dir[1], h[2] + dir[2]];
+    if (!inBounds(nh)) { gameOver(); return; }
+    var eating = food !== null && same(nh, food);
+    // When not eating, the tail cell is vacated this tick, so it is safe to enter.
+    var checkLen = eating ? snake.length : snake.length - 1;
+    for (var i = 0; i < checkLen; i++) {
+      if (same(snake[i], nh)) { gameOver(); return; }
+    }
+    snake.unshift(nh);
+    if (eating) {
+      score++;
+      food = spawnFood();
+      if (food === null) { won = true; alive = false; stopTimer(); }
+    } else {
+      snake.pop();
+    }
+    updateHud();
+  }
+
+  function gameOver() {
+    alive = false;
+    stopTimer();
+    updateHud();
+  }
+
+  function startTimer() {
+    stopTimer();
+    timer = setInterval(step, TICK_MS);
+    updateHud();
+  }
+  function stopTimer() {
+    if (timer !== null) { clearInterval(timer); timer = null; }
+  }
+
+  // ---------------------------------------------------------------- HUD
+  var scoreEl = document.getElementById('score');
+  var statusEl = document.getElementById('status');
+  function updateHud() {
+    scoreEl.textContent = 'Score: ' + score;
+    if (!alive) {
+      statusEl.className = 'over';
+      statusEl.innerHTML = (won ? 'You win!' : 'Game Over') +
+        '<small>Score ' + score + ' — press Space or R to restart</small>';
+    } else if (timer === null && startOnKey) {
+      statusEl.className = '';
+      statusEl.innerHTML = '3D Snake<small>Press an arrow key, W/S or Space to start</small>';
+    } else {
+      statusEl.className = '';
+      statusEl.innerHTML = '';
+    }
+  }
+
+  // ---------------------------------------------------------------- input
+  var KEYS = {
+    ArrowLeft: [-1, 0, 0], ArrowRight: [1, 0, 0],
+    ArrowUp: [0, 0, -1], ArrowDown: [0, 0, 1],
+    w: [0, 1, 0], W: [0, 1, 0], s: [0, -1, 0], S: [0, -1, 0]
+  };
+  window.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === ' ' || k === 'Spacebar' || k === 'r' || k === 'R' || e.code === 'Space' || e.code === 'KeyR') {
+      e.preventDefault();
+      startOnKey = false;
+      newGame();
+      startTimer();
+      return;
+    }
+    var d = KEYS[k];
+    if (!d && e.code === 'KeyW') d = KEYS.w;
+    if (!d && e.code === 'KeyS') d = KEYS.s;
+    if (d) {
+      e.preventDefault();
+      setDir(d[0], d[1], d[2]);
+      if (startOnKey && timer === null && alive) { startOnKey = false; startTimer(); }
+    }
+  });
+
+  // ---------------------------------------------------------------- public test API
+  window.game = {
+    reset: function (seed) { stopTimer(); startOnKey = false; newGame(seed); return this.state(); },
+    step: function () { step(); return this.state(); },
+    setDir: function (dx, dy, dz) { return setDir(dx, dy, dz); },
+    start: function () { startOnKey = false; if (alive) startTimer(); },
+    pause: function () { stopTimer(); updateHud(); },
+    state: function () {
+      return {
+        snake: snake.map(function (p) { return p.slice(); }),
+        food: food ? food.slice() : null,
+        score: score,
+        alive: alive,
+        dir: dir.slice(),
+        n: N
+      };
+    }
+  };
+
+  newGame();
+
+  // ---------------------------------------------------------------- WebGL rendering
+  var canvas = document.getElementById('c');
+  var gl = canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true }) ||
+           canvas.getContext('experimental-webgl', { preserveDrawingBuffer: true });
+  if (!gl) { document.getElementById('nogl').style.display = 'flex'; return; }
+
+  function compile(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function program(vs, fs) {
+    var p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  var litProg = program(
+    'attribute vec3 aPos; attribute vec3 aNor;' +
+    'uniform mat4 uVP; uniform mat4 uM;' +
+    'varying vec3 vNor; varying vec3 vWorld;' +
+    'void main(){ vec4 w = uM * vec4(aPos,1.0); vWorld = w.xyz;' +
+    ' vNor = normalize((uM * vec4(aNor, 0.0)).xyz); gl_Position = uVP * w; }',
+    'precision mediump float;' +
+    'uniform vec3 uColor; uniform vec3 uEye; uniform float uAlpha;' +
+    'varying vec3 vNor; varying vec3 vWorld;' +
+    'void main(){ vec3 n = normalize(vNor);' +
+    ' vec3 L = normalize(vec3(0.45, 0.85, 0.35));' +
+    ' float diff = max(dot(n, L), 0.0);' +
+    ' vec3 V = normalize(uEye - vWorld); vec3 H = normalize(L + V);' +
+    ' float spec = pow(max(dot(n, H), 0.0), 32.0) * 0.35;' +
+    ' float fill = max(dot(n, normalize(vec3(-0.5, 0.2, -0.6))), 0.0) * 0.2;' +
+    ' vec3 c = uColor * (0.3 + 0.7 * diff + fill) + vec3(spec);' +
+    ' gl_FragColor = vec4(c, uAlpha); }'
+  );
+  var lineProg = program(
+    'attribute vec3 aPos; uniform mat4 uVP; void main(){ gl_Position = uVP * vec4(aPos,1.0); }',
+    'precision mediump float; uniform vec4 uColor; void main(){ gl_FragColor = uColor; }'
+  );
+
+  var lit = {
+    aPos: gl.getAttribLocation(litProg, 'aPos'), aNor: gl.getAttribLocation(litProg, 'aNor'),
+    uVP: gl.getUniformLocation(litProg, 'uVP'), uM: gl.getUniformLocation(litProg, 'uM'),
+    uColor: gl.getUniformLocation(litProg, 'uColor'), uEye: gl.getUniformLocation(litProg, 'uEye'),
+    uAlpha: gl.getUniformLocation(litProg, 'uAlpha')
+  };
+  var ln = {
+    aPos: gl.getAttribLocation(lineProg, 'aPos'),
+    uVP: gl.getUniformLocation(lineProg, 'uVP'), uColor: gl.getUniformLocation(lineProg, 'uColor')
+  };
+
+  // Unit cube centered at origin (interleaved position + normal).
+  var cubeData = (function () {
+    var faces = [
+      [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
+      [[0, 1, 0], [0, 0, 1], [1, 0, 0]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
+      [[0, 0, 1], [1, 0, 0], [0, 1, 0]], [[0, 0, -1], [0, 1, 0], [1, 0, 0]]
+    ];
+    var out = [];
+    faces.forEach(function (f) {
+      var n = f[0], u = f[1], v = f[2];
+      var corner = function (a, b) {
+        return [n[0] * .5 + u[0] * a + v[0] * b, n[1] * .5 + u[1] * a + v[1] * b, n[2] * .5 + u[2] * a + v[2] * b];
+      };
+      var q = [corner(-.5, -.5), corner(.5, -.5), corner(.5, .5), corner(-.5, .5)];
+      [0, 1, 2, 0, 2, 3].forEach(function (i) { out.push(q[i][0], q[i][1], q[i][2], n[0], n[1], n[2]); });
+    });
+    return new Float32Array(out);
+  })();
+  var cubeBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, cubeData, gl.STATIC_DRAW);
+
+  // World coords: cell (x,y,z) center is at (x - N/2 + .5, ...), board spans [-N/2, N/2].
+  var H = N / 2;
+  function lineBuffer(arr) {
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(arr), gl.STATIC_DRAW);
+    return { buf: b, count: arr.length / 3 };
+  }
+  var floorGrid = (function () {
+    var a = [];
+    for (var i = 0; i <= N; i++) {
+      var t = i - H;
+      a.push(t, -H, -H, t, -H, H);
+      a.push(-H, -H, t, H, -H, t);
+    }
+    return lineBuffer(a);
+  })();
+  var backGrid = (function () {
+    var a = [];
+    for (var i = 0; i <= N; i++) {
+      var t = i - H;
+      a.push(t, -H, -H, t, H, -H); a.push(-H, t, -H, H, t, -H);   // back wall z=-H
+      a.push(-H, t, -H, -H, t, H); a.push(-H, -H, t, -H, H, t);   // left wall x=-H
+    }
+    return lineBuffer(a);
+  })();
+  var boxEdges = (function () {
+    var a = [], c = [-H, H];
+    for (var i = 0; i < 2; i++) for (var j = 0; j < 2; j++) {
+      a.push(-H, c[i], c[j], H, c[i], c[j]);
+      a.push(c[i], -H, c[j], c[i], H, c[j]);
+      a.push(c[i], c[j], -H, c[i], c[j], H);
+    }
+    return lineBuffer(a);
+  })();
+  var dynLineBuf = gl.createBuffer();
+
+  // ---- minimal matrix math (column-major Float32Array(16))
+  function perspective(fovy, aspect, near, far) {
+    var f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far), m = new Float32Array(16);
+    m[0] = f / aspect; m[5] = f; m[10] = (far + near) * nf; m[11] = -1; m[14] = 2 * far * near * nf;
+    return m;
+  }
+  function lookAt(e, c, up) {
+    var zx = e[0] - c[0], zy = e[1] - c[1], zz = e[2] - c[2];
+    var l = Math.hypot(zx, zy, zz); zx /= l; zy /= l; zz /= l;
+    var xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+    l = Math.hypot(xx, xy, xz); xx /= l; xy /= l; xz /= l;
+    var yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+    var m = new Float32Array(16);
+    m[0] = xx; m[4] = xy; m[8] = xz;
+    m[1] = yx; m[5] = yy; m[9] = yz;
+    m[2] = zx; m[6] = zy; m[10] = zz;
+    m[12] = -(xx * e[0] + xy * e[1] + xz * e[2]);
+    m[13] = -(yx * e[0] + yy * e[1] + yz * e[2]);
+    m[14] = -(zx * e[0] + zy * e[1] + zz * e[2]);
+    m[15] = 1;
+    return m;
+  }
+  function mul(a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) {
+      var s = 0;
+      for (var k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
+      o[c * 4 + r] = s;
+    }
+    return o;
+  }
+  function trs(tx, ty, tz, sx, sy, sz) {
+    var m = new Float32Array(16);
+    m[0] = sx; m[5] = sy; m[10] = sz; m[12] = tx; m[13] = ty; m[14] = tz; m[15] = 1;
+    return m;
+  }
+
+  // ---- camera (orbit)
+  var cam = { yaw: 0.6, pitch: 0.5, dist: 27 };
+  var drag = null;
+  canvas.addEventListener('pointerdown', function (e) {
+    drag = { x: e.clientX, y: e.clientY };
+    canvas.classList.add('dragging');
+    if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    cam.yaw -= (e.clientX - drag.x) * 0.008;
+    cam.pitch += (e.clientY - drag.y) * 0.008;
+    cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch));
+    drag.x = e.clientX; drag.y = e.clientY;
+  });
+  function endDrag() { drag = null; canvas.classList.remove('dragging'); }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    cam.dist = Math.max(14, Math.min(60, cam.dist * Math.exp(e.deltaY * 0.001)));
+  }, { passive: false });
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(1, Math.floor(canvas.clientWidth * dpr)), h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  }
+
+  function cellCenter(p) { return [p[0] - H + 0.5, p[1] - H + 0.5, p[2] - H + 0.5]; }
+
+  var VP, eye;
+  function drawLines(lb, color, mode) {
+    gl.useProgram(lineProg);
+    if (lit.aNor >= 0 && lit.aNor !== ln.aPos) gl.disableVertexAttribArray(lit.aNor);
+    gl.uniformMatrix4fv(ln.uVP, false, VP);
+    gl.uniform4fv(ln.uColor, color);
+    gl.bindBuffer(gl.ARRAY_BUFFER, lb.buf);
+    gl.enableVertexAttribArray(ln.aPos);
+    gl.vertexAttribPointer(ln.aPos, 3, gl.FLOAT, false, 12, 0);
+    gl.drawArrays(mode || gl.LINES, 0, lb.count);
+  }
+  function beginCubes() {
+    gl.useProgram(litProg);
+    gl.uniformMatrix4fv(lit.uVP, false, VP);
+    gl.uniform3fv(lit.uEye, eye);
+    gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf);
+    gl.enableVertexAttribArray(lit.aPos);
+    gl.vertexAttribPointer(lit.aPos, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(lit.aNor);
+    gl.vertexAttribPointer(lit.aNor, 3, gl.FLOAT, false, 24, 12);
+  }
+  function drawCube(c, s, color, alpha, sy) {
+    gl.uniformMatrix4fv(lit.uM, false, trs(c[0], c[1], c[2], s, sy || s, s));
+    gl.uniform3fv(lit.uColor, color);
+    gl.uniform1f(lit.uAlpha, alpha === undefined ? 1 : alpha);
+    gl.drawArrays(gl.TRIANGLES, 0, 36);
+  }
+
+  function render(t) {
+    resize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0.05, 0.07, 0.10, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    var cp = Math.cos(cam.pitch);
+    eye = [cam.dist * cp * Math.sin(cam.yaw), cam.dist * Math.sin(cam.pitch), cam.dist * cp * Math.cos(cam.yaw)];
+    var aspect = canvas.width / canvas.height;
+    var fov = aspect < 1 ? 2 * Math.atan(Math.tan(0.4) / aspect) : 0.8;
+    VP = mul(perspective(fov, aspect, 0.5, 200), lookAt(eye, [0, 0, 0], [0, 1, 0]));
+
+    drawLines(floorGrid, [0.35, 0.45, 0.6, 0.55]);
+    drawLines(backGrid, [0.3, 0.38, 0.5, 0.18]);
+    drawLines(boxEdges, [0.6, 0.75, 0.95, 0.9]);
+
+    // Depth cues: drop lines from head and food to the floor.
+    var drop = [];
+    var hc = cellCenter(snake[0]);
+    drop.push(hc[0], hc[1], hc[2], hc[0], -H, hc[2]);
+    var fc = food ? cellCenter(food) : null;
+    if (fc) drop.push(fc[0], fc[1], fc[2], fc[0], -H, fc[2]);
+    gl.bindBuffer(gl.ARRAY_BUFFER, dynLineBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(drop), gl.DYNAMIC_DRAW);
+    drawLines({ buf: dynLineBuf, count: drop.length / 3 }, [1, 1, 1, 0.35]);
+
+    beginCubes();
+    // Snake
+    var len = snake.length;
+    for (var i = 0; i < len; i++) {
+      var c = cellCenter(snake[i]);
+      var k = len > 1 ? i / (len - 1) : 0;
+      var col = i === 0 ? (alive ? [0.55, 1.0, 0.45] : [1.0, 0.35, 0.3])
+                        : [0.15 + 0.1 * (1 - k), 0.75 - 0.3 * k, 0.35 - 0.1 * k];
+      drawCube(c, i === 0 ? 0.92 : 0.82, col);
+    }
+    // Food (pulsing)
+    if (fc) {
+      var pulse = 0.62 + 0.1 * Math.sin(t * 0.006);
+      drawCube(fc, pulse, [1.0, 0.3, 0.25]);
+    }
+    // Floor shadows (flat squares) for head and food
+    gl.depthMask(false);
+    drawCube([hc[0], -H + 0.01, hc[2]], 0.9, [0.4, 1.0, 0.4], 0.35, 0.01);
+    if (fc) drawCube([fc[0], -H + 0.01, fc[2]], 0.7, [1.0, 0.35, 0.3], 0.4, 0.01);
+    gl.depthMask(true);
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

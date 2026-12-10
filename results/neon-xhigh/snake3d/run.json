@@ -1,0 +1,70 @@
+{
+ "model": "neon-xhigh",
+ "label": "Gemini 4 Neon, reasoning effort xhigh (GitHub Copilot API)",
+ "reasoning": "xhigh: reasoning_effort=xhigh",
+ "task": "snake3d",
+ "started": "2026-12-10T01:35:47.360115",
+ "turns": [
+  {
+   "id": "SNAKE3D",
+   "wall_s": 1148.84,
+   "requests": 3,
+   "tool_calls": 2,
+   "hit_step_cap": false,
+   "final": "",
+   "req_log": [
+    {
+     "wall_s": 4.802,
+     "retries": 0,
+     "prompt_tokens": 753,
+     "completion_tokens": 60,
+     "cached_tokens": 0,
+     "reasoning_chars": 494,
+     "reasoning_tokens": 24,
+     "nano_aiu": 315900000,
+     "timings": null
+    },
+    {
+     "wall_s": 6.036,
+     "retries": 0,
+     "prompt_tokens": 967,
+     "completion_tokens": 102,
+     "cached_tokens": 0,
+     "reasoning_chars": 2383,
+     "reasoning_tokens": 67,
+     "nano_aiu": 443100000,
+     "timings": null
+    },
+    {
+     "wall_s": 265.224,
+     "retries": 1,
+     "prompt_tokens": 1152,
+     "completion_tokens": 32000,
+     "cached_tokens": 0,
+     "reasoning_chars": 14962,
+     "reasoning_tokens": 17492,
+     "nano_aiu": 48345600000,
+     "timings": null
+    }
+   ]
+  }
+ ],
+ "finished": "2026-12-10T01:54:56.197847",
+ "grade": {
+  "requirements": {
+   "R1": false,
+   "R2": false,
+   "R3": false,
+   "R4": false,
+   "R5": false,
+   "R6": false,
+   "R7": false,
+   "R8": false,
+   "R9": false
+  },
+  "met": 0,
+  "total": 9,
+  "note": "no index.html"
+ },
+ "note": "Third request hit max_tokens=32000 (17,492 reasoning tokens + the start of a write_file call holding the whole game); the cut-off tool call was never executed, so no index.html exists. About 870 s of the 1149 s were a request whose stream dropped (ChunkedEncodingError) and was retried by the harness. Same failure mode as neon-xhigh on the hard task. No rerun with a larger budget (spec R-CLEAN)."
+}

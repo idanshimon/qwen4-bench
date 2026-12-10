@@ -1,0 +1,57 @@
+{
+  "model": "cp-opus55-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "claude-opus-5.5",
+  "reasoning": "high",
+  "byok": false,
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.686937",
+  "turns": [
+    {
+      "wall_s": 154.06,
+      "exit": 0,
+      "session_id": "d0509a40-e961-4cbc-8d00-fc4628864f66",
+      "usage": {
+        "premiumRequests": 15,
+        "totalApiDurationMs": 149856,
+        "sessionDurationMs": 151309,
+        "codeChanges": {
+          "linesAdded": 602,
+          "linesRemoved": 1,
+          "filesModified": [
+            "/private<tmp>/qwen4-bench-copilot/cp-opus55-high/snake3d/workspace/index.html",
+            "<tmp>/qwen4-bench-copilot/cp-opus55-high/snake3d/copilot-home/session-state/d0509a40-e961-4cbc-8d00-fc4628864f66/files/test.js"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 67742480000,
+      "premium_requests_session_total": 15,
+      "model_calls": 13,
+      "tool_calls": 14,
+      "final": "I built the 3D Snake game as a single self-contained `index.html`. It has hand-written WebGL rendering and makes no external requests. I could not open it in a real browser, because permission to look for or install one was denied. That means the WebGL drawing and the shaders compiling without console errors (R9) are still unconfirmed.\n\n**What I checked:** I ran the game's code in Node with a fake page and a fake WebGL, and all of these passed:\n- Starting length, board size and direction rules, including ignored reversals into the neck and invalid `setDir` values.\n- Every key mapping (arrows, W/S, Space, R).\n- Same seed gives the same food sequence, and food never lands on the snake.\n- Growth and score, hitting a wall, and hitting the snake's own body.\n- After `game.reset()` nothing moves until `game.start()`, and key presses don't start it either.\n- No external URLs in the file.\n\n**How it plays:**\n- Arrow keys are fixed to the board axes, not to the camera: \u2190/\u2192 is \u2212x/+x and \u2191/\u2193 is \u2212z/+z. In the starting view, \u2191 moves away from you. W/S go up/down.\n- On first load the game waits until you press an arrow, W/S or Space.\n- Drag to rotate the view; the mouse wheel zooms.\n- Lines drop from the snake's head and the food to the floor to help judge height.\n- The test API also has a `game.pause()`, and `game.reset()` with no seed uses a random one.\n\nThe test script is in the session `files/` folder, not in the workspace.",
+      "events_file": "turn-1796884547687.jsonl",
+      "nano_aiu": 67742480000,
+      "id": "SNAKE3D"
+    }
+  ],
+  "finished": "2026-12-10T01:38:21.755228",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 38
+  }
+}

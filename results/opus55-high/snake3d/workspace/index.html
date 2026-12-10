@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>3D Snake</title>
+<style>body{margin:0;background:#111;color:#eee;font-family:sans-serif;overflow:hidden}
+#hud{position:absolute;top:8px;left:10px;font-size:20px}#msg{color:#f66;font-weight:bold}
+canvas{display:block;width:100vw;height:100vh;cursor:grab}</style></head>
+<body><div id="hud">Score: <span id="score">0</span> <span id="msg"></span><br><small>Arrows: x/z, W/S: up/down, drag: rotate, Space/R: restart</small></div>
+<canvas id="c"></canvas>
+<script>
+(function(){
+var N=10,snake,food,score,alive,dir,pending,rng,timer=null,TICK=250;
+function mkRng(s){s=(s>>>0)||1;return function(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296;};}
+function onSnake(p){return snake.some(function(s){return s[0]==p[0]&&s[1]==p[1]&&s[2]==p[2];});}
+function spawn(){var free=[];for(var x=0;x<N;x++)for(var y=0;y<N;y++)for(var z=0;z<N;z++)if(!onSnake([x,y,z]))free.push([x,y,z]);
+ food=free.length?free[Math.floor(rng()*free.length)]:null;}
+function reset(seed){stop();rng=mkRng(seed===undefined?(Date.now()&0xffffffff):seed);
+ var m=N>>1;snake=[[m,m,m],[m-1,m,m],[m-2,m,m]];dir=[1,0,0];pending=null;score=0;alive=true;spawn();hud();}
+function setDir(dx,dy,dz){var d=[dx|0,dy|0,dz|0];var nz=d.filter(function(v){return v!==0;});
+ if(nz.length!==1||Math.abs(nz[0])!==1||!alive)return false;
+ var h=snake[0],nk=snake[1];if(nk&&h[0]+d[0]==nk[0]&&h[1]+d[1]==nk[1]&&h[2]+d[2]==nk[2])return false;
+ pending=d;return true;}
+function step(){if(!alive)return;if(pending){dir=pending;pending=null;}
+ var h=snake[0],n=[h[0]+dir[0],h[1]+dir[1],h[2]+dir[2]];
+ if(n.some(function(v){return v<0||v>=N;})){die();return;}
+ var eat=food&&n[0]==food[0]&&n[1]==food[1]&&n[2]==food[2];
+ var body=eat?snake:snake.slice(0,-1);
+ if(body.some(function(s){return s[0]==n[0]&&s[1]==n[1]&&s[2]==n[2];})){die();return;}
+ snake.unshift(n);if(eat){score++;spawn();}else snake.pop();hud();}
+function die(){alive=false;stop();hud();}
+function start(){stop();timer=setInterval(step,TICK);}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+function hud(){document.getElementById('score').textContent=score;document.getElementById('msg').textContent=alive?'':'GAME OVER — press Space or R';}
+window.game={reset:reset,step:step,setDir:setDir,start:start,stop:stop,
+ state:function(){return{snake:snake.map(function(s){return s.slice();}),food:food?food.slice():null,score:score,alive:alive,dir:dir.slice(),n:N};}};
+addEventListener('keydown',function(e){var k=e.key,u=true;
+ if(k=='ArrowLeft')setDir(-1,0,0);else if(k=='ArrowRight')setDir(1,0,0);
+ else if(k=='ArrowUp')setDir(0,0,-1);else if(k=='ArrowDown')setDir(0,0,1);
+ else if(k=='w'||k=='W')setDir(0,1,0);else if(k=='s'||k=='S')setDir(0,-1,0);
+ else if(k==' '||k=='r'||k=='R'){reset();start();}else u=false;if(u)e.preventDefault();});
+// ---- WebGL ----
+var cv=document.getElementById('c'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true});
+var yaw=0.6,pitch=0.5,drag=null;
+cv.addEventListener('mousedown',function(e){drag=[e.clientX,e.clientY];});
+addEventListener('mouseup',function(){drag=null;});
+addEventListener('mousemove',function(e){if(!drag)return;yaw+=(e.clientX-drag[0])*0.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY];});
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+var pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec3 nm;uniform mat4 M;uniform vec3 off;uniform float sc;varying float l;void main(){l=0.45+0.55*max(dot(nm,normalize(vec3(.4,.8,.5))),0.);gl_Position=M*vec4(p*sc+off,1.);}'));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform vec3 col;uniform float lit;varying float l;void main(){gl_FragColor=vec4(col*mix(1.,l,lit),1.);}'));
+gl.linkProgram(pr);gl.useProgram(pr);
+var U={};['M','off','sc','col','lit'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n);});
+var ap=gl.getAttribLocation(pr,'p'),an=gl.getAttribLocation(pr,'nm');
+// cube
+var cv3=[],F=[[0,0,1],[0,0,-1],[0,1,0],[0,-1,0],[1,0,0],[-1,0,0]];
+F.forEach(function(n){var a=n[0]?1:0,u=[n[1]||n[2]?1:0,0,0],v;var ax=n[0]?[0,1,0]:[1,0,0];var bx=n[2]?[0,1,0]:[0,0,1];if(n[0])bx=[0,0,1];
+ function P(s,t){return[0.5*n[0]+0.5*(s*ax[0]+t*bx[0]),0.5*n[1]+0.5*(s*ax[1]+t*bx[1]),0.5*n[2]+0.5*(s*ax[2]+t*bx[2])];}
+ [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]].forEach(function(q){cv3.push.apply(cv3,P(q[0],q[1]));cv3.push.apply(cv3,n);});});
+var cubeBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(cv3),gl.STATIC_DRAW);
+// grid lines: box edges + floor grid
+var L=[];function ln(a,b){L.push(a[0],a[1],a[2],0,1,0,b[0],b[1],b[2],0,1,0);}
+for(var i=0;i<=N;i++){ln([i,0,0],[i,0,N]);ln([0,0,i],[N,0,i]);}
+[[0,0],[N,0],[0,N],[N,N]].forEach(function(c){ln([c[0],0,c[1]],[c[0],N,c[1]]);});
+ln([0,N,0],[N,N,0]);ln([0,N,N],[N,N,N]);ln([0,N,0],[0,N,N]);ln([N,N,0],[N,N,N]);
+var lineBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,lineBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(L),gl.STATIC_DRAW);
+function bind(b){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(an);gl.vertexAttribPointer(an,3,gl.FLOAT,false,24,12);}
+function mul(a,b){var r=new Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];r[i*4+j]=s;}return r;}
+function persp(f,a,n,fa){var t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0];}
+function lookAt(e,c){var z=norm([e[0]-c[0],e[1]-c[1],e[2]-c[2]]),x=norm(cross([0,1,0],z)),y=cross(z,x);
+ return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1];}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+function norm(a){var l=Math.hypot(a[0],a[1],a[2]);return[a[0]/l,a[1]/l,a[2]/l];}
+function draw(){var w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h;}
+ gl.viewport(0,0,w,h);gl.clearColor(0.07,0.08,0.12,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+ var c=[N/2,N/2,N/2],d=N*2.3,e=[c[0]+d*Math.cos(pitch)*Math.sin(yaw),c[1]+d*Math.sin(pitch),c[2]+d*Math.cos(pitch)*Math.cos(yaw)];
+ gl.uniformMatrix4fv(U.M,false,mul(persp(0.9,w/Math.max(h,1),0.1,100),lookAt(e,c)));
+ bind(lineBuf);gl.uniform3f(U.off,0,0,0);gl.uniform1f(U.sc,1);gl.uniform1f(U.lit,0);gl.uniform3f(U.col,0.35,0.4,0.55);gl.drawArrays(gl.LINES,0,L.length/6);
+ bind(cubeBuf);gl.uniform1f(U.lit,1);
+ function cube(p,s,col){gl.uniform3f(U.off,p[0]+.5,p[1]+.5,p[2]+.5);gl.uniform1f(U.sc,s);gl.uniform3fv(U.col,col);gl.drawArrays(gl.TRIANGLES,0,36);}
+ snake.forEach(function(s,i){cube(s,0.9,i?[0.2,0.8,0.3]:[0.6,1,0.4]);});
+ if(food)cube(food,0.7,[1,0.3,0.3]);
+ requestAnimationFrame(draw);}
+reset();start();requestAnimationFrame(draw);
+})();
+</script></body></html>

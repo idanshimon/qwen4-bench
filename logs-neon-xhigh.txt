@@ -1,0 +1,3 @@
+  retry: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+  [neon-xhigh] SNAKE3D: 1148.84s, 3 req, 2 tools
+  [neon-xhigh] snake3d grade: {"requirements": {"R1": false, "R2": false, "R3": false, "R4": false, "R5": false, "R6": false, "R7": false, "R8": false, "R9": false}, "met": 0, "total": 9, "note": "no index.html"}

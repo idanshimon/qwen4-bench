@@ -54,6 +54,34 @@ For small, well-specified coding tasks, yes. The original **Qwen4-35B-A3B** weig
 
 Times, costs, tokens and step counts per feature are in [`results/summary.md`](results/summary.md) and [`results/summary.json`](results/summary.json). Every run keeps its transcript and the final workspace under `results/<run>/<task>/`.
 
+## Task 5: build a 3D snake game
+
+Same clean sessions, one prompt: a playable 3D Snake in **one `index.html`**, real WebGL written from scratch (no libraries, no network), a 10x10x10 grid, keyboard and mouse controls, and a `window.game` test hook. The hidden grader ([`grader/hidden_snake3d.py`](grader/hidden_snake3d.py)) opens each game in headless Chromium and checks 9 requirements: grid, movement, steering and reverse rule, eating and growth, death and restart, score and game-over text, mouse rotation (pixels change after a drag), the deterministic test API, and "WebGL draws, no console errors, no network requests".
+
+Each screenshot was taken the same way ([`snake_gallery.py`](snake_gallery.py)): `game.reset(4)`, steer to eat 3 foods, capture. Time, cost and tokens are for the whole task. The cost of every single request is in [`results/snake3d.json`](results/snake3d.json).
+
+| | Model | Harness | Requirements | Time | Cost | Requests / tools | Tokens in / out |
+|---|---|---|---|---|---|---|---|
+| <img src="docs/assets/snake/qwen4-origq4-high.jpg" width="220"> | Qwen4-35B-A3B Q4 · local A100 · high | minimal | 9/9 | 582 s | $0.167 | 29 / 28 | 568,129 / 29,443 |
+| <img src="docs/assets/snake/cp-qwen4-origq4-high.jpg" width="220"> | Qwen4-35B-A3B Q4 · local A100 · high | Copilot CLI | 9/9 | 366 s | $0.105 | 26 / 28 | AI units only |
+| <img src="docs/assets/snake/opus55.jpg" width="220"> | Opus 5.5 · default | minimal | 9/9 | 58 s | $0.170 | 5 / 4 | 27,634 / 6,333 |
+| <img src="docs/assets/snake/cp-opus55.jpg" width="220"> | Opus 5.5 · default | Copilot CLI | 9/9 | 124 s | $0.548 | 13 / 14 | AI units only |
+| <img src="docs/assets/snake/opus55-high.jpg" width="220"> | Opus 5.5 · high | minimal | 9/9 | 61 s | $0.190 | 7 / 6 | 44,600 / 7,011 |
+| <img src="docs/assets/snake/cp-opus55-high.jpg" width="220"> | Opus 5.5 · high | Copilot CLI | 9/9 | 154 s | $0.677 | 13 / 14 | AI units only |
+| <img src="docs/assets/snake/gpt62sol-high.jpg" width="220"> | GPT-6.2 Sol · high | minimal | 9/9 | 201 s | $0.324 | 11 / 15 | 209,070 / 23,264 |
+| <img src="docs/assets/snake/cp-gpt62sol-high.jpg" width="220"> | GPT-6.2 Sol · high | Copilot CLI | 9/9 | 132 s | $0.264 | 8 / 12 | AI units only |
+| <img src="docs/assets/snake/neon-high.jpg" width="220"> | Gemini 4 Neon · high | minimal | 9/9 | 282 s | $0.558 | 6 / 5 | 107,641 / 29,632 |
+| <img src="docs/assets/snake/cp-neon-high.jpg" width="220"> | Gemini 4 Neon · high | Copilot CLI | 9/9 | 276 s | $0.698 | 8 / 9 | AI units only |
+| no file written | Gemini 4 Neon · xhigh | minimal | 0/9 (failed R1, R2, R3, R4, R5, R6, R7, R8, R9) | 1149 s | $0.491 | 3 / 2 | 2,872 / 32,162 |
+| <img src="docs/assets/snake/cp-neon-xhigh.jpg" width="220"> | Gemini 4 Neon · xhigh | Copilot CLI | 9/9 | 462 s | $1.069 | 9 / 13 | AI units only |
+
+**What stands out**
+
+- Every model except one built a working game that met all 9 requirements, including Qwen in both harnesses.
+- Qwen took the most steps: 29 requests in the minimal harness against 5 for Opus 5.5. It sent 568k input tokens because it re-read the whole conversation on each step. On a local GPU those tokens cost nothing extra, so its cost is still $0.17 against $0.17 to $0.19 for Opus.
+- Gemini 4 Neon at xhigh in the minimal harness spent its whole 32,000-token answer on one reply that tried to write the full game, was cut off, and never created the file. This is the same failure as on the hard task.
+- The second GPU session for this task ran for about 26 minutes, about $0.44 at Spot. That includes the cold start.
+
 ## What we measured
 
 | Measure | How |
@@ -67,13 +95,14 @@ Times, costs, tokens and step counts per feature are in [`results/summary.md`](r
 | **Reasoning level** | Recorded in every `run.json`, along with the exact parameter we sent. |
 | **Steps** | Requests and tool calls per turn. |
 
-### The four tasks ([`tasks.yaml`](tasks.yaml))
+### The five tasks ([`tasks.yaml`](tasks.yaml))
 
 | Task | What the model gets | Hidden grader |
 |---|---|---|
 | **build** | Empty folder. Build a JSON key-value store in 3 feature turns of one session. | 12 tests, one per requirement, plus "are the model's own tests green". |
 | **fix** | `textutils.py` with 4 planted bugs and failing tests. The tests must not be edited. | 12 tests, including 4 new bad-input cases. The test file must be unchanged. |
 | **test** | A correct `money.py`. Write the tests. | The suite must pass on the real code, then catch 9 hand-made mutants. |
+| **snake3d** | Empty folder. A playable 3D snake game in one HTML file, WebGL from scratch. | 9 checks in headless Chromium through a required `window.game` hook, plus a screenshot. |
 | **hard** | Empty folder. `IntervalSet` with merge/split, set operations, gaps and an O(log n) requirement. | 9 tests, including 300 randomized comparisons against brute force and a speed test. |
 
 ### Clean sessions

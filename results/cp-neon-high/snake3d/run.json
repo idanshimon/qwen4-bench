@@ -1,0 +1,56 @@
+{
+  "model": "cp-neon-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gemini-4-neon",
+  "reasoning": "high",
+  "byok": false,
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.686979",
+  "turns": [
+    {
+      "wall_s": 276.43,
+      "exit": 0,
+      "session_id": "0e491af7-7fc8-44eb-b43e-3c2cbdc0f649",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 268483,
+        "sessionDurationMs": 273722,
+        "codeChanges": {
+          "linesAdded": 1237,
+          "linesRemoved": 0,
+          "filesModified": [
+            "/private<tmp>/qwen4-bench-copilot/cp-neon-high/snake3d/workspace/index.html"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 69843705000,
+      "premium_requests_session_total": 1,
+      "model_calls": 8,
+      "tool_calls": 9,
+      "final": "Built a self-contained 3D Snake game in `index.html` using custom raw WebGL 1.0 shaders and inline CSS/JS (zero external dependencies or requests).\n\n### What's included\n- **3D Grid & Gameplay (R1\u2013R5)**: 10\u00d710\u00d710 integer grid (`0..9`), length-3 snake starting at `[[5,4,4],[4,4,4],[3,4,4]]`, Arrow keys for X/Z and `W`/`S` for Y with neck-reversal protection, food growth/scoring never spawning on the snake, wall and self-collision game-over handling, and `Space`/`R` restart.\n- **WebGL Renderer & Camera (R7, R9)**: Custom lit 3D mesh and line shaders, perspective orbit camera with mouse-drag rotation and scroll zoom, floor/wall grid lines, 3D alignment drop-lines/shadows, directional snake eyes, and a rotating food octahedron.\n- **HUD & Test API (R6, R8)**: Live score/length/coordinates HUD, Game Over overlay, and `window.game` (`reset(seed)`, `step()`, `setDir(dx, dy, dz)`, `state()`, `start()`) with deterministic Mulberry32 seeding and paused-until-`start()` timer behavior.\n\n### Verification\nVerified in headless Chromium (Playwright with WebGL/SwiftShader):\n- Confirmed zero console/page errors, zero external requests, and non-blank WebGL rendering (115 distinct color buckets, visually inspected screenshots).\n- Verified mouse-drag camera rotation, all keyboard/API direction rules (including neck-reversal prevention), deterministic 5-food sequences, wall/self collisions, HUD updates, Space/R restarts, and `reset`/`start` timer behavior.",
+      "events_file": "turn-1796884547687.jsonl",
+      "nano_aiu": 69843705000,
+      "id": "SNAKE3D"
+    }
+  ],
+  "finished": "2026-12-10T01:40:24.122209",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 50
+  }
+}

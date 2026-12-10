@@ -50,3 +50,27 @@ hard:
       R7 `s.gaps(lo, hi)` returns the list of uncovered (start, end) intervals inside [lo, hi).
       R8 Operations must be O(log n + k) amortized for add/remove/contains (k = intervals touched); use bisect.
       Write thorough pytest tests in `test_intervals.py` and run them until they pass.
+snake3d:
+  - id: SNAKE3D
+    prompt: |
+      Build a playable 3D Snake game as ONE self-contained file `index.html` (inline JS/CSS; no external
+      scripts, fonts, CDNs or network requests of any kind). Render the game in real 3D with WebGL
+      (write it yourself; no libraries).
+      R1  The board is a 3D grid of size N x N x N with N = 10. Coordinates are integers 0..N-1.
+      R2  The snake starts with length 3 and moves one cell per tick in its current direction
+          along one of the 6 axis directions.
+      R3  Arrow keys steer on the horizontal plane (x/z); W and S move up and down (y). Reversing
+          straight into the snake's own neck is ignored.
+      R4  Eating food grows the snake by 1 and adds 1 to the score; new food never spawns on the snake.
+      R5  Leaving the grid or hitting the snake's own body ends the game; Space or R restarts.
+      R6  Show the score and a game-over message in the page.
+      R7  The camera shows the whole board in perspective, and the player can rotate the view with the mouse (drag).
+      R8  Expose a test API on `window.game` so the game can be checked automatically:
+            game.reset(seed)  -> deterministic new game (same seed => same food sequence); pauses the timer
+            game.step()       -> advance exactly one tick
+            game.setDir(dx, dy, dz) -> same rules as the keys (one axis, +/-1)
+            game.state()      -> {snake: [[x,y,z], ...head first], food: [x,y,z], score, alive, dir: [dx,dy,dz], n}
+          After reset the game must NOT advance on its own until game.start() is called (game.start() resumes the timer).
+      R9  No console errors; the canvas must actually draw (non-blank) using WebGL.
+      Check your work: open it in a headless browser if you can, or at least verify the logic with
+      a small script. Keep everything in index.html.

@@ -69,8 +69,8 @@ def run_task(key, task, turns):
     if base.exists(): shutil.rmtree(base)
     home, ws = base / "copilot-home", base / "workspace"
     home.mkdir(parents=True)
-    src = ROOT / "fixtures" / {"build": "", "fix": "fix", "test": "testme", "hard": ""}[task]
-    if task in ("build", "hard"): ws.mkdir()
+    src = ROOT / "fixtures" / {"build": "", "fix": "fix", "test": "testme", "hard": "", "snake3d": ""}[task]
+    if task in ("build", "hard", "snake3d"): ws.mkdir()
     else: shutil.copytree(src, ws)
     log = {"model": key, "harness": "github-copilot-cli", "cli_version": subprocess.run(["copilot", "--version"], capture_output=True, text=True).stdout.strip().splitlines()[0],
            "copilot_model": cfg["model"], "reasoning": cfg["effort"] or "CLI default (flag not set)", "byok": bool(cfg.get("byok")),
@@ -93,7 +93,7 @@ def run_task(key, task, turns):
     out.mkdir(parents=True)
     (out / "run.json").write_text(json.dumps(log, indent=2))
     shutil.copytree(ws, out / "workspace", ignore=shutil.ignore_patterns("__pycache__", ".pytest_cache"))
-    for f in base.glob("turn-*.jsonl"): shutil.copy(f, out / f.name)
+    for f in list(base.glob("turn-*.jsonl")) + list(base.glob("*.png")): shutil.copy(f, out / f.name)
     print(f"  [{key}] {task} grade: {json.dumps(log['grade'])}", flush=True)
 
 

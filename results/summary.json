@@ -75,6 +75,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 132.05,
+          "cost_usd": 0.2636,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 132.05,
+              "cost_usd": 0.2636,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "requests": 8,
+              "tool_calls": 12
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 26.27,
           "cost_usd": 0.0476,
@@ -95,13 +113,14 @@
         }
       },
       "reasoning": "high",
-      "total_wall_s": 205.7,
-      "total_cost_usd": 0.4278,
+      "total_wall_s": 337.7,
+      "total_cost_usd": 0.6914,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -178,6 +197,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 276.43,
+          "cost_usd": 0.6984,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 276.43,
+              "cost_usd": 0.6984,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "requests": 8,
+              "tool_calls": 9
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 88.51,
           "cost_usd": 0.2305,
@@ -198,13 +235,14 @@
         }
       },
       "reasoning": "high",
-      "total_wall_s": 905.6,
-      "total_cost_usd": 2.0581,
+      "total_wall_s": 1182.0,
+      "total_cost_usd": 2.7565,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -281,6 +319,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 462.08,
+          "cost_usd": 1.0686,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 462.08,
+              "cost_usd": 1.0686,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "requests": 9,
+              "tool_calls": 13
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 173.5,
           "cost_usd": 0.4087,
@@ -301,13 +357,14 @@
         }
       },
       "reasoning": "xhigh",
-      "total_wall_s": 1284.1,
-      "total_cost_usd": 3.0929,
+      "total_wall_s": 1746.2,
+      "total_cost_usd": 4.1615,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -384,6 +441,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 123.88,
+          "cost_usd": 0.5477,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 123.88,
+              "cost_usd": 0.5477,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "requests": 13,
+              "tool_calls": 14
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 41.36,
           "cost_usd": 0.1741,
@@ -404,13 +479,14 @@
         }
       },
       "reasoning": "CLI default (flag not set)",
-      "total_wall_s": 232.3,
-      "total_cost_usd": 1.0188,
+      "total_wall_s": 356.2,
+      "total_cost_usd": 1.5665,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -487,6 +563,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 154.06,
+          "cost_usd": 0.6774,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 154.06,
+              "cost_usd": 0.6774,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "requests": 13,
+              "tool_calls": 14
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 60.66,
           "cost_usd": 0.2442,
@@ -507,13 +601,14 @@
         }
       },
       "reasoning": "high",
-      "total_wall_s": 271.1,
-      "total_cost_usd": 1.1433,
+      "total_wall_s": 425.1,
+      "total_cost_usd": 1.8207,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -590,6 +685,24 @@
           "quality": 0.8888888888888888,
           "quality_note": "8/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 365.93,
+          "cost_usd": 0.1048,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 365.93,
+              "cost_usd": 0.1048,
+              "prompt_tokens": null,
+              "completion_tokens": null,
+              "requests": 26,
+              "tool_calls": 28
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 45.23,
           "cost_usd": 0.013,
@@ -610,13 +723,14 @@
         }
       },
       "reasoning": "high",
-      "total_wall_s": 495.9,
-      "total_cost_usd": 0.142,
-      "mean_quality": 0.972,
+      "total_wall_s": 861.8,
+      "total_cost_usd": 0.2468,
+      "mean_quality": 0.978,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -693,6 +807,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 200.98,
+          "cost_usd": 0.3245,
+          "prompt_tokens": 209070,
+          "completion_tokens": 23264,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 200.98,
+              "cost_usd": 0.3245,
+              "prompt_tokens": 209070,
+              "completion_tokens": 23264,
+              "requests": 11,
+              "tool_calls": 15
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 19.51,
           "cost_usd": 0.0315,
@@ -713,13 +845,14 @@
         }
       },
       "reasoning": "high: reasoning.effort=high",
-      "total_wall_s": 166.2,
-      "total_cost_usd": 0.2678,
+      "total_wall_s": 367.2,
+      "total_cost_usd": 0.5923,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -796,6 +929,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 281.98,
+          "cost_usd": 0.5582,
+          "prompt_tokens": 107641,
+          "completion_tokens": 29632,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 281.98,
+              "cost_usd": 0.5582,
+              "prompt_tokens": 107641,
+              "completion_tokens": 29632,
+              "requests": 6,
+              "tool_calls": 5
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 93.91,
           "cost_usd": 0.1919,
@@ -816,13 +967,14 @@
         }
       },
       "reasoning": "high: reasoning_effort=high",
-      "total_wall_s": 725.9,
-      "total_cost_usd": 1.4693,
+      "total_wall_s": 1007.8,
+      "total_cost_usd": 2.0275,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -899,6 +1051,24 @@
           "quality": 0.0,
           "quality_note": "0/9 hidden, own tests RED"
         },
+        "snake3d": {
+          "wall_s": 1148.84,
+          "cost_usd": 0.491,
+          "prompt_tokens": 2872,
+          "completion_tokens": 32162,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 1148.84,
+              "cost_usd": 0.491,
+              "prompt_tokens": 2872,
+              "completion_tokens": 32162,
+              "requests": 3,
+              "tool_calls": 2
+            }
+          },
+          "quality": 0.0,
+          "quality_note": "0/9 req"
+        },
         "test": {
           "wall_s": 218.15,
           "cost_usd": 0.4452,
@@ -919,13 +1089,14 @@
         }
       },
       "reasoning": "xhigh: reasoning_effort=xhigh",
-      "total_wall_s": 1149.0,
-      "total_cost_usd": 2.2767,
-      "mean_quality": 0.75,
+      "total_wall_s": 2297.8,
+      "total_cost_usd": 2.7677,
+      "mean_quality": 0.6,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -1002,6 +1173,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 57.58,
+          "cost_usd": 0.1704,
+          "prompt_tokens": 27634,
+          "completion_tokens": 6333,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 57.58,
+              "cost_usd": 0.1704,
+              "prompt_tokens": 27634,
+              "completion_tokens": 6333,
+              "requests": 5,
+              "tool_calls": 4
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 25.58,
           "cost_usd": 0.0668,
@@ -1022,13 +1211,14 @@
         }
       },
       "reasoning": "API default (no reasoning_effort / thinking param sent)",
-      "total_wall_s": 138.3,
-      "total_cost_usd": 0.4235,
+      "total_wall_s": 195.9,
+      "total_cost_usd": 0.5939,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -1105,6 +1295,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 61.49,
+          "cost_usd": 0.19,
+          "prompt_tokens": 44600,
+          "completion_tokens": 7011,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 61.49,
+              "cost_usd": 0.19,
+              "prompt_tokens": 44600,
+              "completion_tokens": 7011,
+              "requests": 7,
+              "tool_calls": 6
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 23.05,
           "cost_usd": 0.0666,
@@ -1125,13 +1333,14 @@
         }
       },
       "reasoning": "high: thinking_budget=16000 (Copilot extended-thinking param)",
-      "total_wall_s": 136.8,
-      "total_cost_usd": 0.4248,
+      "total_wall_s": 198.3,
+      "total_cost_usd": 0.6148,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     },
@@ -1208,6 +1417,24 @@
           "quality": 1.0,
           "quality_note": "9/9 hidden, own tests green"
         },
+        "snake3d": {
+          "wall_s": 582.27,
+          "cost_usd": 0.1667,
+          "prompt_tokens": 568129,
+          "completion_tokens": 29443,
+          "features": {
+            "SNAKE3D": {
+              "wall_s": 582.27,
+              "cost_usd": 0.1667,
+              "prompt_tokens": 568129,
+              "completion_tokens": 29443,
+              "requests": 29,
+              "tool_calls": 28
+            }
+          },
+          "quality": 1.0,
+          "quality_note": "9/9 req"
+        },
         "test": {
           "wall_s": 48.68,
           "cost_usd": 0.0139,
@@ -1228,13 +1455,14 @@
         }
       },
       "reasoning": "high: chat_template_kwargs.reasoning_effort=high (template supports off/low/high/xhigh; high is also its default)",
-      "total_wall_s": 485.4,
-      "total_cost_usd": 0.139,
+      "total_wall_s": 1067.7,
+      "total_cost_usd": 0.3057,
       "mean_quality": 1.0,
       "tasks_done": [
         "build",
         "fix",
         "hard",
+        "snake3d",
         "test"
       ]
     }
@@ -1328,6 +1556,27 @@
       "feature": "_TASK",
       "quality": 1.0,
       "quality_note": "9/9 hidden, own tests green"
+    },
+    {
+      "run": "cp-gpt62sol-high",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 132.05,
+      "cost_usd": 0.2636,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "requests": 8,
+      "tool_calls": 12,
+      "reasoning": "high"
+    },
+    {
+      "run": "cp-gpt62sol-high",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
     },
     {
       "run": "cp-gpt62sol-high",
@@ -1442,6 +1691,27 @@
     {
       "run": "cp-neon-high",
       "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 276.43,
+      "cost_usd": 0.6984,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "requests": 8,
+      "tool_calls": 9,
+      "reasoning": "high"
+    },
+    {
+      "run": "cp-neon-high",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
+    },
+    {
+      "run": "cp-neon-high",
+      "harness": "github-copilot-cli",
       "task": "test",
       "feature": "TEST",
       "wall_s": 88.51,
@@ -1548,6 +1818,27 @@
       "feature": "_TASK",
       "quality": 1.0,
       "quality_note": "9/9 hidden, own tests green"
+    },
+    {
+      "run": "cp-neon-xhigh",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 462.08,
+      "cost_usd": 1.0686,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "requests": 9,
+      "tool_calls": 13,
+      "reasoning": "xhigh"
+    },
+    {
+      "run": "cp-neon-xhigh",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
     },
     {
       "run": "cp-neon-xhigh",
@@ -1662,6 +1953,27 @@
     {
       "run": "cp-opus55",
       "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 123.88,
+      "cost_usd": 0.5477,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "requests": 13,
+      "tool_calls": 14,
+      "reasoning": "CLI default (flag not set)"
+    },
+    {
+      "run": "cp-opus55",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
+    },
+    {
+      "run": "cp-opus55",
+      "harness": "github-copilot-cli",
       "task": "test",
       "feature": "TEST",
       "wall_s": 41.36,
@@ -1768,6 +2080,27 @@
       "feature": "_TASK",
       "quality": 1.0,
       "quality_note": "9/9 hidden, own tests green"
+    },
+    {
+      "run": "cp-opus55-high",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 154.06,
+      "cost_usd": 0.6774,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "requests": 13,
+      "tool_calls": 14,
+      "reasoning": "high"
+    },
+    {
+      "run": "cp-opus55-high",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
     },
     {
       "run": "cp-opus55-high",
@@ -1882,6 +2215,27 @@
     {
       "run": "cp-qwen4-origq4-high",
       "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 365.93,
+      "cost_usd": 0.1048,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "requests": 26,
+      "tool_calls": 28,
+      "reasoning": "high"
+    },
+    {
+      "run": "cp-qwen4-origq4-high",
+      "harness": "github-copilot-cli",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
+    },
+    {
+      "run": "cp-qwen4-origq4-high",
+      "harness": "github-copilot-cli",
       "task": "test",
       "feature": "TEST",
       "wall_s": 45.23,
@@ -1988,6 +2342,27 @@
       "feature": "_TASK",
       "quality": 1.0,
       "quality_note": "9/9 hidden, own tests green"
+    },
+    {
+      "run": "gpt62sol-high",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 200.98,
+      "cost_usd": 0.3245,
+      "prompt_tokens": 209070,
+      "completion_tokens": 23264,
+      "requests": 11,
+      "tool_calls": 15,
+      "reasoning": "high: reasoning.effort=high"
+    },
+    {
+      "run": "gpt62sol-high",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
     },
     {
       "run": "gpt62sol-high",
@@ -2102,6 +2477,27 @@
     {
       "run": "neon-high",
       "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 281.98,
+      "cost_usd": 0.5582,
+      "prompt_tokens": 107641,
+      "completion_tokens": 29632,
+      "requests": 6,
+      "tool_calls": 5,
+      "reasoning": "high: reasoning_effort=high"
+    },
+    {
+      "run": "neon-high",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
+    },
+    {
+      "run": "neon-high",
+      "harness": "bench.py (minimal loop)",
       "task": "test",
       "feature": "TEST",
       "wall_s": 93.91,
@@ -2208,6 +2604,27 @@
       "feature": "_TASK",
       "quality": 0.0,
       "quality_note": "0/9 hidden, own tests RED"
+    },
+    {
+      "run": "neon-xhigh",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 1148.84,
+      "cost_usd": 0.491,
+      "prompt_tokens": 2872,
+      "completion_tokens": 32162,
+      "requests": 3,
+      "tool_calls": 2,
+      "reasoning": "xhigh: reasoning_effort=xhigh"
+    },
+    {
+      "run": "neon-xhigh",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 0.0,
+      "quality_note": "0/9 req"
     },
     {
       "run": "neon-xhigh",
@@ -2322,6 +2739,27 @@
     {
       "run": "opus55",
       "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 57.58,
+      "cost_usd": 0.1704,
+      "prompt_tokens": 27634,
+      "completion_tokens": 6333,
+      "requests": 5,
+      "tool_calls": 4,
+      "reasoning": "API default (no reasoning_effort / thinking param sent)"
+    },
+    {
+      "run": "opus55",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
+    },
+    {
+      "run": "opus55",
+      "harness": "bench.py (minimal loop)",
       "task": "test",
       "feature": "TEST",
       "wall_s": 25.58,
@@ -2432,6 +2870,27 @@
     {
       "run": "opus55-high",
       "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 61.49,
+      "cost_usd": 0.19,
+      "prompt_tokens": 44600,
+      "completion_tokens": 7011,
+      "requests": 7,
+      "tool_calls": 6,
+      "reasoning": "high: thinking_budget=16000 (Copilot extended-thinking param)"
+    },
+    {
+      "run": "opus55-high",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
+    },
+    {
+      "run": "opus55-high",
+      "harness": "bench.py (minimal loop)",
       "task": "test",
       "feature": "TEST",
       "wall_s": 23.05,
@@ -2538,6 +2997,27 @@
       "feature": "_TASK",
       "quality": 1.0,
       "quality_note": "9/9 hidden, own tests green"
+    },
+    {
+      "run": "qwen4-origq4-high",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "SNAKE3D",
+      "wall_s": 582.27,
+      "cost_usd": 0.1667,
+      "prompt_tokens": 568129,
+      "completion_tokens": 29443,
+      "requests": 29,
+      "tool_calls": 28,
+      "reasoning": "high: chat_template_kwargs.reasoning_effort=high (template supports off/low/high/xhigh; high is also its default)"
+    },
+    {
+      "run": "qwen4-origq4-high",
+      "harness": "bench.py (minimal loop)",
+      "task": "snake3d",
+      "feature": "_TASK",
+      "quality": 1.0,
+      "quality_note": "9/9 req"
     },
     {
       "run": "qwen4-origq4-high",

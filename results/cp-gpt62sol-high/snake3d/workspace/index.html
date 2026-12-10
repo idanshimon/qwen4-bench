@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Snake 3D</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b1018;
+      --panel: #121a25;
+      --line: #263444;
+      --text: #edf6f8;
+      --muted: #a1b2c4;
+      --mint: #83f5ba;
+      --food: #ff9c61;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 45% 0, #182633 0, transparent 55%), var(--page);
+      color: var(--text);
+      font: 15px/1.5 system-ui, sans-serif;
+    }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    main { max-width: 1160px; margin: auto; padding: 42px 28px 28px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--mint); }
+    .brand svg { width: 26px; height: 26px; }
+    .label {
+      font: 700 11px/1.4 var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    header { margin-bottom: 26px; }
+    h1 { margin: 9px 0 3px; font-size: clamp(42px, 6vw, 68px); line-height: 1; letter-spacing: -.065em; }
+    h1 span { color: var(--mint); }
+    header p { margin: 11px 0 0; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 262px; gap: 18px; }
+    .stage {
+      position: relative;
+      min-width: 0;
+      height: clamp(500px, 66vh, 650px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 44%, #203644, #101a27 62%, #0d141e 85%);
+      isolation: isolate;
+    }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .stage-top, .stage-bottom {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .stage-top { top: 18px; }
+    .stage-bottom { bottom: 14px; }
+    .status { display: flex; align-items: center; gap: 7px; color: var(--text); white-space: nowrap; }
+    .status::before, .dot {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px #83f5ba65;
+    }
+    .status[data-mode="over"]::before { background: var(--food); box-shadow: 0 0 10px #ff9c6160; }
+    .axes { width: 65px; height: 62px; font: 700 10px var(--mono); }
+    .axes line { stroke: currentColor; stroke-width: 1.5; }
+    .axes text { fill: currentColor; text-anchor: middle; dominant-baseline: central; }
+    .axis-x { color: #ffad92; }
+    .axis-y { color: var(--mint); }
+    .axis-z { color: #8ed2ff; }
+    .view-controls { display: flex; align-items: center; gap: 12px; }
+    .view-controls button {
+      pointer-events: auto;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #162231;
+      color: var(--text);
+    }
+    .view-controls button:hover { background: #233549; }
+    .overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(320px, calc(100% - 32px));
+      transform: translate(-50%, -50%);
+      padding: 25px;
+      text-align: center;
+      background: #111b28f2;
+      border: 1px solid #46576a;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px #060a11a0;
+      pointer-events: none;
+    }
+    .overlay h2 { font-size: 30px; line-height: 1.1; letter-spacing: -.035em; margin: 0 0 8px; }
+    .overlay p { margin: 0; color: var(--muted); }
+    aside { display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 19px; }
+    .card h2 { margin: 0; color: var(--muted); }
+    #score { display: block; margin: 3px 0 12px; color: var(--mint); font: 700 58px/1.12 var(--mono); letter-spacing: -.09em; }
+    .stat { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); }
+    .stat strong { font: 700 13px var(--mono); color: var(--text); }
+    .key-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 14px; font-size: 13px; }
+    .keys { display: flex; gap: 4px; white-space: nowrap; }
+    kbd {
+      min-width: 23px;
+      padding: 3px 5px;
+      border: 1px solid #34465a;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: #1a2634;
+      color: var(--text);
+      text-align: center;
+      font: 600 11px/1.2 var(--mono);
+    }
+    .food-tip { display: flex; gap: 8px; align-items: baseline; margin: 16px 0 0; color: var(--muted); font-size: 12px; }
+    .food-tip .dot { flex: none; background: var(--food); box-shadow: 0 0 8px #ff9c6150; }
+    #play {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--mint);
+      color: #0a2318;
+      font-weight: 750;
+    }
+    #play:hover { background: #a5ffd0; }
+    #play:focus-visible { outline-color: var(--text); }
+    #play:disabled { cursor: not-allowed; opacity: .55; }
+    footer { margin-top: 17px; display: flex; justify-content: space-between; color: var(--muted); }
+    @media (max-width: 760px) {
+      main { padding: 27px 16px 21px; }
+      header { margin-bottom: 20px; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .stage { height: clamp(320px, 64vw, 490px); }
+      aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 10px; }
+      .card { padding: 13px; }
+      #play { grid-column: 1 / -1; }
+      .stage-top, .stage-bottom { left: 13px; right: 13px; }
+      .label { letter-spacing: .09em; }
+    }
+    @media (max-width: 370px) {
+      .key-row { flex-wrap: wrap; }
+      footer .label:last-child { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand label">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m14 2.5 10 5.75v11.5L14 25.5 4 19.75V8.25Zm0 11.5 10-5.75M14 14 4 8.25m10 5.75v11.5"/>
+          <path d="m9 5.4 10 5.75v5.75" opacity=".55"/>
+        </svg>
+        Voxel Arcade
+      </div>
+      <h1>Snake <span>3D</span></h1>
+      <p>Classic snake. One more dimension.</p>
+    </header>
+    <div class="layout">
+      <section class="stage" aria-label="3D Snake board">
+        <canvas id="board" aria-label="Perspective view of the snake and food">This game requires a WebGL-capable browser.</canvas>
+        <div class="stage-top">
+          <span class="label">10 &times; 10 &times; 10 grid</span>
+          <span id="status" class="status label" role="status">Ready</span>
+        </div>
+        <div class="stage-bottom">
+          <svg class="axes" viewBox="0 0 65 62" aria-hidden="true">
+            <g class="axis-x"><line x1="28" y1="33"/><text>X</text></g>
+            <g class="axis-y"><line x1="28" y1="33"/><text>Y</text></g>
+            <g class="axis-z"><line x1="28" y1="33"/><text>Z</text></g>
+            <circle cx="28" cy="33" r="2" fill="#c7d7e6"/>
+          </svg>
+          <div class="view-controls">
+            <span class="label">Drag to orbit</span>
+            <button id="view-reset" type="button" title="Reset camera" aria-label="Reset camera">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="overlay" id="overlay" aria-live="polite" hidden>
+          <h2 id="overlay-title"></h2>
+          <p id="overlay-body"></p>
+        </div>
+      </section>
+      <aside aria-label="Score and controls">
+        <section class="card">
+          <h2 class="label">Score</h2>
+          <output id="score">00</output>
+          <div class="stat"><span>Snake length</span><strong id="length">3</strong></div>
+        </section>
+        <section class="card">
+          <h2 class="label">Controls</h2>
+          <div class="key-row"><span>Move on X / Z</span><span class="keys"><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd></span></div>
+          <div class="key-row"><span>Rise / descend</span><span class="keys"><kbd>W</kbd><kbd>S</kbd></span></div>
+          <div class="key-row"><span>Restart</span><span class="keys"><kbd>Space</kbd><kbd>R</kbd></span></div>
+          <p class="food-tip"><span class="dot"></span>Collect orange food to grow.</p>
+        </section>
+        <button id="play" type="button"><span id="play-label">Start game</span><span aria-hidden="true">&rarr;</span></button>
+      </aside>
+    </div>
+    <footer>
+      <span class="label">01 / Snake 3D</span>
+      <span class="label">6 directions &middot; 1,000 cells</span>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+
+      const N = 10;
+      const VOLUME = N ** 3;
+      const TICK_MS = 330;
+      const $ = id => document.getElementById(id);
+      const canvas = $("board");
+      const status = $("status");
+      const overlay = $("overlay");
+      const play = $("play");
+      const scoreDisplay = $("score");
+      const lengthDisplay = $("length");
+      const playLabel = $("play-label");
+      const overlayTitle = $("overlay-title");
+      const overlayBody = $("overlay-body");
+      let snake, food, score, alive, dir, occupied, rng;
+      let timer = null;
+      let renderer = null;
+      let graphicsError = "";
+      let endReason = "";
+
+      const cellId = ([x, y, z]) => (z * N + y) * N + x;
+      const same = (a, b) => a.every((v, i) => v === b[i]);
+
+      function seedRandom(seed) {
+        let value = 2166136261;
+        for (const ch of String(seed)) value = Math.imul(value ^ ch.codePointAt(0), 16777619);
+        return () => {
+          value = (Math.imul(value, 1664525) + 1013904223) >>> 0;
+          return value / 4294967296;
+        };
+      }
+
+      function spawnFood() {
+        const free = VOLUME - occupied.size;
+        if (!free) return null;
+        let pick = Math.floor(rng() * free);
+        for (let i = 0; i < VOLUME; i++) {
+          if (!occupied.has(i) && pick-- === 0) {
+            return [i % N, Math.floor(i / N) % N, Math.floor(i / (N * N))];
+          }
+        }
+        throw new Error("Could not locate a free cell for the food.");
+      }
+
+      function syncUI() {
+        const won = !alive && food === null;
+        status.dataset.mode = alive || won ? "" : "over";
+        status.textContent = graphicsError ? "Unavailable"
+          : won ? "Board cleared" : !alive ? "Game over" : timer === null ? "Ready" : "In play";
+        scoreDisplay.textContent = String(score).padStart(2, "0");
+        lengthDisplay.textContent = String(snake.length);
+        playLabel.textContent = alive && timer === null ? "Start game" : "Restart game";
+        overlay.hidden = !graphicsError && alive;
+        overlayTitle.textContent = graphicsError ? "WebGL unavailable" : won ? "Board cleared!" : "Game over";
+        overlayBody.textContent = graphicsError || `${won ? "You filled all 1,000 cells." : endReason} Press Space or R to play again.`;
+      }
+
+      function stop() {
+        if (timer !== null) clearInterval(timer);
+        timer = null;
+      }
+
+      function reset(seed = Math.random()) {
+        stop();
+        rng = seedRandom(seed);
+        snake = [[4, 4, 5], [3, 4, 5], [2, 4, 5]];
+        occupied = new Set(snake.map(cellId));
+        dir = [1, 0, 0];
+        score = 0;
+        alive = true;
+        endReason = "";
+        food = spawnFood();
+        syncUI();
+        renderer?.update(snake, food);
+      }
+
+      function setDir(dx, dy, dz) {
+        const next = [dx, dy, dz];
+        if (!alive || !next.every(v => v === 0 || v === 1 || v === -1)
+            || next.filter(v => v !== 0).length !== 1) return;
+        if (same(snake[0].map((v, i) => v + next[i]), snake[1])) return;
+        dir = next;
+      }
+
+      function step() {
+        if (!alive) return;
+        const head = snake[0].map((v, i) => v + dir[i]);
+        const inside = head.every(v => v >= 0 && v < N);
+        const eating = food !== null && same(head, food);
+        const hitsBody = inside && occupied.has(cellId(head))
+          && (eating || !same(head, snake[snake.length - 1]));
+        if (!inside || hitsBody) {
+          alive = false;
+          endReason = inside ? "You hit your own body." : "You hit the edge of the grid.";
+          stop();
+          syncUI();
+          return;
+        }
+        if (!eating) occupied.delete(cellId(snake.pop()));
+        snake.unshift(head);
+        occupied.add(cellId(head));
+        if (eating) {
+          score++;
+          food = spawnFood();
+          if (food === null) {
+            alive = false;
+            stop();
+          }
+          syncUI();
+        }
+        renderer?.update(snake, food);
+      }
+
+      function start() {
+        if (alive && timer === null) {
+          timer = setInterval(step, TICK_MS);
+          syncUI();
+        }
+      }
+
+      function state() {
+        return { snake: snake.map(cell => [...cell]), food: food && [...food], score, alive, dir: [...dir], n: N };
+      }
+
+      window.game = { reset, step, setDir, state, start };
+
+      function restart() {
+        if (graphicsError) return;
+        reset();
+        start();
+      }
+
+      const keyDirections = {
+        ArrowLeft: [-1, 0, 0], ArrowRight: [1, 0, 0], ArrowUp: [0, 0, -1],
+        ArrowDown: [0, 0, 1], w: [0, 1, 0], s: [0, -1, 0]
+      };
+      window.addEventListener("keydown", event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (key === " " || key === "r") {
+          event.preventDefault();
+          if (!event.repeat) restart();
+        } else if (Object.hasOwn(keyDirections, key)) {
+          event.preventDefault();
+          setDir(...keyDirections[key]);
+        }
+      });
+      play.addEventListener("click", () => {
+        if (alive && timer === null) start();
+        else restart();
+      });
+
+      function createRenderer() {
+        const gl = canvas.getContext("webgl", { antialias: true, preserveDrawingBuffer: true });
+        if (!gl) throw new Error("This browser could not create a WebGL context.");
+
+        function shader(type, source) {
+          const object = gl.createShader(type);
+          gl.shaderSource(object, source);
+          gl.compileShader(object);
+          if (!gl.getShaderParameter(object, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(object));
+          return object;
+        }
+
+        const program = gl.createProgram();
+        gl.attachShader(program, shader(gl.VERTEX_SHADER, `
+          attribute vec3 aPosition;
+          attribute vec3 aColor;
+          uniform vec3 uRight;
+          uniform vec3 uUp;
+          uniform vec3 uBack;
+          uniform vec2 uScale;
+          varying mediump vec3 vColor;
+          void main() {
+            float depth = 25.5 - dot(aPosition, uBack);
+            gl_Position = vec4(dot(aPosition, uRight) * uScale.x,
+              dot(aPosition, uUp) * uScale.y, (61.0 * depth - 120.0) / 59.0, depth);
+            vColor = aColor;
+          }`));
+        gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `
+          precision mediump float;
+          varying mediump vec3 vColor;
+          void main() { gl_FragColor = vec4(vColor, 1.0); }`));
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+        gl.useProgram(program);
+
+        const position = gl.getAttribLocation(program, "aPosition");
+        const color = gl.getAttribLocation(program, "aColor");
+        const cameraRight = gl.getUniformLocation(program, "uRight");
+        const cameraUp = gl.getUniformLocation(program, "uUp");
+        const cameraBack = gl.getUniformLocation(program, "uBack");
+        const cameraScale = gl.getUniformLocation(program, "uScale");
+        gl.enableVertexAttribArray(position);
+        gl.enableVertexAttribArray(color);
+        gl.enable(gl.DEPTH_TEST);
+        gl.clearColor(0, 0, 0, 0);
+
+        const vertex = (vertices, p, c) => vertices.push(...p, ...c);
+        function line(vertices, a, b, c) {
+          vertex(vertices, a, c);
+          vertex(vertices, b, c);
+        }
+        function triangle(vertices, a, b, c, tint) {
+          vertex(vertices, a, tint);
+          vertex(vertices, b, tint);
+          vertex(vertices, c, tint);
+        }
+        const shade = (c, f) => c.map(v => Math.min(v * f, 1));
+        const half = N / 2;
+        const center = cell => cell.map(v => v + 0.5 - half);
+
+        function axisPoint(axis, fixed, u, v) {
+          const p = [0, 0, 0];
+          p[axis] = fixed;
+          p[(axis + 1) % 3] = u;
+          p[(axis + 2) % 3] = v;
+          return p;
+        }
+
+        const boardVertices = [];
+        const gridRanges = [[], [], []];
+        const faceColors = [[0.17, 0.27, 0.34], [0.20, 0.35, 0.40], [0.18, 0.29, 0.38]];
+        for (let axis = 0; axis < 3; axis++) {
+          for (const sign of [-1, 1]) {
+            const first = boardVertices.length / 6;
+            const fixed = sign * half;
+            for (let k = 1; k < N; k++) {
+              const p = k - half;
+              line(boardVertices, axisPoint(axis, fixed, p, -half), axisPoint(axis, fixed, p, half), faceColors[axis]);
+              line(boardVertices, axisPoint(axis, fixed, -half, p), axisPoint(axis, fixed, half, p), faceColors[axis]);
+            }
+            gridRanges[axis].push([first, boardVertices.length / 6 - first]);
+          }
+        }
+        const edgeFirst = boardVertices.length / 6;
+        for (let axis = 0; axis < 3; axis++) {
+          for (const a of [-half, half]) {
+            for (const b of [-half, half]) {
+              const color = axis === 1 ? [0.36, 0.55, 0.57] : [0.34, 0.48, 0.56];
+              line(boardVertices, axisPoint(axis, -half, a, b), axisPoint(axis, half, a, b), color);
+            }
+          }
+        }
+
+        function box(vertices, point, size, tint) {
+          const lights = [[0.65, 0.90], [0.52, 1.10], [0.71, 0.83]];
+          for (let axis = 0; axis < 3; axis++) {
+            for (const sign of [-1, 1]) {
+              const points = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) =>
+                axisPoint(axis, sign, a, b).map((v, i) => point[i] + v * size[i] / 2));
+              const c = shade(tint, lights[axis][sign > 0 ? 1 : 0]);
+              triangle(vertices, points[0], points[1], points[2], c);
+              triangle(vertices, points[0], points[2], points[3], c);
+            }
+          }
+        }
+
+        function upload(buffer, vertices, usage) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), usage);
+          return vertices.length / 6;
+        }
+
+        function bind(buffer) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.vertexAttribPointer(position, 3, gl.FLOAT, false, 24, 0);
+          gl.vertexAttribPointer(color, 3, gl.FLOAT, false, 24, 12);
+        }
+
+        const boardBuffer = gl.createBuffer();
+        const solidBuffer = gl.createBuffer();
+        const guideBuffer = gl.createBuffer();
+        const boardCount = upload(boardBuffer, boardVertices, gl.STATIC_DRAW);
+        const axes = [...document.querySelectorAll(".axes g")].map(group => [group.querySelector("line"), group.querySelector("text")]);
+        let solidCount = 0, guideCount = 0;
+        const defaultYaw = 0.64, defaultPitch = 0.52;
+        let yaw = defaultYaw, pitch = defaultPitch;
+        let drag = null;
+
+        function draw() {
+          const density = Math.min(window.devicePixelRatio || 1, 2);
+          const width = Math.max(1, Math.round(canvas.clientWidth * density));
+          const height = Math.max(1, Math.round(canvas.clientHeight * density));
+          if (canvas.width !== width || canvas.height !== height) {
+            canvas.width = width;
+            canvas.height = height;
+          }
+
+          const sy = Math.sin(yaw), cy = Math.cos(yaw);
+          const sp = Math.sin(pitch), cp = Math.cos(pitch);
+          const right = [cy, 0, -sy];
+          const up = [-sy * sp, cp, -cy * sp];
+          const back = [sy * cp, sp, cy * cp];
+          const focal = Math.min(width, height) * 2.44;
+          gl.viewport(0, 0, width, height);
+          gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+          gl.uniform3fv(cameraRight, right);
+          gl.uniform3fv(cameraUp, up);
+          gl.uniform3fv(cameraBack, back);
+          gl.uniform2f(cameraScale, focal / width, focal / height);
+          bind(boardBuffer);
+          for (let axis = 0; axis < 3; axis++) {
+            gl.drawArrays(gl.LINES, ...gridRanges[axis][back[axis] > 0 ? 0 : 1]);
+          }
+          gl.drawArrays(gl.LINES, edgeFirst, boardCount - edgeFirst);
+          bind(guideBuffer);
+          gl.drawArrays(gl.LINES, 0, guideCount);
+          bind(solidBuffer);
+          gl.drawArrays(gl.TRIANGLES, 0, solidCount);
+
+          axes.forEach(([ray, label], i) => {
+            ray.setAttribute("x2", 28 + 17 * right[i]);
+            ray.setAttribute("y2", 33 - 17 * up[i]);
+            label.setAttribute("x", 28 + 25 * right[i]);
+            label.setAttribute("y", 33 - 25 * up[i]);
+          });
+        }
+
+        function guide(vertices, p, tint) {
+          const [x, y, z] = p;
+          const floor = -half + 0.01;
+          for (let h = floor; h < y - 0.35; h += 0.44) {
+            line(vertices, [x, h, z], [x, Math.min(h + 0.20, y - 0.35), z], shade(tint, 0.57));
+          }
+          const marker = [[x - 0.34, floor, z], [x, floor, z - 0.34],
+            [x + 0.34, floor, z], [x, floor, z + 0.34]];
+          marker.forEach((p, i) => line(vertices, p, marker[(i + 1) % 4], tint));
+        }
+
+        function update(cells, meal) {
+          const solids = [], guides = [];
+          const head = center(cells[0]);
+          const neck = center(cells[1]);
+          const forward = head.map((v, i) => v - neck[i]);
+          const axis = forward.findIndex(v => v !== 0);
+          const headTint = [0.57, 1, 0.76];
+          const bodyTint = [0.22, 0.81, 0.57];
+
+          for (let i = cells.length - 1; i >= 0; i--) {
+            const p = center(cells[i]);
+            box(solids, p, i === 0 ? [0.87, 0.87, 0.87] : [0.79, 0.79, 0.79],
+              i === 0 ? headTint : shade(bodyTint, 1 - i / cells.length * 0.27));
+            if (i > 0) {
+              const next = center(cells[i - 1]);
+              box(solids, p.map((v, j) => (v + next[j]) / 2),
+                p.map((v, j) => v === next[j] ? 0.44 : 0.24), shade(bodyTint, 0.78));
+            }
+          }
+          for (const offset of [-0.20, 0.20]) {
+            const eye = axisPoint(axis, forward[axis] * 0.44, axis === 0 ? 0.13 : offset, axis === 0 ? offset : 0.13);
+            box(solids, head.map((v, i) => v + eye[i]),
+              head.map((_, i) => i === axis ? 0.035 : 0.13), [0.035, 0.15, 0.13]);
+          }
+          guide(guides, head, [0.32, 0.75, 0.57]);
+
+          if (meal) {
+            const p = center(meal);
+            const top = [p[0], p[1] + 0.49, p[2]];
+            const bottom = [p[0], p[1] - 0.49, p[2]];
+            const corners = [[0.46, 0], [0, 0.46], [-0.46, 0], [0, -0.46]]
+              .map(([x, z]) => [p[0] + x, p[1], p[2] + z]);
+            const tint = [1, 0.55, 0.29];
+            corners.forEach((a, i) => {
+              const b = corners[(i + 1) % 4];
+              triangle(solids, top, a, b, shade(tint, [1.08, 0.94, 0.76, 0.99][i]));
+              triangle(solids, bottom, a, b, shade(tint, [0.81, 0.69, 0.55, 0.72][i]));
+            });
+            guide(guides, p, [1, 0.59, 0.36]);
+          }
+
+          solidCount = upload(solidBuffer, solids, gl.DYNAMIC_DRAW);
+          guideCount = upload(guideBuffer, guides, gl.DYNAMIC_DRAW);
+          draw();
+        }
+
+        canvas.addEventListener("pointerdown", event => {
+          if (event.button !== 0 || drag) return;
+          drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          canvas.setPointerCapture(event.pointerId);
+        });
+        canvas.addEventListener("pointermove", event => {
+          if (!drag || drag.id !== event.pointerId) return;
+          yaw -= (event.clientX - drag.x) * 0.009;
+          pitch = Math.max(-1.42, Math.min(1.42, pitch + (event.clientY - drag.y) * 0.009));
+          drag.x = event.clientX;
+          drag.y = event.clientY;
+          draw();
+        });
+        canvas.addEventListener("lostpointercapture", event => {
+          if (drag?.id === event.pointerId) drag = null;
+        });
+        $("view-reset").addEventListener("click", () => {
+          yaw = defaultYaw;
+          pitch = defaultPitch;
+          draw();
+        });
+        new ResizeObserver(draw).observe(canvas);
+        return { update };
+      }
+
+      try {
+        renderer = createRenderer();
+      } catch (error) {
+        graphicsError = error.message || "The 3D renderer could not start.";
+        play.disabled = true;
+        $("view-reset").disabled = true;
+      }
+      reset();
+    })();
+  </script>
+</body>
+</html>

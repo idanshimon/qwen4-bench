@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Snake (WebGL)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0b1020;
+    color: #e6eefc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: grab;
+    touch-action: none;
+  }
+  #canvas.dragging {
+    cursor: grabbing;
+  }
+  #hud {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .panel {
+    background: rgba(12, 18, 36, 0.78);
+    border: 1px solid rgba(110, 160, 255, 0.25);
+    border-radius: 10px;
+    padding: 10px 14px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7cc4ff;
+    margin-bottom: 4px;
+  }
+  .score-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: #93a8cc;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  #score {
+    font-size: 28px;
+    font-weight: 800;
+    color: #5ef2a8;
+    font-variant-numeric: tabular-nums;
+  }
+  #length {
+    font-size: 16px;
+    font-weight: 700;
+    color: #dbe8ff;
+    font-variant-numeric: tabular-nums;
+  }
+  #coords {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #9bb1d6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  #controls {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    pointer-events: none;
+    z-index: 10;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #b7c8e6;
+  }
+  .key {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    margin: 0 1px;
+  }
+  .axis-legend {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+    font-size: 11px;
+  }
+  .axis-x { color: #ff6b6b; font-weight: 700; }
+  .axis-y { color: #5ef2a8; font-weight: 700; }
+  .axis-z { color: #66aaff; font-weight: 700; }
+  #game-over {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 10, 22, 0.58);
+    z-index: 20;
+    pointer-events: auto;
+  }
+  #game-over.visible {
+    display: flex;
+  }
+  .go-card {
+    text-align: center;
+    background: rgba(14, 21, 42, 0.92);
+    border: 1px solid rgba(255, 107, 107, 0.45);
+    border-radius: 14px;
+    padding: 28px 36px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+  }
+  .go-card h1 {
+    font-size: 32px;
+    letter-spacing: 0.08em;
+    color: #ff6b6b;
+    margin-bottom: 10px;
+  }
+  .go-card p {
+    font-size: 16px;
+    color: #d6e4ff;
+    margin-bottom: 18px;
+  }
+  .go-card .hint {
+    font-size: 13px;
+    color: #93a8cc;
+    margin-bottom: 16px;
+  }
+  #restart-btn {
+    background: #38c982;
+    color: #06141e;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  #restart-btn:hover {
+    background: #52e09b;
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<div id="hud">
+  <div class="panel">
+    <div class="title">3D Snake</div>
+    <div class="score-row">
+      <div>
+        <div class="metric-label">Score</div>
+        <div id="score">0</div>
+      </div>
+      <div>
+        <div class="metric-label">Length</div>
+        <div id="length">3</div>
+      </div>
+    </div>
+    <div id="coords">Head: (5,5,5) | Food: (0,0,0)</div>
+  </div>
+</div>
+
+<div id="controls" class="panel">
+  <div><span class="key">&larr;</span><span class="key">&rarr;</span><span class="key">&uarr;</span><span class="key">&darr;</span> Move X / Z &nbsp;&bull;&nbsp; <span class="key">W</span><span class="key">S</span> Up / Down Y</div>
+  <div><span class="key">Drag</span> Rotate Camera &nbsp;&bull;&nbsp; <span class="key">Space</span> / <span class="key">R</span> Restart</div>
+  <div class="axis-legend">
+    <span class="axis-x">X: Left/Right</span>
+    <span class="axis-y">Y: S/W</span>
+    <span class="axis-z">Z: Up/Down</span>
+  </div>
+</div>
+
+<div id="game-over" role="dialog" aria-live="assertive">
+  <div class="go-card">
+    <h1 id="go-title">GAME OVER</h1>
+    <p>Final Score: <strong id="final-score">0</strong></p>
+    <div class="hint">Press <span class="key">Space</span> or <span class="key">R</span> to restart</div>
+    <button id="restart-btn" type="button">Restart</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============================================================
+  // Constants & Deterministic PRNG
+  // ============================================================
+  const N = 10;
+  const TICK_MS = 230;
+
+  function hashSeed(seed) {
+    if (typeof seed === 'number' && Number.isFinite(seed)) {
+      return seed >>> 0;
+    }
+    const str = String(seed);
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function createRng(seed) {
+    let a = hashSeed(seed);
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // ============================================================
+  // Game State & Logic
+  // ============================================================
+  let rng = createRng(1);
+  let snake = [];
+  let dir = [1, 0, 0];
+  let food = [0, 0, 0];
+  let score = 0;
+  let alive = true;
+  let won = false;
+  let timerId = null;
+
+  const scoreEl = document.getElementById('score');
+  const lengthEl = document.getElementById('length');
+  const coordsEl = document.getElementById('coords');
+  const gameOverEl = document.getElementById('game-over');
+  const goTitleEl = document.getElementById('go-title');
+  const finalScoreEl = document.getElementById('final-score');
+  const restartBtn = document.getElementById('restart-btn');
+
+  function updateHUD() {
+    scoreEl.textContent = String(score);
+    lengthEl.textContent = String(snake.length);
+    const h = snake[0] || [0, 0, 0];
+    const f = food ? `(${food[0]},${food[1]},${food[2]})` : 'none';
+    coordsEl.textContent = `Head: (${h[0]},${h[1]},${h[2]}) | Food: ${f}`;
+    if (!alive) {
+      goTitleEl.textContent = won ? 'YOU WIN!' : 'GAME OVER';
+      finalScoreEl.textContent = String(score);
+      gameOverEl.classList.add('visible');
+    } else {
+      gameOverEl.classList.remove('visible');
+    }
+  }
+
+  function stopTimer() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startTimer() {
+    if (timerId !== null) return;
+    timerId = setInterval(function () {
+      if (alive) {
+        stepGame();
+      } else {
+        stopTimer();
+      }
+    }, TICK_MS);
+  }
+
+  function spawnFood() {
+    const occupied = new Uint8Array(N * N * N);
+    for (let i = 0; i < snake.length; i++) {
+      const seg = snake[i];
+      occupied[seg[0] * N * N + seg[1] * N + seg[2]] = 1;
+    }
+    const empty = [];
+    for (let x = 0; x < N; x++) {
+      for (let y = 0; y < N; y++) {
+        for (let z = 0; z < N; z++) {
+          if (!occupied[x * N * N + y * N + z]) {
+            empty.push([x, y, z]);
+          }
+        }
+      }
+    }
+    if (empty.length === 0) {
+      return null;
+    }
+    const idx = Math.floor(rng() * empty.length);
+    return empty[idx];
+  }
+
+  function resetGame(seed) {
+    stopTimer();
+    const actualSeed = (seed === undefined || seed === null)
+      ? ((Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0)
+      : seed;
+    rng = createRng(actualSeed);
+    snake = [
+      [5, 5, 5],
+      [4, 5, 5],
+      [3, 5, 5]
+    ];
+    dir = [1, 0, 0];
+    score = 0;
+    alive = true;
+    won = false;
+    food = spawnFood();
+    updateHUD();
+    return getState();
+  }
+
+  function setDir(dx, dy, dz) {
+    if (!alive) return false;
+    if (!Number.isInteger(dx) || !Number.isInteger(dy) || !Number.isInteger(dz)) {
+      return false;
+    }
+    if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) !== 1) {
+      return false;
+    }
+    // Prevent reversing directly into the snake's own neck
+    if (snake.length >= 2) {
+      const head = snake[0];
+      const neck = snake[1];
+      if (head[0] + dx === neck[0] && head[1] + dy === neck[1] && head[2] + dz === neck[2]) {
+        return false;
+      }
+    } else if (dx === -dir[0] && dy === -dir[1] && dz === -dir[2]) {
+      return false;
+    }
+    dir = [dx, dy, dz];
+    return true;
+  }
+
+  function stepGame() {
+    if (!alive) return getState();
+    const head = snake[0];
+    const nx = head[0] + dir[0];
+    const ny = head[1] + dir[1];
+    const nz = head[2] + dir[2];
+
+    // Check grid bounds (0..N-1)
+    if (nx < 0 || nx >= N || ny < 0 || ny >= N || nz < 0 || nz >= N) {
+      alive = false;
+      stopTimer();
+      updateHUD();
+      return getState();
+    }
+
+    const willEat = food !== null && nx === food[0] && ny === food[1] && nz === food[2];
+
+    // Check self-collision (tail vacates its cell unless eating)
+    const checkLen = willEat ? snake.length : snake.length - 1;
+    for (let i = 0; i < checkLen; i++) {
+      const seg = snake[i];
+      if (seg[0] === nx && seg[1] === ny && seg[2] === nz) {
+        alive = false;
+        stopTimer();
+        updateHUD();
+        return getState();
+      }
+    }
+
+    snake.unshift([nx, ny, nz]);
+    if (willEat) {
+      score += 1;
+      food = spawnFood();
+      if (food === null) {
+        won = true;
+        alive = false;
+        stopTimer();
+      }
+    } else {
+      snake.pop();
+    }
+
+    updateHUD();
+    return getState();
+  }
+
+  function getState() {
+    return {
+      snake: snake.map(function (s) { return [s[0], s[1], s[2]]; }),
+      food: food ? [food[0], food[1], food[2]] : null,
+      score: score,
+      alive: alive,
+      dir: [dir[0], dir[1], dir[2]],
+      n: N
+    };
+  }
+
+  window.game = {
+    reset: resetGame,
+    start: function () {
+      startTimer();
+    },
+    step: stepGame,
+    setDir: setDir,
+    state: getState
+  };
+
+  // ============================================================
+  // Keyboard Controls
+  // ============================================================
+  window.addEventListener('keydown', function (e) {
+    const key = e.key;
+    const code = e.code;
+
+    if (key === 'ArrowRight') {
+      e.preventDefault();
+      setDir(1, 0, 0);
+    } else if (key === 'ArrowLeft') {
+      e.preventDefault();
+      setDir(-1, 0, 0);
+    } else if (key === 'ArrowUp') {
+      e.preventDefault();
+      setDir(0, 0, -1);
+    } else if (key === 'ArrowDown') {
+      e.preventDefault();
+      setDir(0, 0, 1);
+    } else if (key === 'w' || key === 'W' || code === 'KeyW') {
+      setDir(0, 1, 0);
+    } else if (key === 's' || key === 'S' || code === 'KeyS') {
+      setDir(0, -1, 0);
+    } else if (key === ' ' || code === 'Space' || key === 'r' || key === 'R' || code === 'KeyR') {
+      e.preventDefault();
+      resetGame();
+      startTimer();
+    }
+  });
+
+  restartBtn.addEventListener('click', function () {
+    resetGame();
+    startTimer();
+  });
+
+  // ============================================================
+  // 4x4 Matrix Math (Column-Major for WebGL)
+  // ============================================================
+  function mat4Identity() {
+    return new Float32Array([
+      1, 0, 0, 0,
+      0, 1, 0, 0,
+      0, 0, 1, 0,
+      0, 0, 0, 1
+    ]);
+  }
+
+  function mat4Multiply(a, b) {
+    const out = new Float32Array(16);
+    for (let col = 0; col < 4; col++) {
+      const b0 = b[col * 4 + 0];
+      const b1 = b[col * 4 + 1];
+      const b2 = b[col * 4 + 2];
+      const b3 = b[col * 4 + 3];
+      out[col * 4 + 0] = a[0] * b0 + a[4] * b1 + a[8] * b2 + a[12] * b3;
+      out[col * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9] * b2 + a[13] * b3;
+      out[col * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+      out[col * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+    }
+    return out;
+  }
+
+  function mat4Perspective(fovyRad, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovyRad / 2);
+    const nf = 1.0 / (near - far);
+    const out = new Float32Array(16);
+    out[0] = f / aspect;
+    out[5] = f;
+    out[10] = (far + near) * nf;
+    out[11] = -1;
+    out[14] = (2 * far * near) * nf;
+    return out;
+  }
+
+  function mat4LookAt(eye, center, up) {
+    let zx = eye[0] - center[0];
+    let zy = eye[1] - center[1];
+    let zz = eye[2] - center[2];
+    let len = Math.hypot(zx, zy, zz) || 1;
+    zx /= len; zy /= len; zz /= len;
+
+    let xx = up[1] * zz - up[2] * zy;
+    let xy = up[2] * zx - up[0] * zz;
+    let xz = up[0] * zy - up[1] * zx;
+    len = Math.hypot(xx, xy, xz) || 1;
+    xx /= len; xy /= len; xz /= len;
+
+    const yx = zy * xz - zz * xy;
+    const yy = zz * xx - zx * xz;
+    const yz = zx * xy - zy * xx;
+
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+
+  function mat4TranslateScale(tx, ty, tz, sx, sy, sz) {
+    return new Float32Array([
+      sx, 0, 0, 0,
+      0, sy, 0, 0,
+      0, 0, sz, 0,
+      tx, ty, tz, 1
+    ]);
+  }
+
+  function mat4RotateY(angle) {
+    const c = Math.cos(angle);
+    const s = Math.sin(angle);
+    return new Float32Array([
+      c, 0, -s, 0,
+      0, 1,  0, 0,
+      s, 0,  c, 0,
+      0, 0,  0, 1
+    ]);
+  }
+
+  function mat4RotateX(angle) {
+    const c = Math.cos(angle);
+    const s = Math.sin(angle);
+    return new Float32Array([
+      1, 0,  0, 0,
+      0, c,  s, 0,
+      0, -s, c, 0,
+      0, 0,  0, 1
+    ]);
+  }
+
+  // ============================================================
+  // WebGL Setup & Shaders
+  // ============================================================
+  const canvas = document.getElementById('canvas');
+  const gl = canvas.getContext('webgl', {
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: true
+  }) || canvas.getContext('experimental-webgl', {
+    antialias: true,
+    alpha: false,
+    preserveDrawingBuffer: true
+  });
+
+  if (!gl) {
+    throw new Error('WebGL is not supported in this browser.');
+  }
+
+  function compileShader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      const msg = gl.getShaderInfoLog(shader);
+      gl.deleteShader(shader);
+      throw new Error('Shader compile error: ' + msg);
+    }
+    return shader;
+  }
+
+  function createProgram(vsSource, fsSource) {
+    const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+    const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      const msg = gl.getProgramInfoLog(prog);
+      gl.deleteProgram(prog);
+      throw new Error('Program link error: ' + msg);
+    }
+    return prog;
+  }
+
+  const solidVS = `
+    attribute vec3 aPos;
+    attribute vec3 aNormal;
+    uniform mat4 uVP;
+    uniform mat4 uModel;
+    varying vec3 vNormal;
+    varying vec3 vWorldPos;
+    void main() {
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vWorldPos = wp.xyz;
+      vNormal = normalize(mat3(uModel) * aNormal);
+      gl_Position = uVP * wp;
+    }
+  `;
+
+  const solidFS = `
+    precision mediump float;
+    varying vec3 vNormal;
+    varying vec3 vWorldPos;
+    uniform vec4 uColor;
+    uniform vec3 uLightDir;
+    uniform vec3 uCameraPos;
+    void main() {
+      vec3 n = normalize(vNormal);
+      vec3 l = normalize(uLightDir);
+      vec3 l2 = normalize(vec3(-0.5, -0.3, -0.7));
+      vec3 v = normalize(uCameraPos - vWorldPos);
+      vec3 h = normalize(l + v);
+      float diff = max(dot(n, l), 0.0);
+      float fill = max(dot(n, l2), 0.0) * 0.25;
+      float spec = pow(max(dot(n, h), 0.0), 28.0) * 0.28;
+      float ambient = 0.32;
+      vec3 col = uColor.rgb * (ambient + diff * 0.72 + fill) + vec3(spec);
+      gl_FragColor = vec4(col, uColor.a);
+    }
+  `;
+
+  const lineVS = `
+    attribute vec3 aPos;
+    attribute vec4 aColor;
+    uniform mat4 uVP;
+    varying vec4 vColor;
+    void main() {
+      vColor = aColor;
+      gl_Position = uVP * vec4(aPos, 1.0);
+    }
+  `;
+
+  const lineFS = `
+    precision mediump float;
+    varying vec4 vColor;
+    void main() {
+      gl_FragColor = vColor;
+    }
+  `;
+
+  const solidProg = createProgram(solidVS, solidFS);
+  const solidLoc = {
+    aPos: gl.getAttribLocation(solidProg, 'aPos'),
+    aNormal: gl.getAttribLocation(solidProg, 'aNormal'),
+    uVP: gl.getUniformLocation(solidProg, 'uVP'),
+    uModel: gl.getUniformLocation(solidProg, 'uModel'),
+    uColor: gl.getUniformLocation(solidProg, 'uColor'),
+    uLightDir: gl.getUniformLocation(solidProg, 'uLightDir'),
+    uCameraPos: gl.getUniformLocation(solidProg, 'uCameraPos')
+  };
+
+  const lineProg = createProgram(lineVS, lineFS);
+  const lineLoc = {
+    aPos: gl.getAttribLocation(lineProg, 'aPos'),
+    aColor: gl.getAttribLocation(lineProg, 'aColor'),
+    uVP: gl.getUniformLocation(lineProg, 'uVP')
+  };
+
+  // ============================================================
+  // Geometry Builders
+  // ============================================================
+  function buildCubeMesh() {
+    const p = 0.5;
+    const faces = [
+      // +X
+      { n: [1, 0, 0], v: [[p, -p, p], [p, -p, -p], [p, p, -p], [p, p, p]] },
+      // -X
+      { n: [-1, 0, 0], v: [[-p, -p, -p], [-p, -p, p], [-p, p, p], [-p, p, -p]] },
+      // +Y
+      { n: [0, 1, 0], v: [[-p, p, p], [p, p, p], [p, p, -p], [-p, p, -p]] },
+      // -Y
+      { n: [0, -1, 0], v: [[-p, -p, -p], [p, -p, -p], [p, -p, p], [-p, -p, p]] },
+      // +Z
+      { n: [0, 0, 1], v: [[-p, -p, p], [p, -p, p], [p, p, p], [-p, p, p]] },
+      // -Z
+      { n: [0, 0, -1], v: [[p, -p, -p], [-p, -p, -p], [-p, p, -p], [p, p, -p]] }
+    ];
+    const data = [];
+    for (let i = 0; i < faces.length; i++) {
+      const f = faces[i];
+      const idx = [0, 1, 2, 0, 2, 3];
+      for (let j = 0; j < idx.length; j++) {
+        const v = f.v[idx[j]];
+        data.push(v[0], v[1], v[2], f.n[0], f.n[1], f.n[2]);
+      }
+    }
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    return { buffer: buf, count: data.length / 6 };
+  }
+
+  function buildOctahedronMesh() {
+    const r = 0.55;
+    const top = [0, r, 0];
+    const bot = [0, -r, 0];
+    const px = [r, 0, 0];
+    const nx = [-r, 0, 0];
+    const pz = [0, 0, r];
+    const nz = [0, 0, -r];
+    const tris = [
+      [top, pz, px], [top, px, nz], [top, nz, nx], [top, nx, pz],
+      [bot, px, pz], [bot, nz, px], [bot, nx, nz], [bot, pz, nx]
+    ];
+    const data = [];
+    for (let i = 0; i < tris.length; i++) {
+      const [a, b, c] = tris[i];
+      const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+      const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+      let nx0 = uy * vz - uz * vy;
+      let ny0 = uz * vx - ux * vz;
+      let nz0 = ux * vy - uy * vx;
+      const l = Math.hypot(nx0, ny0, nz0) || 1;
+      nx0 /= l; ny0 /= l; nz0 /= l;
+      const verts = [a, b, c];
+      for (let j = 0; j < 3; j++) {
+        data.push(verts[j][0], verts[j][1], verts[j][2], nx0, ny0, nz0);
+      }
+    }
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    return { buffer: buf, count: data.length / 6 };
+  }
+
+  function pushLine(arr, x1, y1, z1, x2, y2, z2, r, g, b, a) {
+    arr.push(x1, y1, z1, r, g, b, a);
+    arr.push(x2, y2, z2, r, g, b, a);
+  }
+
+  function buildStaticGridLines() {
+    const data = [];
+
+    // Floor grid (y = 0)
+    for (let i = 0; i <= N; i++) {
+      const alpha = (i === 0 || i === N) ? 0.55 : 0.22;
+      pushLine(data, i, 0, 0, i, 0, N, 0.35, 0.58, 0.95, alpha);
+      pushLine(data, 0, 0, i, N, 0, i, 0.35, 0.58, 0.95, alpha);
+    }
+
+    // Subtle back-wall grid lines (z = 0 and x = 0) every 2 cells for depth cues
+    for (let i = 2; i < N; i += 2) {
+      pushLine(data, 0, i, 0, N, i, 0, 0.3, 0.5, 0.85, 0.14);
+      pushLine(data, i, 0, 0, i, N, 0, 0.3, 0.5, 0.85, 0.14);
+      pushLine(data, 0, i, 0, 0, i, N, 0.3, 0.5, 0.85, 0.14);
+      pushLine(data, 0, 0, i, 0, N, i, 0.3, 0.5, 0.85, 0.14);
+    }
+
+    // Outer 10x10x10 bounding box edges
+    const br = 0.55, bg = 0.78, bb = 1.0, ba = 0.72;
+    // Top face
+    pushLine(data, 0, N, 0, N, N, 0, br, bg, bb, ba);
+    pushLine(data, N, N, 0, N, N, N, br, bg, bb, ba);
+    pushLine(data, N, N, N, 0, N, N, br, bg, bb, ba);
+    pushLine(data, 0, N, N, 0, N, 0, br, bg, bb, ba);
+    // Vertical pillars
+    pushLine(data, 0, 0, 0, 0, N, 0, br, bg, bb, ba);
+    pushLine(data, N, 0, 0, N, N, 0, br, bg, bb, ba);
+    pushLine(data, N, 0, N, N, N, N, br, bg, bb, ba);
+    pushLine(data, 0, 0, N, 0, N, N, br, bg, bb, ba);
+    // Bottom face outer border
+    pushLine(data, 0, 0, 0, N, 0, 0, br, bg, bb, ba);
+    pushLine(data, N, 0, 0, N, 0, N, br, bg, bb, ba);
+    pushLine(data, N, 0, N, 0, 0, N, br, bg, bb, ba);
+    pushLine(data, 0, 0, N, 0, 0, 0, br, bg, bb, ba);
+
+    // Colored axis edges along origin (0,0,0) -> +X (red), +Y (green), +Z (blue)
+    pushLine(data, 0, 0, 0, N, 0, 0, 1.0, 0.38, 0.38, 0.95);
+    pushLine(data, 0, 0, 0, 0, N, 0, 0.36, 0.96, 0.65, 0.95);
+    pushLine(data, 0, 0, 0, 0, 0, N, 0.38, 0.68, 1.0, 0.95);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+    return { buffer: buf, count: data.length / 7 };
+  }
+
+  const cubeMesh = buildCubeMesh();
+  const octaMesh = buildOctahedronMesh();
+  const staticGrid = buildStaticGridLines();
+  const dynamicLineBuf = gl.createBuffer();
+
+  // ============================================================
+  // Orbit Camera & Mouse Drag Controls
+  // ============================================================
+  const camera = {
+    yaw: 0.42,
+    pitch: 0.42,
+    distance: 25.0,
+    target: [N / 2, N / 2, N / 2]
+  };
+
+  let isDragging = false;
+  let lastMouseX = 0;
+  let lastMouseY = 0;
+
+  canvas.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    isDragging = true;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    canvas.classList.add('dragging');
+  });
+
+  window.addEventListener('mousemove', function (e) {
+    if (!isDragging) return;
+    const dx = e.clientX - lastMouseX;
+    const dy = e.clientY - lastMouseY;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    camera.yaw -= dx * 0.008;
+    camera.pitch += dy * 0.008;
+    const maxPitch = Math.PI * 0.47;
+    if (camera.pitch > maxPitch) camera.pitch = maxPitch;
+    if (camera.pitch < -maxPitch) camera.pitch = -maxPitch;
+  });
+
+  window.addEventListener('mouseup', function () {
+    isDragging = false;
+    canvas.classList.remove('dragging');
+  });
+
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    camera.distance += e.deltaY * 0.015;
+    if (camera.distance < 15) camera.distance = 15;
+    if (camera.distance > 42) camera.distance = 42;
+  }, { passive: false });
+
+  // Touch drag support
+  canvas.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 1) {
+      isDragging = true;
+      lastMouseX = e.touches[0].clientX;
+      lastMouseY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (!isDragging || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - lastMouseX;
+    const dy = e.touches[0].clientY - lastMouseY;
+    lastMouseX = e.touches[0].clientX;
+    lastMouseY = e.touches[0].clientY;
+    camera.yaw -= dx * 0.008;
+    camera.pitch += dy * 0.008;
+    const maxPitch = Math.PI * 0.47;
+    if (camera.pitch > maxPitch) camera.pitch = maxPitch;
+    if (camera.pitch < -maxPitch) camera.pitch = -maxPitch;
+  }, { passive: true });
+
+  window.addEventListener('touchend', function () {
+    isDragging = false;
+  });
+
+  // ============================================================
+  // Canvas Resize & Render Loop
+  // ============================================================
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+
+  function drawSolidMesh(mesh, modelMat, color) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
+    gl.enableVertexAttribArray(solidLoc.aPos);
+    gl.vertexAttribPointer(solidLoc.aPos, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(solidLoc.aNormal);
+    gl.vertexAttribPointer(solidLoc.aNormal, 3, gl.FLOAT, false, 24, 12);
+    gl.uniformMatrix4fv(solidLoc.uModel, false, modelMat);
+    gl.uniform4fv(solidLoc.uColor, color);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+  }
+
+  function drawLineBuffer(buf, count) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.enableVertexAttribArray(lineLoc.aPos);
+    gl.vertexAttribPointer(lineLoc.aPos, 3, gl.FLOAT, false, 28, 0);
+    gl.enableVertexAttribArray(lineLoc.aColor);
+    gl.vertexAttribPointer(lineLoc.aColor, 4, gl.FLOAT, false, 28, 12);
+    gl.drawArrays(gl.LINES, 0, count);
+  }
+
+  function render(timeMs) {
+    resizeCanvas();
+
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    gl.clearColor(0.043, 0.063, 0.125, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const aspect = canvas.width / Math.max(1, canvas.height);
+    const fovy = Math.PI / 4; // 45 degrees
+    // Adjust camera distance slightly on narrow viewports so full board stays visible
+    const effDist = aspect < 1 ? camera.distance / aspect : camera.distance;
+
+    const cp = Math.cos(camera.pitch);
+    const sp = Math.sin(camera.pitch);
+    const cy = Math.cos(camera.yaw);
+    const sy = Math.sin(camera.yaw);
+
+    const eye = [
+      camera.target[0] + effDist * sy * cp,
+      camera.target[1] + effDist * sp,
+      camera.target[2] + effDist * cy * cp
+    ];
+
+    const proj = mat4Perspective(fovy, aspect, 0.2, 150.0);
+    const view = mat4LookAt(eye, camera.target, [0, 1, 0]);
+    const vp = mat4Multiply(proj, view);
+
+    // 1. Draw static board wireframe & axes
+    gl.useProgram(lineProg);
+    gl.uniformMatrix4fv(lineLoc.uVP, false, vp);
+    drawLineBuffer(staticGrid.buffer, staticGrid.count);
+
+    // 2. Draw dynamic 3D alignment drop-lines for head & food
+    const dynLines = [];
+    if (snake.length > 0) {
+      const h = snake[0];
+      const hx = h[0] + 0.5, hy = h[1] + 0.5, hz = h[2] + 0.5;
+      pushLine(dynLines, hx, hy, hz, hx, 0.01, hz, 0.35, 0.98, 0.72, 0.55);
+      // Small square on floor under head
+      pushLine(dynLines, h[0] + 0.15, 0.02, h[2] + 0.15, h[0] + 0.85, 0.02, h[2] + 0.15, 0.35, 0.98, 0.72, 0.55);
+      pushLine(dynLines, h[0] + 0.85, 0.02, h[2] + 0.15, h[0] + 0.85, 0.02, h[2] + 0.85, 0.35, 0.98, 0.72, 0.55);
+      pushLine(dynLines, h[0] + 0.85, 0.02, h[2] + 0.85, h[0] + 0.15, 0.02, h[2] + 0.85, 0.35, 0.98, 0.72, 0.55);
+      pushLine(dynLines, h[0] + 0.15, 0.02, h[2] + 0.85, h[0] + 0.15, 0.02, h[2] + 0.15, 0.35, 0.98, 0.72, 0.55);
+    }
+    if (food !== null) {
+      const fx = food[0] + 0.5, fy = food[1] + 0.5, fz = food[2] + 0.5;
+      pushLine(dynLines, fx, fy, fz, fx, 0.01, fz, 1.0, 0.36, 0.44, 0.65);
+      pushLine(dynLines, food[0] + 0.15, 0.02, food[2] + 0.15, food[0] + 0.85, 0.02, food[2] + 0.15, 1.0, 0.36, 0.44, 0.65);
+      pushLine(dynLines, food[0] + 0.85, 0.02, food[2] + 0.15, food[0] + 0.85, 0.02, food[2] + 0.85, 1.0, 0.36, 0.44, 0.65);
+      pushLine(dynLines, food[0] + 0.85, 0.02, food[2] + 0.85, food[0] + 0.15, 0.02, food[2] + 0.85, 1.0, 0.36, 0.44, 0.65);
+      pushLine(dynLines, food[0] + 0.15, 0.02, food[2] + 0.85, food[0] + 0.15, 0.02, food[2] + 0.15, 1.0, 0.36, 0.44, 0.65);
+    }
+    if (dynLines.length > 0) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, dynamicLineBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dynLines), gl.DYNAMIC_DRAW);
+      drawLineBuffer(dynamicLineBuf, dynLines.length / 7);
+    }
+
+    // 3. Draw solid 3D snake segments & food
+    gl.useProgram(solidProg);
+    gl.uniformMatrix4fv(solidLoc.uVP, false, vp);
+    gl.uniform3f(solidLoc.uLightDir, 0.55, 0.85, 0.45);
+    gl.uniform3fv(solidLoc.uCameraPos, eye);
+
+    const len = snake.length;
+    for (let i = 0; i < len; i++) {
+      const seg = snake[i];
+      const t = len > 1 ? i / (len - 1) : 0;
+      const isHead = i === 0;
+      const size = isHead ? 0.9 : (0.84 - t * 0.12);
+      const model = mat4TranslateScale(seg[0] + 0.5, seg[1] + 0.5, seg[2] + 0.5, size, size, size);
+
+      let color;
+      if (!alive && !won) {
+        color = isHead
+          ? [1.0, 0.34, 0.32, 1.0]
+          : [0.85 - t * 0.25, 0.25, 0.28, 1.0];
+      } else if (isHead) {
+        color = [0.35, 1.0, 0.72, 1.0];
+      } else {
+        color = [0.14 + (1 - t) * 0.12, 0.78 - t * 0.28, 0.46 + t * 0.22, 1.0];
+      }
+      drawSolidMesh(cubeMesh, model, color);
+    }
+
+    // Draw small direction nose indicator on snake head
+    if (snake.length > 0) {
+      const h = snake[0];
+      const nx = h[0] + 0.5 + dir[0] * 0.46;
+      const ny = h[1] + 0.5 + dir[1] * 0.46;
+      const nz = h[2] + 0.5 + dir[2] * 0.46;
+      const noseModel = mat4TranslateScale(nx, ny, nz, 0.26, 0.26, 0.26);
+      drawSolidMesh(cubeMesh, noseModel, alive ? [0.95, 1.0, 0.85, 1.0] : [1.0, 0.7, 0.65, 1.0]);
+    }
+
+    // Draw spinning & pulsing 3D food crystal
+    if (food !== null) {
+      const sec = timeMs * 0.001;
+      const pulse = 0.88 + 0.12 * Math.sin(sec * 5.0);
+      const translate = mat4TranslateScale(food[0] + 0.5, food[1] + 0.5, food[2] + 0.5, pulse, pulse, pulse);
+      const rotY = mat4RotateY(sec * 2.2);
+      const rotX = mat4RotateX(sec * 1.1);
+      const foodModel = mat4Multiply(translate, mat4Multiply(rotY, rotX));
+      drawSolidMesh(octaMesh, foodModel, [1.0, 0.32, 0.42, 1.0]);
+    }
+
+    requestAnimationFrame(render);
+  }
+
+  // Initialize playable game on load
+  resetGame();
+  startTimer();
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

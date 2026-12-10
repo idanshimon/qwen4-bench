@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6fa">
+<title>Vector Snake — Gridworks Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23ff7842%27/%3E%3Cpath d=%27m16 6 9 5v10l-9 5-9-5V11Zm-9 5 9 5 9-5m-9 5v10%27 fill=%27none%27 stroke=%27%23101a30%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#101a30;--muted:#52617a;--line:#dbe2ec;--paper:#f4f6fa;--orange:#ff7842;--blue:#457bff;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}button{font:inherit}button:focus-visible{outline:2px solid #517eff;outline-offset:3px}button[hidden],[hidden]{display:none!important}svg{display:block}button{cursor:pointer} .icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.wrap{width:min(1248px,calc(100% - 96px));margin-inline:auto}.mono{font-family:var(--mono);font-size:11px;letter-spacing:.075em;font-weight:700}.top{border-bottom:1px solid var(--line);background:#fff}.top-inner{height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand,.system{display:flex;align-items:center;gap:12px}.brand-mark{width:34px;height:34px;background:var(--orange);color:var(--ink);display:grid;place-items:center;border-radius:8px}.brand-mark .icon{width:22px;height:22px}.wordmark{font-size:15px;letter-spacing:.09em;font-weight:850}.top-divider{height:18px;width:1px;background:var(--line);margin:0 3px 0 6px}.edition,.system{color:var(--muted)}.system{font-size:10px;gap:8px}.online{width:7px;height:7px;background:#17916d;border-radius:50%;box-shadow:0 0 0 3px #e5f4ef}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:37px 0 28px}.kicker{display:flex;align-items:center;gap:10px;color:#455571;margin:0 0 11px}.kicker:before{content:"";width:21px;height:2px;background:#ee6435}h1{font-size:clamp(42px,6vw,82px);line-height:.95;margin:0;letter-spacing:-.075em;font-weight:900}h1 span{color:#ed6333;margin-left:.04em}.intro{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 3px;padding:2px 0 2px 16px;border-left:2px solid #cbd5e4;max-width:278px}.intro strong{color:var(--ink);font-weight:700}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:18px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 8px #19284a08;overflow:hidden}.board-head,.card-head{height:54px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;gap:12px}.label{display:flex;align-items:center;gap:9px;margin:0;color:var(--ink);white-space:nowrap}.label .icon{color:#647593}.legend{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:7px}.swatch{display:inline-block;width:8px;height:8px;background:var(--blue);border-radius:2px}.swatch.food{background:#f47643;transform:rotate(45deg);border-radius:1px}
+.stage{height:clamp(395px,52vh,530px);position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#1d3155 0%,#111d35 58%,#0d172b 100%);color:#b3c3df}.stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#7190c240 0.85px,transparent 1px);background-size:17px 17px;background-position:center;opacity:.48;pointer-events:none}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}.stage canvas:active{cursor:grabbing}.stage-note,.stage-size{position:absolute;top:17px;pointer-events:none;font-size:10px}.stage-note{left:17px;display:flex;gap:9px;align-items:center}.stage-note .icon{width:14px;height:14px;color:#7991ba}.stage-size{right:17px;color:#c9d6ef;border:1px solid #5b719a70;border-radius:5px;padding:5px 8px;top:13px}.triad{width:74px;height:74px;position:absolute;bottom:15px;left:13px;pointer-events:none}.triad text{font:700 10px var(--mono);text-anchor:middle;dominant-baseline:central}.rail{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:grid;gap:9px;justify-items:end;pointer-events:none;color:#9eb2d5;font-size:10px}.rail-lines{display:grid;justify-items:end;gap:6px}.rail-lines i{display:block;width:9px;height:1px;background:#6d84ab80}.rail-lines i:nth-child(5n+1),.rail-lines i:last-child{width:13px}.rail-lines i.current{width:17px;background:#ff9367;box-shadow:0 0 8px #ff784280}.recenter{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:33px;height:33px;border:1px solid #5b719a82;border-radius:7px;background:#182642;color:#c6d5ee}.recenter:hover{background:#2d4168;color:white}.recenter .icon{width:16px;height:16px}
+.board-foot{height:49px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}.position,.drag-hint{display:flex;align-items:center;gap:9px;white-space:nowrap}.position b{color:#1b3259;font-weight:750;letter-spacing:.06em}.position.target b{color:#934521}.touch-note{display:none}.drag-hint .icon{width:15px;height:15px}.sidebar{display:grid;gap:16px}.card-head{border-bottom:1px solid #e6ebf2}.status{font:750 10px var(--mono);letter-spacing:.035em;color:#624222;background:#fff2e7;border:1px solid #fae0cb;border-radius:5px;padding:4px 7px;display:flex;align-items:center;gap:6px;white-space:nowrap}.status:before{content:"";width:6px;height:6px;background:#cb632e;border-radius:50%}.status[data-mode="live"]{color:#11634e;background:#e8f7f1;border-color:#cfece0}.status[data-mode="live"]:before{background:#169676}.status[data-mode="over"]{color:#8e3224;background:#fff0ec;border-color:#f7d9d1}.status[data-mode="over"]:before{background:#c34833}.session-body{padding:17px}.stats{display:grid;grid-template-columns:1fr .78fr;margin:1px 0 18px}.stat{min-width:0}.stat+.stat{padding-left:19px;border-left:1px solid #e1e7f0}.stat-label{color:var(--muted);display:block;font-size:10px}.stat-value{display:block;font:750 41px/1.08 var(--mono);letter-spacing:-.105em;margin:4px 0 0;color:var(--ink);font-variant-numeric:tabular-nums}.stat+.stat .stat-value{color:#455a7b}.primary{width:100%;min-height:43px;border:1px solid #ef6936;border-radius:7px;background:var(--orange);color:#1e1925;font-weight:800;font-size:13px;display:flex;align-items:center;gap:9px;text-align:left;padding:0 12px;transition:background .15s}.primary:hover{background:#ff8b59}.primary kbd{margin-left:auto;color:#371d16;background:#fff2e74d;border:1px solid #a8462840;border-radius:4px;padding:3px 5px;font:700 10px var(--mono);letter-spacing:.04em}.primary .icon{width:15px;height:15px}.primary .play-shape{fill:currentColor;stroke:none}.helper{color:var(--muted);font-size:11px;margin:10px 0 0;line-height:1.4}
+.controls-body{padding:0 17px}.control-group{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:65px}.control-group+.control-group{border-top:1px solid #e6ebf2}.control-title{font-size:13px;font-weight:750;line-height:1.25}.control-axis{display:block;color:var(--muted);font:700 9px var(--mono);letter-spacing:.08em;margin-top:5px}.keys{display:flex;gap:4px;align-items:center}.key{border:1px solid #d9e2ef;border-bottom:2px solid #cbd6e6;border-radius:5px;background:#f5f7fc;color:#273f64;width:29px;height:29px;display:grid;place-items:center;padding:0;font:750 12px var(--mono)}.key:hover,.key.active{background:#e6edff;border-color:#9ab4f6;color:#1749b7}.key:active{transform:translateY(1px)}.key .icon{width:14px;height:14px}.control-note{min-height:40px;padding:9px 17px;display:flex;align-items:center;gap:7px;border-top:1px solid #e6ebf2;background:#f9faff;color:var(--muted);font-size:11px}.control-note .icon{color:#506aa0;width:14px;height:14px}
+.footer{margin-top:21px;padding:15px 0 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;color:#576783;font-size:10px}.footer span:last-child{text-align:right}
+.message{position:absolute;inset:0;display:grid;place-items:center;background:#091326a8;z-index:2;padding:14px}.message-box{width:min(290px,100%);padding:22px;border:1px solid #627dadd0;border-radius:11px;background:#14233c;color:#fff;box-shadow:0 12px 45px #070f24bb}.message-box .mono{margin:0 0 8px;color:#ffa47e}.message-box h2{margin:0;font-size:30px;letter-spacing:-.04em}.message-box p:not(.mono){margin:6px 0 16px;color:#c6d5ef;font-size:13px}.fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:38px;pointer-events:none;color:#e7efff;font-size:14px}
+@media(max-width:1030px){.wrap{width:calc(100% - 56px)}.dashboard{grid-template-columns:minmax(0,1fr) 272px;gap:14px}.sidebar{gap:14px}}
+@media(max-width:820px){.dashboard{grid-template-columns:minmax(0,1fr)}.sidebar{grid-template-columns:1fr 1fr;align-items:start}.hero{padding-top:30px}.stage{height:clamp(350px,58vw,510px)}}
+@media(max-width:575px){.wrap{width:calc(100% - 28px)}.top-inner{height:54px}.top-divider,.edition{display:none}.hero{display:block;padding:27px 0 19px}.intro{margin:12px 0 0;font-size:13px;max-width:none}.stage{height:clamp(310px,79vw,430px)}.sidebar{grid-template-columns:minmax(0,1fr)}.stage-size,.rail{right:12px}.stage-note{left:11px}.recenter{right:10px;bottom:10px}.triad{left:1px;bottom:2px;width:63px;height:63px}.board-head,.board-foot{padding-inline:11px}.legend{gap:11px}.footer{font-size:9px}.position{gap:5px}.drag-hint,.perspective-note{display:none}.touch-note{display:inline}}
+@media(max-width:380px){.board-foot{font-size:9px;letter-spacing:.02em;gap:6px;padding-inline:9px}.position b{letter-spacing:0}.stage-note,.stage-size{font-size:9px}.wordmark{font-size:13px}}
+@media(max-width:305px){.board-foot{flex-wrap:wrap;justify-content:start;align-content:center;row-gap:4px;column-gap:12px;height:auto;min-height:49px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="i-brand" viewBox="0 0 24 24"><path d="M3.5 14.5 9 17.8l5.5-3.3V8.1L9 4.8 3.5 8.1zM3.5 8.1 9 11.4l5.5-3.3M9 11.4v6.4m5.5-6.1 5.5 3.2v4L16 21l-3.6-2.1M14.5 18.2l1.5.9 4-2.3"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9m-4-15.7 8 4.5"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15v-3m5 3V8m5 7V5"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M10.3 10h.01m3.4 0h.01M17 10h.01M8 14h8"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/></symbol>
+  <symbol id="i-frame" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M10 12h4m-2-2v4"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7.1M4 4v6h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-brand"/></svg></span><span class="wordmark">GRIDWORKS</span><span class="top-divider" aria-hidden="true"></span><span class="edition mono">ARCADE LAB</span></div>
+    <div class="system mono"><span class="online" aria-hidden="true"></span> SYSTEM ONLINE</div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div><p class="kicker mono">SIMULATION / 001</p><h1 id="title">VECTOR SNAKE<span>.</span></h1></div>
+    <p class="intro"><strong>Classic Snake in three dimensions.</strong><br> Collect orange food and stay inside the grid.</p>
+  </section>
+  <div class="dashboard">
+    <section class="card" aria-labelledby="playfield-label">
+      <div class="board-head">
+        <h2 class="label mono" id="playfield-label"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>PLAYFIELD</h2>
+        <div class="legend mono"><span><i class="swatch" aria-hidden="true"></i>SNAKE</span><span><i class="swatch food" aria-hidden="true"></i>FOOD</span></div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="view" aria-label="Interactive 3D Snake board"></canvas>
+        <div class="stage-note mono"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg><span class="perspective-note">PERSPECTIVE VIEW</span><span class="touch-note">DRAG TO ORBIT</span></div>
+        <div class="stage-size mono">10 × 10 × 10</div>
+        <svg class="triad" id="triad" viewBox="0 0 74 74" aria-hidden="true"></svg>
+        <div class="rail mono" aria-hidden="true"><span>Y</span><span class="rail-lines" id="rail"></span><span id="level">04</span></div>
+        <button class="recenter" id="recenter" type="button" aria-label="Reset camera view" title="Reset camera view"><svg class="icon" aria-hidden="true"><use href="#i-frame"/></svg></button>
+        <div class="fallback" id="fallback" hidden>WebGL is unavailable. Enable WebGL to see the playfield.</div>
+        <div class="message" id="message" hidden>
+          <div class="message-box" role="status">
+            <p class="mono" id="result-kicker">RUN COMPLETE</p><h2 id="result-title">Game over</h2><p id="result-detail"></p>
+            <button class="primary" type="button" id="retry"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Play again <kbd>SPACE</kbd></button>
+          </div>
+        </div>
+      </div>
+      <div class="board-foot mono"><span class="position">HEAD <b id="position">X 04 · Y 04 · Z 05</b></span><span class="position target">FOOD <b id="target-position">X 07 · Y 06 · Z 03</b></span><span class="drag-hint"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg>DRAG TO ORBIT</span></div>
+    </section>
+    <aside class="sidebar" aria-label="Game dashboard">
+      <section class="card" aria-labelledby="run-label">
+        <div class="card-head"><h2 class="label mono" id="run-label"><svg class="icon" aria-hidden="true"><use href="#i-data"/></svg>RUN DATA</h2><span class="status" id="status">READY</span></div>
+        <div class="session-body">
+          <div class="stats"><div class="stat"><span class="stat-label mono">SCORE</span><output class="stat-value" id="score">00</output></div><div class="stat"><span class="stat-label mono">LENGTH</span><span class="stat-value" id="length">03</span></div></div>
+          <button class="primary" id="run" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="run-icon" class="play-shape" d="M7 4 20 12 7 20Z"/></svg><span id="run-label-text">Start run</span><kbd id="run-shortcut">SPACE</kbd></button>
+          <p class="helper" id="helper">Each piece of food adds 1 point.</p>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="controls-label">
+        <div class="card-head"><h2 class="label mono" id="controls-label"><svg class="icon" aria-hidden="true"><use href="#i-keys"/></svg>FLIGHT CONTROLS</h2></div>
+        <div class="controls-body">
+          <div class="control-group"><div><div class="control-title">Steer</div><span class="control-axis">X / Z PLANE</span></div><div class="keys">
+            <button class="key" type="button" data-key="ArrowLeft" title="Left (−X)" aria-label="Steer left"><svg class="icon" style="transform:rotate(180deg)" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="key" type="button" data-key="ArrowUp" title="Forward (−Z)" aria-label="Steer forward"><svg class="icon" style="transform:rotate(-90deg)" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="key" type="button" data-key="ArrowDown" title="Backward (+Z)" aria-label="Steer backward"><svg class="icon" style="transform:rotate(90deg)" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button class="key" type="button" data-key="ArrowRight" title="Right (+X)" aria-label="Steer right"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div></div>
+          <div class="control-group"><div><div class="control-title">Climb / dive</div><span class="control-axis">Y AXIS</span></div><div class="keys"><button class="key" type="button" data-key="w" title="Climb (+Y)" aria-label="Climb">W</button><button class="key" type="button" data-key="s" title="Dive (−Y)" aria-label="Dive">S</button></div></div>
+          <div class="control-group"><div><div class="control-title">Restart</div><span class="control-axis">NEW RUN</span></div><button class="key" type="button" data-key="r" title="Restart run" aria-label="Restart run">R</button></div>
+        </div>
+        <div class="control-note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg> No U-turns into your own neck.</div>
+      </section>
+    </aside>
+  </div>
+  <footer class="footer mono"><span>GRIDWORKS ARCADE / 001</span><span>3 AXES &nbsp;·&nbsp; 1,000 CELLS</span></footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const N = 10, CAPACITY = N ** 3, TICK_MS = 420, DEFAULT_SEED = 155;
+  const $ = id => document.getElementById(id);
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  const add = (a, b) => a.map((v, i) => v + b[i]);
+  const sub = (a, b) => a.map((v, i) => v - b[i]);
+  const idOf = ([x,y,z]) => x + N * (y + N * z);
+  const posOf = id => [id % N, Math.floor(id / N) % N, Math.floor(id / (N*N))];
+  let snake, food, score, alive, dir, rng, endReason, interval = null, hasRun = false;
+  let paint = () => {};
+  const directions = {ArrowLeft:[-1,0,0], ArrowRight:[1,0,0], ArrowUp:[0,0,-1], ArrowDown:[0,0,1], w:[0,1,0], s:[0,-1,0]};
+  const keys = [...document.querySelectorAll('[data-key]')];
+  const levelMarks = Array.from({length:N}, () => $('rail').appendChild(document.createElement('i')));
+  const pad = value => String(value).padStart(2, '0');
+
+  function seedBits(seed) {
+    if (typeof seed === 'number') return seed >>> 0;
+    let hash = 2166136261;
+    const str = String(seed);
+    for (let i = 0; i < str.length; i++) hash = Math.imul(hash ^ str.charCodeAt(i), 16777619);
+    return hash >>> 0;
+  }
+  function random() {
+    // Mulberry32; all random choices in a run go through this seeded generator.
+    rng = (rng + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(rng ^ (rng >>> 15), rng | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+  function placeFood() {
+    const empty = CAPACITY - snake.length;
+    if (!empty) return null;
+    const occupied = new Set(snake.map(idOf));
+    let pick = Math.floor(random() * empty);
+    // Select one of the free cells without retries, even on a nearly full board.
+    for (let id = 0; id < CAPACITY; id++) if (!occupied.has(id) && pick-- === 0) return posOf(id);
+  }
+  function stopTimer() {
+    if (interval !== null) clearInterval(interval);
+    interval = null;
+  }
+  function reset(seed = DEFAULT_SEED) {
+    stopTimer();
+    hasRun = false;
+    rng = seedBits(seed);
+    snake = [[4,4,5], [3,4,5], [2,4,5]];
+    dir = [1,0,0];
+    alive = true;
+    score = 0;
+    endReason = '';
+    food = placeFood();
+    refresh();
+  }
+  function setDir(dx, dy, dz) {
+    const next = [dx,dy,dz];
+    if (!alive || !next.every(v => v === 0 || v === 1 || v === -1) || next.filter(v => v !== 0).length !== 1) return false;
+    // Use the actual neck, not the last key pressed. Multiple inputs between
+    // ticks must never let the player turn into the neck.
+    if (same(add(snake[0], next), snake[1])) return false;
+    dir = next;
+    refresh();
+    return true;
+  }
+  function step() {
+    if (!alive) return;
+    const head = add(snake[0], dir);
+    if (head.some(v => v < 0 || v >= N)) return finish('wall');
+    const eats = food !== null && same(head, food);
+    // A non-growing move may use the cell being vacated by the tail.
+    const solid = snake.length - (eats ? 0 : 1);
+    for (let i = 0; i < solid; i++) if (same(head, snake[i])) return finish('body');
+    snake.unshift(head);
+    if (eats) {
+      score++;
+      food = placeFood();
+      if (!food) return finish('win');
+    } else snake.pop();
+    refresh();
+  }
+  function finish(reason) {
+    stopTimer();
+    alive = false;
+    endReason = reason;
+    refresh();
+  }
+  function start() {
+    if (!alive || interval !== null) return;
+    hasRun = true;
+    interval = setInterval(step, TICK_MS);
+    refresh();
+  }
+  function state() {
+    return {snake:snake.map(cell => cell.slice()), food:food && food.slice(), score, alive, dir:dir.slice(), n:N};
+  }
+  function restart() { reset(Date.now()); start(); }
+  function refresh() {
+    const running = interval !== null, won = endReason === 'win';
+    const y = snake[0][1];
+    if ($('score').textContent !== pad(score)) $('score').textContent = pad(score);
+    $('length').textContent = pad(snake.length);
+    const coords = ([x,y,z]) => `X ${pad(x)} · Y ${pad(y)} · Z ${pad(z)}`;
+    $('position').textContent = coords(snake[0]);
+    $('target-position').textContent = food ? coords(food) : '—';
+    $('level').textContent = pad(y);
+    levelMarks.forEach((mark, i) => mark.classList.toggle('current', N-1-i === y));
+    const status = $('status');
+    status.dataset.mode = !alive ? (won ? 'ready' : 'over') : running ? 'live' : 'ready';
+    status.textContent = !alive ? (won ? 'CLEARED' : 'ENDED') : running ? 'LIVE' : hasRun ? 'PAUSED' : 'READY';
+    $('run-label-text').textContent = !alive ? 'Play again' : running ? 'Pause run' : hasRun ? 'Resume run' : 'Start run';
+    $('run-shortcut').hidden = alive && hasRun;
+    $('run-icon').setAttribute('d', running ? 'M7 5h4v14H7z M14 5h4v14h-4z' : 'M7 4 20 12 7 20Z');
+    $('helper').textContent = running ? 'Collect food to grow your snake.' : 'Each piece of food adds 1 point.';
+    $('message').hidden = alive;
+    if (!alive) {
+      $('result-kicker').textContent = won ? 'GRID CLEARED' : 'RUN COMPLETE';
+      $('result-title').textContent = won ? 'You win!' : 'Game over';
+      const reason = {wall:'You hit the edge of the grid.', body:'You hit your own body.', win:'You filled every cell in the grid.'};
+      $('result-detail').textContent = `${reason[endReason]} Score: ${score}.`;
+    }
+    for (const button of keys) {
+      const d = directions[button.dataset.key];
+      if (d) button.classList.toggle('active', alive && same(d, dir));
+    }
+    paint();
+  }
+
+  window.game = {reset, step, setDir, state, start};
+  $('run').addEventListener('click', () => {
+    if (!alive) restart();
+    else if (interval !== null) { stopTimer(); refresh(); }
+    else start();
+  });
+  $('retry').addEventListener('click', restart);
+  function steer(key) { const d = directions[key]; if (d) setDir(...d); }
+  for (const button of keys) button.addEventListener('click', () => {
+    const key = button.dataset.key;
+    if (key === 'r') restart(); else steer(key);
+  });
+  window.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (Object.hasOwn(directions, key)) {
+      event.preventDefault(); steer(key);
+    } else if (key === 'r' || key === ' ' || event.code === 'Space') {
+      event.preventDefault();
+      if (!event.repeat) {
+        if (key !== 'r' && !hasRun && alive && score === 0 && same(snake[0], [4,4,5])) start();
+        else restart();
+      }
+    }
+  });
+
+  // The renderer uses one perspective shader and two vertex batches: opaque
+  // triangles for the pieces and translucent world-space lines for the cage.
+  const canvas = $('view');
+  const gl = canvas.getContext('webgl', {alpha:true, antialias:true, preserveDrawingBuffer:true});
+  if (gl) initRenderer(); else $('fallback').hidden = false;
+  reset();
+
+  function initRenderer() {
+    const vertex = `
+      attribute vec3 aPosition;
+      attribute vec4 aColor;
+      uniform vec3 uRight, uUp, uAway;
+      uniform vec3 uLens;
+      uniform vec2 uShift;
+      varying vec4 vColor;
+      void main() {
+        float depth = uLens.z - dot(aPosition, uAway);
+        // Clip-space w is the camera-space depth: GPU perspective divide.
+        gl_Position = vec4(dot(aPosition,uRight)*uLens.x + uShift.x*depth,
+                           dot(aPosition,uUp)*uLens.y + uShift.y*depth,
+                           1.00669*depth - 1.00334, depth);
+        vColor = aColor;
+      }`;
+    const fragment = `
+      precision mediump float;
+      varying vec4 vColor;
+      void main() { gl_FragColor = vColor; }`;
+    function shader(type, source) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, source); gl.compileShader(s);
+      if (gl.getShaderParameter(s, gl.COMPILE_STATUS)) return s;
+      gl.deleteShader(s); return null;
+    }
+    const vs = shader(gl.VERTEX_SHADER, vertex), fs = shader(gl.FRAGMENT_SHADER, fragment);
+    if (!vs || !fs) { $('fallback').hidden = false; return; }
+    const program = gl.createProgram();
+    gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
+    gl.deleteShader(vs); gl.deleteShader(fs);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { $('fallback').hidden = false; return; }
+    gl.useProgram(program);
+    const aPosition = gl.getAttribLocation(program, 'aPosition'), aColor = gl.getAttribLocation(program, 'aColor');
+    const uRight = gl.getUniformLocation(program,'uRight'), uUp = gl.getUniformLocation(program,'uUp');
+    const uAway = gl.getUniformLocation(program,'uAway'), uLens = gl.getUniformLocation(program,'uLens');
+    const uShift = gl.getUniformLocation(program,'uShift');
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.enableVertexAttribArray(aPosition); gl.vertexAttribPointer(aPosition,3,gl.FLOAT,false,28,0);
+    gl.enableVertexAttribArray(aColor); gl.vertexAttribPointer(aColor,4,gl.FLOAT,false,28,12);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    gl.clearColor(0,0,0,0);
+
+    const half = N / 2, offset = (N-1) / 2;
+    const corners=[];
+    for (const x of [-half,half]) for (const y of [-half,half]) for (const z of [-half,half]) corners.push([x,y,z]);
+    const world = p => p.map(v => v - offset);
+    const mul = (v,s) => v.map(n => n*s);
+    const dot = (a,b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+    const cross = (a,b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const unit = v => mul(v, 1 / Math.hypot(...v));
+    const basis = [[1,0,0],[0,1,0],[0,0,1]];
+    const light = unit([.4,.8,.5]);
+    const defaultYaw = .68, defaultPitch = .46;
+    let yaw = defaultYaw, pitch = defaultPitch, request = 0, drag = null;
+    let triangles, lines;
+    const vertexTo = (arr,p,c) => arr.push(p[0],p[1],p[2],c[0],c[1],c[2],c[3]);
+    const line = (a,b,c) => { vertexTo(lines,a,c); vertexTo(lines,b,c); };
+    function dashed(a,b,color,len=.13,gap=.12) {
+      const d = sub(b,a), l = Math.hypot(...d);
+      if (!l) return;
+      for (let k=0;k<l;k+=len+gap) line(add(a,mul(d,k/l)),add(a,mul(d,Math.min(l,k+len)/l)),color);
+    }
+    function tri(a,b,c,color) { for (const p of [a,b,c]) vertexTo(triangles,p,color); }
+    function quad(a,b,c,d,color) { tri(a,b,c,color); tri(a,c,d,color); }
+    function shade(color, normal, boost=1) {
+      const l = (.55 + .49*Math.max(0,dot(unit(normal),light))) * boost;
+      return [...color.map(v => Math.min(1,v*l)),1];
+    }
+    // A beveled box: six inset faces, twelve bevel strips, eight corner facets.
+    function box(center, h, bevel, color) {
+      const d = h.map(v => v - bevel);
+      const p = (i,a,j,b,k,c) => {
+        const out = center.slice(); out[i]+=a; out[j]+=b; out[k]+=c; return out;
+      };
+      for (let i=0;i<3;i++) {
+        const j=(i+1)%3,k=(i+2)%3;
+        for (const s of [-1,1]) {
+          const v=s*h[i];
+          quad(p(i,v,j,-d[j],k,-d[k]),p(i,v,j,d[j],k,-d[k]),p(i,v,j,d[j],k,d[k]),p(i,v,j,-d[j],k,d[k]),shade(color,mul(basis[i],s)));
+          for (const t of [-1,1]) {
+            quad(p(i,v,j,t*d[j],k,-d[k]),p(i,s*d[i],j,t*h[j],k,-d[k]),p(i,s*d[i],j,t*h[j],k,d[k]),p(i,v,j,t*d[j],k,d[k]),shade(color,add(mul(basis[i],s),mul(basis[j],t)),1.24));
+          }
+        }
+      }
+      for (const x of [-1,1]) for (const y of [-1,1]) for (const z of [-1,1]) {
+        tri(p(0,x*h[0],1,y*d[1],2,z*d[2]),p(0,x*d[0],1,y*h[1],2,z*d[2]),p(0,x*d[0],1,y*d[1],2,z*h[2]),shade(color,[x,y,z],1.19));
+      }
+    }
+    function board(away) {
+      const H = half, farX = away[0] >= 0 ? -H : H, farZ = away[2] >= 0 ? -H : H;
+      for (let i=0;i<=N;i++) {
+        const u=i-H;
+        const floor = i%5===0 ? [.40,.56,.83,.35] : [.35,.50,.75,.28];
+        const back = i%5===0 ? [.40,.56,.83,.23] : [.35,.50,.75,.15];
+        line([u,-H,-H],[u,-H,H],floor); line([-H,-H,u],[H,-H,u],floor);
+        line([farX,-H,u],[farX,H,u],back); line([farX,u,-H],[farX,u,H],back);
+        line([u,-H,farZ],[u,H,farZ],back); line([-H,u,farZ],[H,u,farZ],back);
+      }
+      const edge = [.48,.65,.94,.54], edgeFar = [.42,.60,.86,.34];
+      for (const x of [-H,H]) for (const z of [-H,H]) {
+        const front=x!==farX && z!==farZ;
+        (front ? dashed : line)([x,-H,z],[x,H,z],front ? edgeFar : edge);
+        for (let i=1;i<N;i++) {
+          const y=i-H, len=i===5?.26:.13;
+          line([x,y,z],[x-Math.sign(x)*len,y,z],edgeFar);
+          line([x,y,z],[x,y,z-Math.sign(z)*len],edgeFar);
+        }
+      }
+      for (const s of [-H,H]) {
+        line([-H,-H,s],[H,-H,s],edge); line([s,-H,-H],[s,-H,H],edge);
+        (s===farZ ? line : dashed)([-H,H,s],[H,H,s],edgeFar);
+        (s===farX ? line : dashed)([s,H,-H],[s,H,H],edgeFar);
+      }
+      for (const x of [-H,H]) for (const y of [-H,H]) for (const z of [-H,H]) {
+        const a=[x,y,z], corner=[.56,.73,1,.78];
+        line(a,[x-Math.sign(x)*.37,y,z],corner);
+        line(a,[x,y-Math.sign(y)*.37,z],corner);
+        line(a,[x,y,z-Math.sign(z)*.37],corner);
+      }
+    }
+    function markSquare(x,y,z,r,c) {
+      const ring = [[x-r,y,z-r],[x+r,y,z-r],[x+r,y,z+r],[x-r,y,z+r]];
+      ring.forEach((p,i) => line(p,ring[(i+1)%4],c));
+    }
+    function drawFood() {
+      if (!food) return;
+      const [x,y,z]=world(food), base=[x,-half+.012,z];
+      dashed(base,[x,y-.48,z],[1,.53,.31,.72],.13,.13);
+      markSquare(x,base[1],z,.42,[1,.52,.28,.65]);
+      const pts=[[x+.38,y,z],[x,y,z+.38],[x-.38,y,z],[x,y,z-.38]];
+      const top=[x,y+.49,z], bottom=[x,y-.49,z], center=[x,y,z];
+      const shades=[[1,.50,.22],[1,.67,.32],[1,.50,.22],[1,.78,.42]];
+      for (let i=0;i<4;i++) {
+        const a=pts[i],b=pts[(i+1)%4],n=add(sub(a,center),sub(b,center));
+        tri(a,b,top,shade(shades[i],add(n,[0,.24,0]),1.22));
+        tri(a,b,bottom,shade([1,.40,.16],add(n,[0,-.22,0]),1.17));
+      }
+      const r=.58, d=.14, c=[1,.65,.39,.77];
+      for (const sx of [-1,1]) for (const sz of [-1,1]) {
+        const a=[x+sx*r,y,z+sz*r];
+        line(a,[a[0]-sx*d,y,a[2]],c); line(a,[a[0],y,a[2]-sz*d],c);
+      }
+    }
+    function drawSnake() {
+      const head=world(snake[0]), base=[head[0],-half+.012,head[2]];
+      dashed(base,[head[0],head[1]-.45,head[2]],[.39,.64,1,.6]);
+      markSquare(base[0],base[1],base[2],.43,[.40,.63,1,.68]);
+      snake.forEach((cell,i) => {
+        const p=world(cell), radius=i===0 ? .45 : i===snake.length-1 ? .36 : .4;
+        const color=i===0 ? [.37,.66,1] : i%2===0 ? [.23,.43,.92] : [.25,.49,1];
+        box(p,[radius,radius,radius],.074,color);
+        if (i) {
+          const prev=world(snake[i-1]);
+          box(mul(add(p,prev),.5),[.21,.21,.21],.033,[.23,.43,.93]);
+        }
+      });
+      const face=dir, eyeUp=face[1] ? basis[2] : basis[1], side=cross(eyeUp,face);
+      const h=basis.map(e => dot(e,face) ? .022 : dot(e,eyeUp) ? .082 : .062);
+      for (const s of [-1,1]) {
+        const eye=add(add(add(head,mul(face,.449)),mul(eyeUp,.105)),mul(side,.163*s));
+        box(eye,h,.012,[.91,.97,1]);
+        box(add(eye,mul(face,.024)),h.map((v,i) => face[i] ? .006 : v*.49),.004,[.067,.13,.30]);
+      }
+    }
+    const svgNS = 'http://www.w3.org/2000/svg', triad = $('triad');
+    const axes = ['X','Y','Z'].map((name,i) => {
+      const color=['#7da8ff','#76dfbe','#ffc18f'][i];
+      const axisLine=document.createElementNS(svgNS,'line'), text=document.createElementNS(svgNS,'text');
+      axisLine.setAttribute('x1',35); axisLine.setAttribute('y1',40);
+      axisLine.setAttribute('stroke',color); axisLine.setAttribute('stroke-width',1.35);
+      text.setAttribute('fill',color); text.textContent=name;
+      triad.append(axisLine,text); return {axisLine,text};
+    });
+    const origin = document.createElementNS(svgNS,'circle');
+    origin.setAttribute('cx',35); origin.setAttribute('cy',40); origin.setAttribute('r',2.2); origin.setAttribute('fill','#d3e2ff'); triad.append(origin);
+    function updateAxes(right,up) {
+      axes.forEach(({axisLine,text},i) => {
+        const x=right[i], y=-up[i], long = 22 + (i===1 ? 3 : 0);
+        axisLine.setAttribute('x2',35+x*long); axisLine.setAttribute('y2',40+y*long);
+        text.setAttribute('x',35+x*(long+11)); text.setAttribute('y',40+y*(long+9));
+      });
+    }
+    function batch(data,mode) {
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);
+      gl.drawArrays(mode,0,data.length/7);
+    }
+    function render() {
+      request = 0;
+      const w=canvas.clientWidth, h=canvas.clientHeight, dpr=Math.min(2,window.devicePixelRatio || 1);
+      if (!w || !h || gl.isContextLost()) return;
+      const dw=Math.round(w*dpr), dh=Math.round(h*dpr);
+      if (canvas.width!==dw || canvas.height!==dh) { canvas.width=dw; canvas.height=dh; }
+      gl.viewport(0,0,dw,dh);
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      const away=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];
+      const right=unit(cross(basis[1],away)), up=cross(away,right);
+      const ty=Math.tan(36*Math.PI/360), tx=ty*w/h;
+      // Fit the projected corners to the viewport, and compensate for the
+      // slight asymmetry introduced by perspective as the camera orbits.
+      const projected=corners.map(p => [dot(p,right)/tx,dot(p,up)/ty,dot(p,away)]);
+      const fitX = w < 460 ? .77 : .82, fitY = .86;
+      const dist=Math.max(...projected.map(([x,y,z]) => z+Math.max(Math.abs(x)/fitX,Math.abs(y)/fitY)));
+      const px=projected.map(([x,,z]) => x/(dist-z)), py=projected.map(([,y,z]) => y/(dist-z));
+      const l=Math.min(...px), r=Math.max(...px), b=Math.min(...py), t=Math.max(...py);
+      const scale=Math.min(2*fitX/(r-l),2*fitY/(t-b));
+      gl.uniform3fv(uRight,right); gl.uniform3fv(uUp,up); gl.uniform3fv(uAway,away);
+      gl.uniform3f(uLens,scale/tx,scale/ty,dist);
+      gl.uniform2f(uShift,-scale*(l+r)/2,-scale*(t+b)/2);
+      triangles=[]; lines=[];
+      board(away); drawSnake(); drawFood();
+      batch(triangles,gl.TRIANGLES);
+      gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);
+      batch(lines,gl.LINES);
+      gl.depthMask(true); gl.disable(gl.BLEND);
+      updateAxes(right,up);
+    }
+    paint = () => { if (!request) request=requestAnimationFrame(render); };
+    new ResizeObserver(paint).observe($('stage'));
+    canvas.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || drag) return;
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove',e => {
+      if (!drag || drag.id!==e.pointerId) return;
+      yaw=(yaw-(e.clientX-drag.x)*.009) % (2*Math.PI);
+      pitch=Math.max(.09,Math.min(1.38,pitch+(e.clientY-drag.y)*.009));
+      drag.x=e.clientX; drag.y=e.clientY; paint();
+    });
+    function endDrag(e) { if (drag && e.pointerId===drag.id) drag=null; }
+    canvas.addEventListener('pointerup',endDrag);
+    canvas.addEventListener('pointercancel',endDrag);
+    canvas.addEventListener('lostpointercapture',endDrag);
+    $('recenter').addEventListener('click',() => { yaw=defaultYaw; pitch=defaultPitch; paint(); });
+  }
+})();
+</script>
+</body>
+</html>

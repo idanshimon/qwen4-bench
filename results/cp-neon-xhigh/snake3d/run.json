@@ -1,0 +1,56 @@
+{
+  "model": "cp-neon-xhigh",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gemini-4-neon",
+  "reasoning": "xhigh",
+  "byok": false,
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.686988",
+  "turns": [
+    {
+      "wall_s": 462.08,
+      "exit": 0,
+      "session_id": "d9206e00-ecbe-4cce-9f57-761ce52ca218",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 450357,
+        "sessionDurationMs": 459411,
+        "codeChanges": {
+          "linesAdded": 1304,
+          "linesRemoved": 4,
+          "filesModified": [
+            "/private<tmp>/qwen4-bench-copilot/cp-neon-xhigh/snake3d/workspace/index.html"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 106863600000,
+      "premium_requests_session_total": 1,
+      "model_calls": 9,
+      "tool_calls": 13,
+      "final": "Built the self-contained 3D Snake game in `index.html` using inline CSS/JS and a custom raw WebGL 1.0 renderer with zero external requests.\n\n- **Board & Gameplay (R1\u2013R5):** 10\u00d710\u00d710 integer grid (`0..9`), starting length 3, 6-axis movement (`Arrow` keys for X/Z, `W`/`S` for Y) with neck-reversal protection, food growth/scoring without spawning on the snake, wall/self collision (allowing legal tail-chasing), and `Space`/`R` restart.\n- **UI & 3D Camera (R6\u2013R7):** Live HUD score and Game Over overlay; full-board perspective view with mouse/touch drag orbit, dynamic back-wall grids, and 3D alignment guides.\n- **Test API & Verification (R8\u2013R9):** Exposed `window.game` (`reset`, `step`, `setDir`, `state`, `start`) and verified all requirements plus non-blank WebGL rendering with zero console/page errors in headless Chromium via Playwright.",
+      "events_file": "turn-1796884547687.jsonl",
+      "nano_aiu": 106863600000,
+      "id": "SNAKE3D"
+    }
+  ],
+  "finished": "2026-12-10T01:43:29.775043",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 41
+  }
+}

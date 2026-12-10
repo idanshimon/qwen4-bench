@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Snake</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2310b981'/></svg>" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1020;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #gl-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #gl-canvas.dragging {
+      cursor: grabbing;
+    }
+
+    .hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .panel {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 12px 16px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #34d399;
+      margin-bottom: 8px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      align-items: baseline;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+      line-height: 1.1;
+    }
+
+    .coords {
+      margin-top: 8px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #cbd5e1;
+      display: flex;
+      gap: 14px;
+    }
+
+    .coords .tag-head {
+      color: #34d399;
+    }
+
+    .coords .tag-food {
+      color: #fb7185;
+    }
+
+    .controls-hud {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      pointer-events: none;
+      z-index: 10;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .controls-hud kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(51, 65, 85, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 4px;
+      color: #f8fafc;
+    }
+
+    .axis-legend {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      pointer-events: none;
+      z-index: 10;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      display: flex;
+      gap: 10px;
+    }
+
+    .ax-x { color: #f87171; }
+    .ax-y { color: #4ade80; }
+    .ax-z { color: #60a5fa; }
+
+    #game-over {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 11, 22, 0.62);
+      z-index: 20;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    #game-over[hidden] {
+      display: none;
+    }
+
+    .game-over-card {
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 14px;
+      padding: 28px 36px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      max-width: 360px;
+    }
+
+    .game-over-card h1 {
+      font-size: 30px;
+      letter-spacing: 0.08em;
+      color: #f87171;
+      margin-bottom: 8px;
+    }
+
+    .game-over-reason {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    .game-over-score {
+      font-size: 18px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 20px;
+    }
+
+    .restart-btn {
+      background: #10b981;
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .restart-btn:hover {
+      background: #34d399;
+    }
+
+    .restart-btn:active {
+      transform: scale(0.97);
+    }
+
+    .restart-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl-canvas" aria-label="3D Snake WebGL Board"></canvas>
+
+  <div class="hud">
+    <div class="panel">
+      <div class="title">3D SNAKE</div>
+      <div class="stats">
+        <div>
+          <div class="stat-label">Score</div>
+          <div class="stat-value" id="score">0</div>
+        </div>
+        <div>
+          <div class="stat-label">Length</div>
+          <div class="stat-value" id="length">3</div>
+        </div>
+        <div>
+          <div class="stat-label">Best</div>
+          <div class="stat-value" id="best-score">0</div>
+        </div>
+      </div>
+      <div class="coords">
+        <span><span class="tag-head">HEAD</span> <span id="head-coord">(5,4,4)</span></span>
+        <span><span class="tag-food">FOOD</span> <span id="food-coord">(0,0,0)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="controls-hud panel">
+    <div><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> Move X / Z &nbsp;·&nbsp; <kbd>W</kbd> <kbd>S</kbd> Move Up / Down (Y)</div>
+    <div><kbd>Mouse Drag</kbd> Rotate View &nbsp;·&nbsp; <kbd>Scroll</kbd> Zoom &nbsp;·&nbsp; <kbd>Space</kbd> / <kbd>R</kbd> Restart</div>
+  </div>
+
+  <div class="axis-legend panel">
+    <span class="ax-x">+X Right</span>
+    <span class="ax-y">+Y Up</span>
+    <span class="ax-z">+Z Front</span>
+  </div>
+
+  <div id="game-over" hidden aria-hidden="true" role="dialog" aria-labelledby="game-over-title">
+    <div class="game-over-card">
+      <h1 id="game-over-title">GAME OVER</h1>
+      <p class="game-over-reason" id="game-over-reason">You left the grid.</p>
+      <p class="game-over-score">Final Score: <span id="final-score">0</span></p>
+      <button type="button" class="restart-btn" id="restart-btn">Play Again</button>
+      <div class="restart-hint">Press Space or R to restart</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const N = 10;
+      const HALF = (N - 1) / 2; // 4.5 so cells 0..9 center in [-4.5, 4.5] and board spans [-5, 5]
+      const BASE_TICK_MS = 280;
+      const MIN_TICK_MS = 140;
+
+      // ---------- Deterministic PRNG (Mulberry32) ----------
+      function hashSeed(seed) {
+        if (seed === undefined || seed === null) {
+          return ((Date.now() & 0xffffffff) ^ ((Math.random() * 0x100000000) >>> 0)) >>> 0;
+        }
+        if (typeof seed === 'number' && Number.isFinite(seed)) {
+          let x = (seed | 0) >>> 0;
+          // Mix with SplitMix32 finalizer so seed=0 and nearby integers diverge cleanly
+          x = (x + 0x9e3779b9) >>> 0;
+          x = Math.imul(x ^ (x >>> 16), 0x85ebca6b) >>> 0;
+          x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35) >>> 0;
+          return (x ^ (x >>> 16)) >>> 0;
+        }
+        const str = String(seed);
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+
+      function createRng(seed) {
+        let state = hashSeed(seed);
+        return function nextRand() {
+          state = (state + 0x6d2b79f5) >>> 0;
+          let t = Math.imul(state ^ (state >>> 15), 1 | state);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // ---------- Game State & Logic ----------
+      let snake = [];
+      let dir = [1, 0, 0];
+      let food = null;
+      let score = 0;
+      let bestScore = 0;
+      let alive = true;
+      let deathReason = '';
+      let rng = createRng(1);
+      let tickTimer = null;
+      let isRunning = false;
+
+      // DOM elements
+      const canvas = document.getElementById('gl-canvas');
+      const scoreEl = document.getElementById('score');
+      const lengthEl = document.getElementById('length');
+      const bestScoreEl = document.getElementById('best-score');
+      const headCoordEl = document.getElementById('head-coord');
+      const foodCoordEl = document.getElementById('food-coord');
+      const gameOverEl = document.getElementById('game-over');
+      const gameOverReasonEl = document.getElementById('game-over-reason');
+      const finalScoreEl = document.getElementById('final-score');
+      const restartBtn = document.getElementById('restart-btn');
+
+      function spawnFood() {
+        const occupied = new Uint8Array(N * N * N);
+        for (let i = 0; i < snake.length; i++) {
+          const s = snake[i];
+          occupied[s[0] * N * N + s[1] * N + s[2]] = 1;
+        }
+        const empty = [];
+        for (let x = 0; x < N; x++) {
+          for (let y = 0; y < N; y++) {
+            for (let z = 0; z < N; z++) {
+              if (!occupied[x * N * N + y * N + z]) {
+                empty.push([x, y, z]);
+              }
+            }
+          }
+        }
+        if (empty.length === 0) {
+          return null;
+        }
+        const idx = Math.floor(rng() * empty.length);
+        return empty[idx];
+      }
+
+      function updateHUD() {
+        scoreEl.textContent = String(score);
+        lengthEl.textContent = String(snake.length);
+        if (score > bestScore) {
+          bestScore = score;
+        }
+        bestScoreEl.textContent = String(bestScore);
+        if (snake.length > 0) {
+          const h = snake[0];
+          headCoordEl.textContent = `(${h[0]},${h[1]},${h[2]})`;
+        }
+        foodCoordEl.textContent = food ? `(${food[0]},${food[1]},${food[2]})` : 'NONE';
+
+        if (!alive) {
+          finalScoreEl.textContent = String(score);
+          gameOverReasonEl.textContent = deathReason || 'Game over.';
+          gameOverEl.hidden = false;
+          gameOverEl.setAttribute('aria-hidden', 'false');
+        } else {
+          gameOverEl.hidden = true;
+          gameOverEl.setAttribute('aria-hidden', 'true');
+        }
+      }
+
+      function stopTimer() {
+        isRunning = false;
+        if (tickTimer !== null) {
+          clearTimeout(tickTimer);
+          tickTimer = null;
+        }
+      }
+
+      function currentTickMs() {
+        return Math.max(MIN_TICK_MS, BASE_TICK_MS - score * 4);
+      }
+
+      function scheduleNextTick() {
+        if (!isRunning || !alive) return;
+        if (tickTimer !== null) {
+          clearTimeout(tickTimer);
+        }
+        tickTimer = setTimeout(() => {
+          tickTimer = null;
+          if (!isRunning || !alive) return;
+          step();
+          if (isRunning && alive) {
+            scheduleNextTick();
+          }
+        }, currentTickMs());
+      }
+
+      function start() {
+        if (isRunning) return;
+        isRunning = true;
+        if (alive) {
+          scheduleNextTick();
+        }
+      }
+
+      function getState() {
+        return {
+          snake: snake.map((seg) => [seg[0], seg[1], seg[2]]),
+          food: food ? [food[0], food[1], food[2]] : null,
+          score,
+          alive,
+          dir: [dir[0], dir[1], dir[2]],
+          n: N,
+        };
+      }
+
+      function reset(seed) {
+        stopTimer();
+        rng = createRng(seed);
+        // Start with length 3 in the middle of the 10x10x10 grid, heading +X
+        snake = [
+          [5, 4, 4],
+          [4, 4, 4],
+          [3, 4, 4],
+        ];
+        dir = [1, 0, 0];
+        score = 0;
+        alive = true;
+        deathReason = '';
+        food = spawnFood();
+        updateHUD();
+        renderFrame(performance.now());
+        return getState();
+      }
+
+      function setDir(dx, dy, dz) {
+        if (!alive) return false;
+        if (!Number.isInteger(dx) || !Number.isInteger(dy) || !Number.isInteger(dz)) {
+          return false;
+        }
+        if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) !== 1) {
+          return false;
+        }
+        // Ignore reversing straight into the snake's own neck
+        if (snake.length >= 2) {
+          const head = snake[0];
+          const neck = snake[1];
+          if (head[0] + dx === neck[0] && head[1] + dy === neck[1] && head[2] + dz === neck[2]) {
+            return false;
+          }
+        } else if (dx === -dir[0] && dy === -dir[1] && dz === -dir[2]) {
+          return false;
+        }
+        dir = [dx, dy, dz];
+        renderFrame(performance.now());
+        return true;
+      }
+
+      function step() {
+        if (!alive) return getState();
+
+        const head = snake[0];
+        const nextHead = [head[0] + dir[0], head[1] + dir[1], head[2] + dir[2]];
+
+        // Check grid bounds (0..N-1)
+        if (
+          nextHead[0] < 0 || nextHead[0] >= N ||
+          nextHead[1] < 0 || nextHead[1] >= N ||
+          nextHead[2] < 0 || nextHead[2] >= N
+        ) {
+          alive = false;
+          deathReason = 'You left the 10×10×10 grid.';
+          stopTimer();
+          updateHUD();
+          renderFrame(performance.now());
+          return getState();
+        }
+
+        const eating =
+          food !== null &&
+          nextHead[0] === food[0] &&
+          nextHead[1] === food[1] &&
+          nextHead[2] === food[2];
+
+        // Check self-collision (tail vacates on non-eating move)
+        const checkLimit = eating ? snake.length : snake.length - 1;
+        for (let i = 0; i < checkLimit; i++) {
+          const seg = snake[i];
+          if (seg[0] === nextHead[0] && seg[1] === nextHead[1] && seg[2] === nextHead[2]) {
+            alive = false;
+            deathReason = 'You collided with your own body.';
+            stopTimer();
+            updateHUD();
+            renderFrame(performance.now());
+            return getState();
+          }
+        }
+
+        snake.unshift(nextHead);
+        if (eating) {
+          score += 1;
+          food = spawnFood();
+          if (food === null) {
+            alive = false;
+            deathReason = 'Perfect game! You filled the entire grid.';
+            stopTimer();
+          }
+        } else {
+          snake.pop();
+        }
+
+        updateHUD();
+        renderFrame(performance.now());
+        return getState();
+      }
+
+      // Expose automated test API on window.game (R8)
+      window.game = {
+        reset,
+        step,
+        setDir,
+        state: getState,
+        start,
+      };
+
+      // ---------- Minimal 3D Linear Algebra (Column-Major Mat4) ----------
+      function mat4Identity() {
+        const m = new Float32Array(16);
+        m[0] = 1; m[5] = 1; m[10] = 1; m[15] = 1;
+        return m;
+      }
+
+      function mat4Perspective(fovy, aspect, near, far) {
+        const f = 1.0 / Math.tan(fovy / 2);
+        const nf = 1 / (near - far);
+        const m = new Float32Array(16);
+        m[0] = f / aspect;
+        m[5] = f;
+        m[10] = (far + near) * nf;
+        m[11] = -1;
+        m[14] = 2 * far * near * nf;
+        return m;
+      }
+
+      function mat4LookAt(eye, target, up) {
+        let zx = eye[0] - target[0];
+        let zy = eye[1] - target[1];
+        let zz = eye[2] - target[2];
+        let len = Math.hypot(zx, zy, zz) || 1;
+        zx /= len; zy /= len; zz /= len;
+
+        let xx = up[1] * zz - up[2] * zy;
+        let xy = up[2] * zx - up[0] * zz;
+        let xz = up[0] * zy - up[1] * zx;
+        len = Math.hypot(xx, xy, xz) || 1;
+        xx /= len; xy /= len; xz /= len;
+
+        const yx = zy * xz - zz * xy;
+        const yy = zz * xx - zx * xz;
+        const yz = zx * xy - zy * xx;
+
+        const m = new Float32Array(16);
+        m[0] = xx; m[1] = yx; m[2] = zx; m[3] = 0;
+        m[4] = xy; m[5] = yy; m[6] = zy; m[7] = 0;
+        m[8] = xz; m[9] = yz; m[10] = zz; m[11] = 0;
+        m[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+        m[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+        m[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+        m[15] = 1;
+        return m;
+      }
+
+      function mat4TRS(tx, ty, tz, sx, sy, sz, rotY, rotX) {
+        const cy = Math.cos(rotY || 0);
+        const syr = Math.sin(rotY || 0);
+        const cx = Math.cos(rotX || 0);
+        const sxr = Math.sin(rotX || 0);
+
+        // R = Ry * Rx
+        const r00 = cy;
+        const r01 = syr * sxr;
+        const r02 = syr * cx;
+        const r10 = 0;
+        const r11 = cx;
+        const r12 = -sxr;
+        const r20 = -syr;
+        const r21 = cy * sxr;
+        const r22 = cy * cx;
+
+        const m = new Float32Array(16);
+        m[0] = r00 * sx; m[1] = r10 * sx; m[2] = r20 * sx; m[3] = 0;
+        m[4] = r01 * sy; m[5] = r11 * sy; m[6] = r21 * sy; m[7] = 0;
+        m[8] = r02 * sz; m[9] = r12 * sz; m[10] = r22 * sz; m[11] = 0;
+        m[12] = tx;      m[13] = ty;      m[14] = tz;      m[15] = 1;
+        return m;
+      }
+
+      // ---------- WebGL Setup ----------
+      const gl =
+        canvas.getContext('webgl', { antialias: true, preserveDrawingBuffer: true }) ||
+        canvas.getContext('experimental-webgl', { antialias: true, preserveDrawingBuffer: true });
+
+      if (!gl) {
+        document.body.innerHTML =
+          '<div style="padding:32px;color:#f87171;font-family:sans-serif">WebGL is required to render 3D Snake.</div>';
+        return;
+      }
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          const info = gl.getShaderInfoLog(shader);
+          gl.deleteShader(shader);
+          throw new Error('Shader compile failed: ' + info);
+        }
+        return shader;
+      }
+
+      function createProgram(vsSource, fsSource) {
+        const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          const info = gl.getProgramInfoLog(prog);
+          gl.deleteProgram(prog);
+          throw new Error('Program link failed: ' + info);
+        }
+        return prog;
+      }
+
+      // Lit mesh shader
+      const meshVS = `
+        attribute vec3 aPosition;
+        attribute vec3 aNormal;
+        uniform mat4 uProjection;
+        uniform mat4 uView;
+        uniform mat4 uModel;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 worldPos = uModel * vec4(aPosition, 1.0);
+          vWorldPos = worldPos.xyz;
+          vNormal = normalize(mat3(uModel) * aNormal);
+          gl_Position = uProjection * uView * worldPos;
+        }
+      `;
+
+      const meshFS = `
+        precision mediump float;
+        varying vec3 vNormal;
+        varying vec3 vWorldPos;
+        uniform vec3 uColor;
+        uniform vec3 uEmissive;
+        uniform float uAlpha;
+        uniform vec3 uCameraPos;
+        void main() {
+          vec3 n = normalize(vNormal);
+          vec3 l1 = normalize(vec3(0.6, 0.9, 0.55));
+          vec3 l2 = normalize(vec3(-0.7, -0.35, -0.5));
+          vec3 v = normalize(uCameraPos - vWorldPos);
+          vec3 h = normalize(l1 + v);
+
+          float diff1 = max(dot(n, l1), 0.0);
+          float diff2 = max(dot(n, l2), 0.0) * 0.35;
+          float hemi = 0.28 + 0.14 * (n.y * 0.5 + 0.5);
+          float spec = pow(max(dot(n, h), 0.0), 28.0) * 0.28;
+
+          vec3 col = uColor * (hemi + diff1 * 0.72 + diff2) + vec3(spec) + uEmissive;
+          gl_FragColor = vec4(col, uAlpha);
+        }
+      `;
+
+      // Colored line shader
+      const lineVS = `
+        attribute vec3 aPosition;
+        attribute vec4 aColor;
+        uniform mat4 uProjection;
+        uniform mat4 uView;
+        varying vec4 vColor;
+        void main() {
+          vColor = aColor;
+          gl_Position = uProjection * uView * vec4(aPosition, 1.0);
+        }
+      `;
+
+      const lineFS = `
+        precision mediump float;
+        varying vec4 vColor;
+        void main() {
+          gl_FragColor = vColor;
+        }
+      `;
+
+      const meshProg = createProgram(meshVS, meshFS);
+      const meshLoc = {
+        aPosition: gl.getAttribLocation(meshProg, 'aPosition'),
+        aNormal: gl.getAttribLocation(meshProg, 'aNormal'),
+        uProjection: gl.getUniformLocation(meshProg, 'uProjection'),
+        uView: gl.getUniformLocation(meshProg, 'uView'),
+        uModel: gl.getUniformLocation(meshProg, 'uModel'),
+        uColor: gl.getUniformLocation(meshProg, 'uColor'),
+        uEmissive: gl.getUniformLocation(meshProg, 'uEmissive'),
+        uAlpha: gl.getUniformLocation(meshProg, 'uAlpha'),
+        uCameraPos: gl.getUniformLocation(meshProg, 'uCameraPos'),
+      };
+
+      const lineProg = createProgram(lineVS, lineFS);
+      const lineLoc = {
+        aPosition: gl.getAttribLocation(lineProg, 'aPosition'),
+        aColor: gl.getAttribLocation(lineProg, 'aColor'),
+        uProjection: gl.getUniformLocation(lineProg, 'uProjection'),
+        uView: gl.getUniformLocation(lineProg, 'uView'),
+      };
+
+      // ---------- Geometry Builders ----------
+      function buildCubeGeometry() {
+        const p = 0.5;
+        const faces = [
+          // +X
+          { n: [1, 0, 0], v: [[p, -p, -p], [p, p, -p], [p, p, p], [p, -p, p]] },
+          // -X
+          { n: [-1, 0, 0], v: [[-p, -p, p], [-p, p, p], [-p, p, -p], [-p, -p, -p]] },
+          // +Y
+          { n: [0, 1, 0], v: [[-p, p, -p], [-p, p, p], [p, p, p], [p, p, -p]] },
+          // -Y
+          { n: [0, -1, 0], v: [[-p, -p, p], [-p, -p, -p], [p, -p, -p], [p, -p, p]] },
+          // +Z
+          { n: [0, 0, 1], v: [[-p, -p, p], [p, -p, p], [p, p, p], [-p, p, p]] },
+          // -Z
+          { n: [0, 0, -1], v: [[p, -p, -p], [-p, -p, -p], [-p, p, -p], [p, p, -p]] },
+        ];
+        const positions = [];
+        const normals = [];
+        const indices = [];
+        let base = 0;
+        for (const f of faces) {
+          for (const v of f.v) {
+            positions.push(v[0], v[1], v[2]);
+            normals.push(f.n[0], f.n[1], f.n[2]);
+          }
+          indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+          base += 4;
+        }
+        return createMeshBuffers(positions, normals, indices);
+      }
+
+      function buildOctahedronGeometry() {
+        const r = 0.56;
+        const top = [0, r, 0];
+        const bot = [0, -r, 0];
+        const ring = [
+          [r, 0, 0],
+          [0, 0, r],
+          [-r, 0, 0],
+          [0, 0, -r],
+        ];
+        const tris = [
+          [top, ring[0], ring[3]],
+          [top, ring[3], ring[2]],
+          [top, ring[2], ring[1]],
+          [top, ring[1], ring[0]],
+          [bot, ring[3], ring[0]],
+          [bot, ring[2], ring[3]],
+          [bot, ring[1], ring[2]],
+          [bot, ring[0], ring[1]],
+        ];
+        const positions = [];
+        const normals = [];
+        const indices = [];
+        let idx = 0;
+        for (const [a, b, c] of tris) {
+          const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+          const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const len = Math.hypot(nx, ny, nz) || 1;
+          nx /= len; ny /= len; nz /= len;
+          for (const v of [a, b, c]) {
+            positions.push(v[0], v[1], v[2]);
+            normals.push(nx, ny, nz);
+            indices.push(idx++);
+          }
+        }
+        return createMeshBuffers(positions, normals, indices);
+      }
+
+      function createMeshBuffers(positions, normals, indices) {
+        const posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+        const normBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, normBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
+
+        const idxBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+        return { posBuf, normBuf, idxBuf, count: indices.length };
+      }
+
+      const cubeMesh = buildCubeGeometry();
+      const octaMesh = buildOctahedronGeometry();
+
+      // Static board wireframe + floor grid + origin axis lines
+      function buildBoardLines() {
+        const pos = [];
+        const col = [];
+        const S = N / 2; // 5.0
+
+        function addLine(x1, y1, z1, x2, y2, z2, r, g, b, a) {
+          pos.push(x1, y1, z1, x2, y2, z2);
+          col.push(r, g, b, a, r, g, b, a);
+        }
+
+        // Floor grid at y = -S
+        for (let i = 0; i <= N; i++) {
+          const t = -S + i;
+          const isEdge = i === 0 || i === N;
+          const alpha = isEdge ? 0.55 : 0.16;
+          addLine(t, -S, -S, t, -S, S, 0.35, 0.55, 0.85, alpha);
+          addLine(-S, -S, t, S, -S, t, 0.35, 0.55, 0.85, alpha);
+        }
+
+        // Subtle back wall ticks at z = -S and x = -S
+        for (let i = 1; i < N; i++) {
+          const t = -S + i;
+          addLine(-S, t, -S, S, t, -S, 0.28, 0.42, 0.68, 0.08);
+          addLine(t, -S, -S, t, S, -S, 0.28, 0.42, 0.68, 0.08);
+          addLine(-S, t, -S, -S, t, S, 0.28, 0.42, 0.68, 0.08);
+          addLine(-S, -S, t, -S, S, t, 0.28, 0.42, 0.68, 0.08);
+        }
+
+        // Outer bounding cube edges (12 edges)
+        const cR = 0.48, cG = 0.68, cB = 0.96, cA = 0.65;
+        // Top square (y = +S)
+        addLine(-S, S, -S, S, S, -S, cR, cG, cB, cA);
+        addLine(S, S, -S, S, S, S, cR, cG, cB, cA);
+        addLine(S, S, S, -S, S, S, cR, cG, cB, cA);
+        addLine(-S, S, S, -S, S, -S, cR, cG, cB, cA);
+        // Bottom square (y = -S)
+        addLine(-S, -S, -S, S, -S, -S, cR, cG, cB, cA);
+        addLine(S, -S, -S, S, -S, S, cR, cG, cB, cA);
+        addLine(S, -S, S, -S, -S, S, cR, cG, cB, cA);
+        addLine(-S, -S, S, -S, -S, -S, cR, cG, cB, cA);
+        // Vertical pillars
+        addLine(-S, -S, -S, -S, S, -S, cR, cG, cB, cA);
+        addLine(S, -S, -S, S, S, -S, cR, cG, cB, cA);
+        addLine(S, -S, S, S, S, S, cR, cG, cB, cA);
+        addLine(-S, -S, S, -S, S, S, cR, cG, cB, cA);
+
+        // Axis direction highlights along corner (-S, -S, -S)
+        addLine(-S, -S, -S, -S + 2.6, -S, -S, 0.97, 0.44, 0.44, 0.95); // +X red
+        addLine(-S, -S, -S, -S, -S + 2.6, -S, 0.29, 0.87, 0.50, 0.95); // +Y green
+        addLine(-S, -S, -S, -S, -S, -S + 2.6, 0.38, 0.65, 0.98, 0.95); // +Z blue
+
+        const posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+
+        const colBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(col), gl.STATIC_DRAW);
+
+        return { posBuf, colBuf, count: pos.length / 3 };
+      }
+
+      const boardLines = buildBoardLines();
+      const dynamicLinePosBuf = gl.createBuffer();
+      const dynamicLineColBuf = gl.createBuffer();
+
+      // ---------- Orbit Camera & Mouse Drag Controls (R7) ----------
+      const camera = {
+        yaw: 0.52,
+        pitch: 0.42,
+        distance: 23.5,
+        fov: Math.PI / 4,
+      };
+
+      let isDragging = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      function startDrag(x, y) {
+        isDragging = true;
+        lastPointerX = x;
+        lastPointerY = y;
+        canvas.classList.add('dragging');
+      }
+
+      function moveDrag(x, y) {
+        if (!isDragging) return;
+        const dx = x - lastPointerX;
+        const dy = y - lastPointerY;
+        lastPointerX = x;
+        lastPointerY = y;
+        camera.yaw -= dx * 0.008;
+        camera.pitch = Math.max(-1.42, Math.min(1.42, camera.pitch + dy * 0.008));
+        renderFrame(performance.now());
+      }
+
+      function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        canvas.classList.remove('dragging');
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches.length === 1) {
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', endDrag);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        camera.distance = Math.max(14, Math.min(42, camera.distance + e.deltaY * 0.015));
+        renderFrame(performance.now());
+      }, { passive: false });
+
+      // ---------- Keyboard & Restart Controls (R3, R5) ----------
+      function restartPlayable() {
+        reset();
+        start();
+      }
+
+      restartBtn.addEventListener('click', () => {
+        restartPlayable();
+        restartBtn.blur();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        switch (e.key) {
+          case 'ArrowRight':
+            e.preventDefault();
+            setDir(1, 0, 0);
+            return;
+          case 'ArrowLeft':
+            e.preventDefault();
+            setDir(-1, 0, 0);
+            return;
+          case 'ArrowUp':
+            e.preventDefault();
+            setDir(0, 0, -1);
+            return;
+          case 'ArrowDown':
+            e.preventDefault();
+            setDir(0, 0, 1);
+            return;
+          case 'w':
+          case 'W':
+            e.preventDefault();
+            setDir(0, 1, 0);
+            return;
+          case 's':
+          case 'S':
+            e.preventDefault();
+            setDir(0, -1, 0);
+            return;
+          case ' ':
+          case 'r':
+          case 'R':
+            e.preventDefault();
+            restartPlayable();
+            return;
+          default:
+            break;
+        }
+      });
+
+      // ---------- Canvas Sizing ----------
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        renderFrame(performance.now());
+      });
+
+      // ---------- Render Helpers ----------
+      function cellToWorld(cell) {
+        return [cell[0] - HALF, cell[1] - HALF, cell[2] - HALF];
+      }
+
+      function bindMesh(mesh) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.posBuf);
+        gl.enableVertexAttribArray(meshLoc.aPosition);
+        gl.vertexAttribPointer(meshLoc.aPosition, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.normBuf);
+        gl.enableVertexAttribArray(meshLoc.aNormal);
+        gl.vertexAttribPointer(meshLoc.aNormal, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idxBuf);
+      }
+
+      function drawMesh(mesh, modelMat, color, emissive, alpha) {
+        gl.uniformMatrix4fv(meshLoc.uModel, false, modelMat);
+        gl.uniform3fv(meshLoc.uColor, color);
+        gl.uniform3fv(meshLoc.uEmissive, emissive);
+        gl.uniform1f(meshLoc.uAlpha, alpha);
+        gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+      }
+
+      function drawLineBuffer(posBuf, colBuf, count, proj, view) {
+        gl.useProgram(lineProg);
+        gl.uniformMatrix4fv(lineLoc.uProjection, false, proj);
+        gl.uniformMatrix4fv(lineLoc.uView, false, view);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.enableVertexAttribArray(lineLoc.aPosition);
+        gl.vertexAttribPointer(lineLoc.aPosition, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, colBuf);
+        gl.enableVertexAttribArray(lineLoc.aColor);
+        gl.vertexAttribPointer(lineLoc.aColor, 4, gl.FLOAT, false, 0, 0);
+
+        gl.drawArrays(gl.LINES, 0, count);
+      }
+
+      function renderFrame(timeMs) {
+        resizeCanvas();
+
+        const aspect = canvas.width / Math.max(1, canvas.height);
+        // Ensure full board always fits comfortably even in narrow/portrait viewports
+        const fitScale = aspect < 1 ? 1 / aspect : 1;
+        const dist = camera.distance * Math.min(fitScale, 1.65);
+
+        const cp = Math.cos(camera.pitch);
+        const eye = [
+          dist * cp * Math.sin(camera.yaw),
+          dist * Math.sin(camera.pitch),
+          dist * cp * Math.cos(camera.yaw),
+        ];
+
+        const proj = mat4Perspective(camera.fov, aspect, 0.1, 150.0);
+        const view = mat4LookAt(eye, [0, 0, 0], [0, 1, 0]);
+
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LEQUAL);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+        gl.clearColor(0.043, 0.063, 0.125, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        // 1. Draw board wireframe, floor grid, and axis hints
+        drawLineBuffer(boardLines.posBuf, boardLines.colBuf, boardLines.count, proj, view);
+
+        // 2. Draw dynamic 3D alignment guides for food and snake head
+        const dynPos = [];
+        const dynCol = [];
+        const S = N / 2;
+        function pushDynLine(x1, y1, z1, x2, y2, z2, r, g, b, a) {
+          dynPos.push(x1, y1, z1, x2, y2, z2);
+          dynCol.push(r, g, b, a, r, g, b, a);
+        }
+
+        if (food) {
+          const [fx, fy, fz] = cellToWorld(food);
+          // Drop line to floor + axis alignment crosshairs to walls
+          pushDynLine(fx, fy, fz, fx, -S, fz, 0.98, 0.45, 0.52, 0.55);
+          pushDynLine(fx, fy, fz, -S, fy, fz, 0.98, 0.45, 0.52, 0.22);
+          pushDynLine(fx, fy, fz, fx, fy, -S, 0.98, 0.45, 0.52, 0.22);
+        }
+        if (snake.length > 0) {
+          const [hx, hy, hz] = cellToWorld(snake[0]);
+          pushDynLine(hx, hy, hz, hx, -S, hz, 0.20, 0.83, 0.60, 0.38);
+        }
+
+        if (dynPos.length > 0) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, dynamicLinePosBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dynPos), gl.DYNAMIC_DRAW);
+          gl.bindBuffer(gl.ARRAY_BUFFER, dynamicLineColBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dynCol), gl.DYNAMIC_DRAW);
+          drawLineBuffer(dynamicLinePosBuf, dynamicLineColBuf, dynPos.length / 3, proj, view);
+        }
+
+        // 3. Draw solid 3D meshes (snake segments, connectors, eyes, shadows, food)
+        gl.useProgram(meshProg);
+        gl.uniformMatrix4fv(meshLoc.uProjection, false, proj);
+        gl.uniformMatrix4fv(meshLoc.uView, false, view);
+        gl.uniform3fv(meshLoc.uCameraPos, eye);
+
+        bindMesh(cubeMesh);
+
+        // Subtle floor projections under head and food
+        if (snake.length > 0) {
+          const [hx, , hz] = cellToWorld(snake[0]);
+          drawMesh(
+            cubeMesh,
+            mat4TRS(hx, -S + 0.02, hz, 0.72, 0.04, 0.72, 0, 0),
+            [0.2, 0.85, 0.6],
+            [0.05, 0.22, 0.15],
+            0.35
+          );
+        }
+        if (food) {
+          const [fx, , fz] = cellToWorld(food);
+          drawMesh(
+            cubeMesh,
+            mat4TRS(fx, -S + 0.02, fz, 0.72, 0.04, 0.72, 0, 0),
+            [0.98, 0.35, 0.45],
+            [0.25, 0.06, 0.08],
+            0.42
+          );
+        }
+
+        // Snake segments & connecting joints
+        const segCount = snake.length;
+        for (let i = 0; i < segCount; i++) {
+          const [wx, wy, wz] = cellToWorld(snake[i]);
+          const t = segCount > 1 ? i / (segCount - 1) : 0;
+          const isHead = i === 0;
+          const size = isHead ? 0.88 : 0.80 - t * 0.14;
+
+          let color;
+          let emissive;
+          if (isHead) {
+            if (alive) {
+              color = [0.22, 0.94, 0.62];
+              emissive = [0.04, 0.18, 0.10];
+            } else {
+              color = [0.96, 0.36, 0.38];
+              emissive = [0.22, 0.05, 0.05];
+            }
+          } else {
+            // Smooth emerald -> deep teal gradient along body
+            color = [0.06 + (1 - t) * 0.12, 0.46 + (1 - t) * 0.36, 0.48 + (1 - t) * 0.08];
+            emissive = [0.01, 0.05 * (1 - t), 0.04];
+          }
+
+          drawMesh(cubeMesh, mat4TRS(wx, wy, wz, size, size, size, 0, 0), color, emissive, 1.0);
+
+          // Connector block to previous segment for a continuous 3D body
+          if (i > 0) {
+            const [px, py, pz] = cellToWorld(snake[i - 1]);
+            const mx = (wx + px) * 0.5;
+            const my = (wy + py) * 0.5;
+            const mz = (wz + pz) * 0.5;
+            const cs = size * 0.64;
+            drawMesh(cubeMesh, mat4TRS(mx, my, mz, cs, cs, cs, 0, 0), color, emissive, 1.0);
+          }
+        }
+
+        // Snake head eyes oriented along current direction
+        if (snake.length > 0) {
+          const [hx, hy, hz] = cellToWorld(snake[0]);
+          const [dx, dy, dz] = dir;
+          // Pick two orthogonal side/up offsets for eye placement on the front face
+          let side, up;
+          if (dy === 0) {
+            up = [0, 1, 0];
+            side = [-dz, 0, dx];
+          } else {
+            up = [0, 0, 1];
+            side = [1, 0, 0];
+          }
+          for (const sgn of [-1, 1]) {
+            const ex = hx + dx * 0.42 + side[0] * 0.22 * sgn + up[0] * 0.18;
+            const ey = hy + dy * 0.42 + side[1] * 0.22 * sgn + up[1] * 0.18;
+            const ez = hz + dz * 0.42 + side[2] * 0.22 * sgn + up[2] * 0.18;
+            drawMesh(
+              cubeMesh,
+              mat4TRS(ex, ey, ez, 0.16, 0.16, 0.16, 0, 0),
+              [0.05, 0.07, 0.12],
+              [0.0, 0.0, 0.0],
+              1.0
+            );
+          }
+        }
+
+        // Rotating pulsing food gem
+        if (food) {
+          const [fx, fy, fz] = cellToWorld(food);
+          const sec = (timeMs || 0) * 0.001;
+          const pulse = 0.88 + 0.10 * Math.sin(sec * 4.5);
+          bindMesh(octaMesh);
+          drawMesh(
+            octaMesh,
+            mat4TRS(fx, fy, fz, pulse, pulse, pulse, sec * 1.6, sec * 0.9),
+            [1.0, 0.28, 0.38],
+            [0.28, 0.07, 0.04],
+            1.0
+          );
+        }
+      }
+
+      // Animation loop (keeps visual rotation/food animation smooth even when tick timer is paused)
+      function animate(now) {
+        renderFrame(now);
+        requestAnimationFrame(animate);
+      }
+
+      // Initialize playable game on load
+      reset();
+      start();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>

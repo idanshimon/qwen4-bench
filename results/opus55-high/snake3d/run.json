@@ -1,0 +1,115 @@
+{
+  "model": "opus55-high",
+  "label": "Claude Opus 5.5, thinking budget 16k (GitHub Copilot API)",
+  "reasoning": "high: thinking_budget=16000 (Copilot extended-thinking param)",
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.360129",
+  "turns": [
+    {
+      "id": "SNAKE3D",
+      "wall_s": 61.49,
+      "requests": 7,
+      "tool_calls": 6,
+      "hit_step_cap": false,
+      "final": "I've built the 3D Snake game as a single self-contained `index.html`. It uses WebGL I wrote myself, with no libraries, CDNs or network requests. I loaded it in headless Chromium and the checks passed.\n\n**What it does**\n- **Board and snake:** the board is a 10\u00d710\u00d710 grid. The snake starts with 3 segments at (5,5,5) heading +x and moves one cell per tick, every 250 ms.\n- **Controls:** the arrow keys steer on x/z (Left/Right = \u2213x, Up/Down = \u2213z), and W/S move up and down in y. Turning straight back into the neck is ignored. Space or R restarts.\n- **Food, score and death:** food is picked from free cells only, so it never lands on the snake. Eating it adds 1 to the snake's length and the score. Leaving the grid or hitting the body ends the game, and the page shows the score and a \"GAME OVER\" message.\n- **Look and camera:** the board has a wireframe box and a floor grid. Snake segments and food are shaded cubes, and the head is a lighter green. The perspective camera shows the whole board, and you rotate it by dragging with the mouse.\n- **Test API (`window.game`):**\n  - `reset(seed)` uses a seeded random generator, so the same seed gives the same food sequence, and it pauses the timer.\n  - `step()`, `setDir(dx, dy, dz)`, `start()` and `state()` work as specified.\n  - I also added `stop()`, and `setDir` returns `true` or `false` to say whether the turn was accepted.\n\n**Checks in headless Chromium**\n- Two resets with the same seed gave identical states.\n- Turning back into the neck w",
+      "req_log": [
+        {
+          "wall_s": 32.804,
+          "retries": 0,
+          "prompt_tokens": 1269,
+          "completion_tokens": 4438,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 9439900000,
+          "timings": null
+        },
+        {
+          "wall_s": 7.485,
+          "retries": 0,
+          "prompt_tokens": 5725,
+          "completion_tokens": 905,
+          "cached_tokens": 563,
+          "reasoning_chars": 228,
+          "reasoning_tokens": null,
+          "nano_aiu": 4402060000,
+          "timings": null
+        },
+        {
+          "wall_s": 5.417,
+          "retries": 0,
+          "prompt_tokens": 6729,
+          "completion_tokens": 635,
+          "cached_tokens": 5723,
+          "reasoning_chars": 462,
+          "reasoning_tokens": null,
+          "nano_aiu": 1887260000,
+          "timings": null
+        },
+        {
+          "wall_s": 2.294,
+          "retries": 0,
+          "prompt_tokens": 7458,
+          "completion_tokens": 126,
+          "cached_tokens": 6727,
+          "reasoning_chars": 246,
+          "reasoning_tokens": null,
+          "nano_aiu": 751840000,
+          "timings": null
+        },
+        {
+          "wall_s": 1.348,
+          "retries": 0,
+          "prompt_tokens": 7636,
+          "completion_tokens": 104,
+          "cached_tokens": 7456,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 446920000,
+          "timings": null
+        },
+        {
+          "wall_s": 1.478,
+          "retries": 0,
+          "prompt_tokens": 7837,
+          "completion_tokens": 83,
+          "cached_tokens": 7634,
+          "reasoning_chars": 117,
+          "reasoning_tokens": null,
+          "nano_aiu": 419980000,
+          "timings": null
+        },
+        {
+          "wall_s": 7.168,
+          "retries": 0,
+          "prompt_tokens": 7946,
+          "completion_tokens": 720,
+          "cached_tokens": 7835,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 1652000000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T01:36:48.850217",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 40
+  }
+}

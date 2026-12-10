@@ -1,0 +1,58 @@
+{
+  "model": "cp-opus55",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "claude-opus-5.5",
+  "reasoning": "CLI default (flag not set)",
+  "byok": false,
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.686977",
+  "turns": [
+    {
+      "wall_s": 123.88,
+      "exit": 0,
+      "session_id": "4eef74b7-4de9-45c8-a030-6d6c16bc7a18",
+      "usage": {
+        "premiumRequests": 15,
+        "totalApiDurationMs": 105353,
+        "sessionDurationMs": 121052,
+        "codeChanges": {
+          "linesAdded": 392,
+          "linesRemoved": 1,
+          "filesModified": [
+            "/private<tmp>/qwen4-bench-copilot/cp-opus55/snake3d/workspace/index.html",
+            "<tmp>/qwen4-bench-copilot/cp-opus55/snake3d/copilot-home/session-state/4eef74b7-4de9-45c8-a030-6d6c16bc7a18/files/test.js",
+            "<tmp>/qwen4-bench-copilot/cp-opus55/snake3d/copilot-home/session-state/4eef74b7-4de9-45c8-a030-6d6c16bc7a18/files/browser.js"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 54765600000,
+      "premium_requests_session_total": 15,
+      "model_calls": 13,
+      "tool_calls": 14,
+      "final": "I built `index.html` as a single file with the 3D Snake game in it. It uses only WebGL code I wrote, with no libraries and no network requests. I tested it in Node and in headless Chromium, and every check passed.\n\n- **Board and snake:** a 10\u00d710\u00d710 grid. The snake starts with 3 cells facing +x and moves one cell every 300 ms. Food comes from a seeded random generator and only spawns on empty cells.\n- **Keys:** arrow keys steer on the horizontal plane (up = \u2212z, away from the default camera), W/S move up and down, and Space or R restarts. Turning straight back into the neck is ignored.\n- **Display:** the score and a game-over message appear on the page. Dragging rotates the camera, and the mouse wheel zooms.\n- **`window.game`:** has `reset`, `step`, `setDir`, `state` and `start` as specified, plus an extra `pause`. After `reset(seed)` the game doesn't move until you call `start()`, and the same seed gives the same food sequence.\n\n**Checks that passed:**\n- **Rules:** reversing is ignored, eating grows the snake by 1 and adds 1 to the score, food never lands on the snake, and leaving the grid ends the game. Self-collision is coded but wasn't directly tested.\n- **Browser:** there were no console errors and only the file itself was requested. The canvas drew in WebGL (not blank), and the W key and Space restart worked.\n\nThe browser test installed Playwright's Chromium into the user cache folder, and that copy is still there.",
+      "events_file": "turn-1796884547687.jsonl",
+      "nano_aiu": 54765600000,
+      "id": "SNAKE3D"
+    }
+  ],
+  "finished": "2026-12-10T01:37:51.575431",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 43
+  }
+}

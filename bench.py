@@ -173,8 +173,8 @@ def run_task(key, task, turns, outdir):
     cfg = MODELS[key]
     ws = outdir / "workspace"
     if ws.exists(): shutil.rmtree(ws)
-    src = ROOT / "fixtures" / {"build": "", "fix": "fix", "test": "testme", "hard": ""}[task]
-    if task in ("build", "hard"): ws.mkdir(parents=True)
+    src = ROOT / "fixtures" / {"build": "", "fix": "fix", "test": "testme", "hard": "", "snake3d": ""}[task]
+    if task in ("build", "hard", "snake3d"): ws.mkdir(parents=True)
     else: shutil.copytree(src, ws)
     messages = [{"role": "system", "content": SYSTEM}]  # clean session: nothing else carried in
     log = {"model": key, "label": cfg["label"], "reasoning": cfg["reasoning"], "task": task, "started": datetime.datetime.now().isoformat(), "turns": []}

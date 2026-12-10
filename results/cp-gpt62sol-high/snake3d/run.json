@@ -1,0 +1,56 @@
+{
+  "model": "cp-gpt62sol-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "gpt-6.2-sol",
+  "reasoning": "high",
+  "byok": false,
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.686965",
+  "turns": [
+    {
+      "wall_s": 132.05,
+      "exit": 0,
+      "session_id": "8414c52b-c534-4f20-b0b3-8f95235cd27f",
+      "usage": {
+        "premiumRequests": 1,
+        "totalApiDurationMs": 124667,
+        "sessionDurationMs": 129328,
+        "codeChanges": {
+          "linesAdded": 661,
+          "linesRemoved": 18,
+          "filesModified": [
+            "/private<tmp>/qwen4-bench-copilot/cp-gpt62sol-high/snake3d/workspace/index.html"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 26355050000,
+      "premium_requests_session_total": 1,
+      "model_calls": 8,
+      "tool_calls": 12,
+      "final": "Built a playable, offline 3D Snake game in [index.html](index.html). Open it in a WebGL-capable browser and press **Space** to start. Use the arrow keys and **W/S** to steer, and drag to orbit the board.\n\nVerified in headless Chromium that the canvas renders, the deterministic `window.game` API works, and the page makes no network requests or console errors.",
+      "events_file": "turn-1796884547687.jsonl",
+      "nano_aiu": 26355050000,
+      "id": "SNAKE3D"
+    }
+  ],
+  "finished": "2026-12-10T01:37:59.750608",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 44
+  }
+}

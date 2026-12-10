@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D Snake</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b0e1a; overflow: hidden;
+               font-family: monospace; color: #dfe6ff; }
+  #glcanvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; top: 10px; left: 12px; font-size: 20px; text-shadow: 0 1px 3px #000;
+         user-select: none; pointer-events: none; }
+  #help { position: fixed; bottom: 10px; left: 12px; font-size: 13px; color: #8fa0c9;
+          user-select: none; pointer-events: none; line-height: 1.5; }
+  #gameover { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+              background: rgba(10,12,26,0.88); border: 1px solid #4a5aa8; border-radius: 10px;
+              padding: 24px 40px; font-size: 26px; text-align: center; display: none;
+              box-shadow: 0 0 30px rgba(60,90,220,0.35); user-select: none; }
+  #gameover small { display: block; margin-top: 10px; font-size: 15px; color: #9fb0dd; }
+</style>
+</head>
+<body>
+<canvas id="glcanvas"></canvas>
+<div id="hud">Score: <span id="score">0</span></div>
+<div id="help">
+  Arrows: steer (x/z) &nbsp;|&nbsp; W / S: up / down &nbsp;|&nbsp; drag mouse: rotate view<br>
+  Space / R: restart
+</div>
+<div id="gameover">GAME OVER<small>Press Space or R to restart</small></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- constants
+  var N = 10;                 // board is N x N x N, coords 0..N-1
+  var TICK_MS = 140;
+  var CENTER = (N - 1) / 2;   // board center = 4.5
+
+  // ---------------------------------------------------------------- state
+  var snake, food, score, alive, dir, dirQueue, rng, running = false, timerId = null;
+
+  // deterministic PRNG (mulberry32)
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function isAxis(d) {
+    var nz = 0, np = 0;
+    for (var i = 0; i < 3; i++) {
+      if (typeof d[i] !== "number" || d[i] !== Math.round(d[i])) return false;
+      if (d[i] === 1) np++;
+      else if (d[i] === -1) nz++;
+      else if (d[i] !== 0) return false;
+    }
+    return np + nz === 1;
+  }
+
+  function isOpposite(a, b) {
+    return a[0] === -b[0] && a[1] === -b[1] && a[2] === -b[2];
+  }
+
+  function spawnFood() {
+    var occ = {};
+    for (var i = 0; i < snake.length; i++) occ[snake[i].x + "," + snake[i].y + "," + snake[i].z] = true;
+    var free = [];
+    for (var x = 0; x < N; x++)
+      for (var y = 0; y < N; y++)
+        for (var z = 0; z < N; z++)
+          if (!occ[x + "," + y + "," + z]) free.push([x, y, z]);
+    var idx = Math.floor(rng() * free.length) % free.length;
+    food = free[idx];
+  }
+
+  function reset(seed) {
+    if (seed === undefined) seed = (Date.now() ^ (Math.random() * 0xffffffff)) | 0;
+    rng = mulberry32(seed >>> 0);
+    snake = [ {x: 5, y: 5, z: 5}, {x: 4, y: 5, z: 5}, {x: 3, y: 5, z: 5} ]; // head first
+    dir = [1, 0, 0];
+    dirQueue = [];
+    score = 0;
+    alive = true;
+    spawnFood();
+    stopTimer();          // reset pauses the timer (R8)
+    running = false;
+    updateHud();
+    document.getElementById("gameover").style.display = "none";
+  }
+
+  function setDir(dx, dy, dz) {
+    var d = [dx, dy, dz];
+    if (!isAxis(d)) return;
+    var ref = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+    if (isOpposite(d, ref)) return;                       // neck reversal ignored (R3)
+    if (d[0] === ref[0] && d[1] === ref[1] && d[2] === ref[2]) return;
+    if (dirQueue.length < 2) dirQueue.push(d);
+  }
+
+  function step() {
+    if (!alive) return;
+    if (dirQueue.length) dir = dirQueue.shift();
+    var head = snake[0];
+    var nx = head.x + dir[0], ny = head.y + dir[1], nz = head.z + dir[2];
+
+    if (nx < 0 || nx >= N || ny < 0 || ny >= N || nz < 0 || nz >= N) { die(); return; }
+
+    var eating = (nx === food[0] && ny === food[1] && nz === food[2]);
+    // collision: tail cell is vacated this tick unless we grow
+    var lim = snake.length - (eating ? 0 : 1);
+    for (var i = 0; i < lim; i++) {
+      if (snake[i].x === nx && snake[i].y === ny && snake[i].z === nz) { die(); return; }
+    }
+    snake.unshift({x: nx, y: ny, z: nz});
+    if (eating) { score++; spawnFood(); } else { snake.pop(); }
+    updateHud();
+  }
+
+  function die() {
+    alive = false;
+    stopTimer();
+    document.getElementById("gameover").style.display = "block";
+    updateHud();
+  }
+
+  function start() {
+    if (!alive) return;
+    running = true;
+    if (timerId === null) timerId = setInterval(tick, TICK_MS);
+  }
+  function pause() { stopTimer(); running = false; }
+  function stopTimer() {
+    if (timerId !== null) { clearInterval(timerId); timerId = null; }
+  }
+  function tick() { step(); }
+
+  function restart() {
+    reset((Math.random() * 0x7fffffff) | 0);
+    start();
+  }
+
+  function updateHud() {
+    document.getElementById("score").textContent = score;
+  }
+
+  // ---------------------------------------------------------------- input
+  window.addEventListener("keydown", function (e) {
+    switch (e.code) {
+      case "ArrowUp":    setDir(0, 0, -1); e.preventDefault(); break;
+      case "ArrowDown":  setDir(0, 0,  1); e.preventDefault(); break;
+      case "ArrowLeft":  setDir(-1, 0, 0); e.preventDefault(); break;
+      case "ArrowRight": setDir( 1, 0, 0); e.preventDefault(); break;
+      case "KeyW":       setDir(0,  1, 0); e.preventDefault(); break;
+      case "KeyS":       setDir(0, -1, 0); e.preventDefault(); break;
+      case "Space":
+      case "KeyR":       restart(); e.preventDefault(); break;
+    }
+  });
+
+  // ---------------------------------------------------------------- WebGL
+  var canvas = document.getElementById("glcanvas");
+  var gl = canvas.getContext("webgl", { antialias: true }) ||
+           canvas.getContext("experimental-webgl");
+  if (!gl) { console.error("WebGL not supported"); return; }
+
+  function shader(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
+      throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  }
+  function program(vs, fs) {
+    var p = gl.createProgram();
+    gl.attachShader(p, shader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS))
+      throw new Error(gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  var cubeProg = program(
+    "attribute vec3 aPos; attribute vec3 aNormal;" +
+    "uniform mat4 uProj, uView, uModel;" +
+    "varying vec3 vN;" +
+    "void main() {" +
+    "  vN = aNormal;" +
+    "  gl_Position = uProj * uView * uModel * vec4(aPos, 1.0);" +
+    "}",
+    "precision mediump float;" +
+    "uniform vec3 uColor;" +
+    "varying vec3 vN;" +
+    "void main() {" +
+    "  vec3 n = normalize(vN);" +
+    "  float l = 0.35 + 0.65 * max(dot(n, normalize(vec3(0.5, 0.9, 0.6))), 0.0);" +
+    "  gl_FragColor = vec4(uColor * l, 1.0);" +
+    "}", null);
+
+  var lineProg = program(
+    "attribute vec3 aPos;" +
+    "uniform mat4 uProj, uView;" +
+    "void main() { gl_Position = uProj * uView * vec4(aPos, 1.0); }",
+    "precision mediump float;" +
+    "uniform vec3 uColor;" +
+    "void main() { gl_FragColor = vec4(uColor, 1.0); }", null);
+
+  // cube geometry (unit cube centered at origin, half-size 0.5), non-indexed
+  (function () {
+    var f = [];
+    function quad(a, b, c, d, nrm) {
+      var tris = [a, b, c, a, c, d];
+      for (var i = 0; i < tris.length; i++)
+        f.push(tris[i][0], tris[i][1], tris[i][2], nrm[0], nrm[1], nrm[2]);
+    }
+    quad([-0.5,-0.5, 0.5],[ 0.5,-0.5, 0.5],[ 0.5, 0.5, 0.5],[-0.5, 0.5, 0.5],[0,0,1]);   // +z
+    quad([ 0.5,-0.5,-0.5],[-0.5,-0.5,-0.5],[-0.5, 0.5,-0.5],[ 0.5, 0.5,-0.5],[0,0,-1]);  // -z
+    quad([ 0.5,-0.5, 0.5],[ 0.5,-0.5,-0.5],[ 0.5, 0.5,-0.5],[ 0.5, 0.5, 0.5],[1,0,0]);   // +x
+    quad([-0.5,-0.5,-0.5],[-0.5,-0.5, 0.5],[-0.5, 0.5, 0.5],[-0.5, 0.5,-0.5],[-1,0,0]);  // -x
+    quad([-0.5, 0.5, 0.5],[ 0.5, 0.5, 0.5],[ 0.5, 0.5,-0.5],[-0.5, 0.5,-0.5],[0,1,0]);   // +y
+    quad([-0.5,-0.5,-0.5],[ 0.5,-0.5,-0.5],[ 0.5,-0.5, 0.5],[-0.5,-0.5, 0.5],[0,-1,0]);  // -y
+    window.__cubeData = new Float32Array(f);
+  })();
+  var cubeData = window.__cubeData;
+  delete window.__cubeData;
+
+  var cubeBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, cubeData, gl.STATIC_DRAW);
+
+  // grid lines: outer box edges + floor grid (y = -0.5 plane) + ceiling hint
+  var lineVerts = [];
+  (function () {
+    var lo = -0.5, hi = N - 0.5;
+    // 12 edges of the bounding box
+    var c = [
+      [lo,lo,lo],[hi,lo,lo],[hi,hi,lo],[lo,hi,lo],
+      [lo,lo,hi],[hi,lo,hi],[hi,hi,hi],[lo,hi,hi]
+    ];
+    var e = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    for (var i = 0; i < e.length; i++) {
+      lineVerts.push.apply(lineVerts, c[e[i][0]]);
+      lineVerts.push.apply(lineVerts, c[e[i][1]]);
+    }
+    // floor grid
+    for (var k = 0; k <= N; k++) {
+      var t = k - 0.5;
+      lineVerts.push(lo, lo, t, hi, lo, t);   // along x at z=t
+      lineVerts.push(t, lo, lo, t, lo, hi);   // along z at x=t
+    }
+  })();
+  var lineBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(lineVerts), gl.STATIC_DRAW);
+  var lineCount = lineVerts.length / 3;
+
+  // ---- tiny mat4 library
+  function mIdent() { return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; }
+  function mMul(a, b) {
+    var o = new Array(16);
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) {
+      o[j*4+i] = a[i] * b[j*4] + a[4+i] * b[j*4+1] + a[8+i] * b[j*4+2] + a[12+i] * b[j*4+3];
+    }
+    return o;
+  }
+  function mPerspective(fov, aspect, near, far) {
+    var f = 1 / Math.tan(fov / 2), nf = 1 / (near - far);
+    return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0];
+  }
+  function mTranslate(x, y, z) { return [1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]; }
+  function mScale(s) { return [s,0,0,0, 0,s,0,0, 0,0,s,0, 0,0,0,1]; }
+  function mLookAt(eye, ctr, up) {
+    var zx = eye[0]-ctr[0], zy = eye[1]-ctr[1], zz = eye[2]-ctr[2];
+    var zl = Math.sqrt(zx*zx+zy*zy+zz*zz); zx/=zl; zy/=zl; zz/=zl;
+    var xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+    var xl = Math.sqrt(xx*xx+xy*xy+xz*xz); xx/=xl; xy/=xl; xz/=xl;
+    var yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+    return [
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx*eye[0]+xy*eye[1]+xz*eye[2]),
+      -(yx*eye[0]+yy*eye[1]+yz*eye[2]),
+      -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1
+    ];
+  }
+
+  // ---- camera (orbit, draggable with mouse - R7)
+  var camYaw = 0.7, camPitch = 0.5, camDist = N * 2.35;
+  var dragging = false, lastMX = 0, lastMY = 0;
+  canvas.addEventListener("mousedown", function (e) {
+    dragging = true; lastMX = e.clientX; lastMY = e.clientY;
+  });
+  window.addEventListener("mousemove", function (e) {
+    if (!dragging) return;
+    camYaw   += (e.clientX - lastMX) * 0.008;
+    camPitch += (e.clientY - lastMY) * 0.008;
+    if (camPitch > 1.45) camPitch = 1.45;
+    if (camPitch < -1.45) camPitch = -1.45;
+    lastMX = e.clientX; lastMY = e.clientY;
+  });
+  window.addEventListener("mouseup", function () { dragging = false; });
+  canvas.addEventListener("wheel", function (e) {
+    camDist *= e.deltaY > 0 ? 1.1 : 0.9;
+    if (camDist < N) camDist = N;
+    if (camDist > N * 6) camDist = N * 6;
+    e.preventDefault();
+  }, { passive: false });
+  // touch drag support
+  canvas.addEventListener("touchstart", function (e) {
+    if (e.touches.length === 1) { dragging = true; lastMX = e.touches[0].clientX; lastMY = e.touches[0].clientY; }
+  }, { passive: true });
+  canvas.addEventListener("touchmove", function (e) {
+    if (dragging && e.touches.length === 1) {
+      camYaw += (e.touches[0].clientX - lastMX) * 0.008;
+      camPitch += (e.touches[0].clientY - lastMY) * 0.008;
+      if (camPitch > 1.45) camPitch = 1.45; if (camPitch < -1.45) camPitch = -1.45;
+      lastMX = e.touches[0].clientX; lastMY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  canvas.addEventListener("touchend", function () { dragging = false; });
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.CULL_FACE);
+
+  var uCube = {}, uLine = {};
+  function locCube(n) { if (!(n in uCube)) uCube[n] = gl.getUniformLocation(cubeProg, n); return uCube[n]; }
+  function locLine(n) { if (!(n in uLine)) uLine[n] = gl.getUniformLocation(lineProg, n); return uLine[n]; }
+
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    var w = Math.floor(window.innerWidth * dpr), h = Math.floor(window.innerHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener("resize", resize);
+
+  function drawCube(model, r, g, b) {
+    gl.uniformMatrix4fv(locCube("uModel"), false, new Float32Array(model));
+    gl.uniform3f(locCube("uColor"), r, g, b);
+    gl.drawArrays(gl.TRIANGLES, 0, 36);
+  }
+
+  function render() {
+    resize();
+    gl.clearColor(0.043, 0.055, 0.10, 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    var aspect = canvas.width / Math.max(canvas.height, 1);
+    var proj = mPerspective(Math.PI / 4, aspect, 0.1, 200);
+    var cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+    var eye = [
+      CENTER + camDist * cp * Math.sin(camYaw),
+      CENTER + camDist * sp,
+      CENTER + camDist * cp * Math.cos(camYaw)
+    ];
+    var view = mLookAt(eye, [CENTER, CENTER, CENTER], [0, 1, 0]);
+
+    // grid lines
+    gl.useProgram(lineProg);
+    gl.uniformMatrix4fv(locLine("uProj"), false, new Float32Array(proj));
+    gl.uniformMatrix4fv(locLine("uView"), false, new Float32Array(view));
+    gl.uniform3f(locLine("uColor"), 0.22, 0.30, 0.55);
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf);
+    var la = gl.getAttribLocation(lineProg, "aPos");
+    gl.enableVertexAttribArray(la);
+    gl.vertexAttribPointer(la, 3, gl.FLOAT, false, 0, 0);
+    gl.depthMask(false);
+    gl.drawArrays(gl.LINES, 0, lineCount);
+    gl.depthMask(true);
+
+    // cubes
+    gl.useProgram(cubeProg);
+    gl.uniformMatrix4fv(locCube("uProj"), false, new Float32Array(proj));
+    gl.uniformMatrix4fv(locCube("uView"), false, new Float32Array(view));
+    gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf);
+    var pa = gl.getAttribLocation(cubeProg, "aPos");
+    var na = gl.getAttribLocation(cubeProg, "aNormal");
+    gl.enableVertexAttribArray(pa);
+    gl.enableVertexAttribArray(na);
+    gl.vertexAttribPointer(pa, 3, gl.FLOAT, false, 24, 0);
+    gl.vertexAttribPointer(na, 3, gl.FLOAT, false, 24, 12);
+
+    if (snake) {
+      for (var i = snake.length - 1; i >= 0; i--) {
+        var s = snake[i];
+        var m = mMul(mTranslate(s.x, s.y, s.z), mScale(0.86));
+        if (i === 0) drawCube(m, 0.35, 0.95, 0.55);            // head
+        else         drawCube(m, 0.15, 0.70 - i * 0.012, 0.35); // body
+      }
+      if (food && alive) {
+        var pulse = 0.72 + 0.1 * Math.sin(Date.now() * 0.006);
+        drawCube(mMul(mTranslate(food[0], food[1], food[2]), mScale(pulse)), 0.95, 0.25, 0.25);
+      }
+    }
+    requestAnimationFrame(render);
+  }
+
+  // ---------------------------------------------------------------- test API (R8)
+  window.game = {
+    reset: function (seed) { reset(seed); },
+    start: function () { start(); },
+    pause: function () { pause(); },
+    step:  function () { step(); },
+    setDir: function (dx, dy, dz) { setDir(dx, dy, dz); },
+    state: function () {
+      return {
+        snake: snake.map(function (s) { return [s.x, s.y, s.z]; }),
+        food: food ? [food[0], food[1], food[2]] : null,
+        score: score,
+        alive: alive,
+        dir: [dir[0], dir[1], dir[2]],
+        n: N
+      };
+    }
+  };
+
+  // boot: deterministic initial game, paused until game.start() is called (R8)
+  reset(12345);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

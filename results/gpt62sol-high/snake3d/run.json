@@ -1,0 +1,159 @@
+{
+  "model": "gpt62sol-high",
+  "label": "GPT-6.2 Sol, reasoning effort high (GitHub Copilot Responses API)",
+  "reasoning": "high: reasoning.effort=high",
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.360175",
+  "turns": [
+    {
+      "id": "SNAKE3D",
+      "wall_s": 200.98,
+      "requests": 11,
+      "tool_calls": 15,
+      "hit_step_cap": false,
+      "final": "Built [index.html](index.html), a self-contained 3D Snake game on a 10 \u00d7 10 \u00d7 10 grid. It uses hand-written WebGL with no libraries, external assets, or network requests.\n\nOpen the file in a WebGL-capable browser and press **Space** to start. Use the **arrow keys** to steer horizontally, **W/S** to climb or dive, and **Space** or **R** to restart. Drag the board to rotate the camera.\n\nVerified in headless Chromium: the canvas renders, camera drag works, food sequences are deterministic, growth and collisions work, and `game.reset(seed)` leaves the timer paused until `game.start()` is called. No console errors or network requests were observed.",
+      "req_log": [
+        {
+          "wall_s": 3.299,
+          "retries": 0,
+          "prompt_tokens": 621,
+          "completion_tokens": 132,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 256200000,
+          "timings": null
+        },
+        {
+          "wall_s": 19.434,
+          "retries": 0,
+          "prompt_tokens": 2183,
+          "completion_tokens": 1761,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 1552,
+          "nano_aiu": 2303450000,
+          "timings": null
+        },
+        {
+          "wall_s": 79.759,
+          "retries": 0,
+          "prompt_tokens": 6579,
+          "completion_tokens": 12512,
+          "cached_tokens": 2117,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 515,
+          "nano_aiu": 13645370000,
+          "timings": null
+        },
+        {
+          "wall_s": 16.852,
+          "retries": 0,
+          "prompt_tokens": 19122,
+          "completion_tokens": 2479,
+          "cached_tokens": 6513,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 110,
+          "nano_aiu": 5693080000,
+          "timings": null
+        },
+        {
+          "wall_s": 19.831,
+          "retries": 0,
+          "prompt_tokens": 21851,
+          "completion_tokens": 2292,
+          "cached_tokens": 19056,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 938,
+          "nano_aiu": 3178010000,
+          "timings": null
+        },
+        {
+          "wall_s": 6.228,
+          "retries": 0,
+          "prompt_tokens": 24249,
+          "completion_tokens": 490,
+          "cached_tokens": 21785,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 240,
+          "nano_aiu": 1320550000,
+          "timings": null
+        },
+        {
+          "wall_s": 11.67,
+          "retries": 0,
+          "prompt_tokens": 24760,
+          "completion_tokens": 1775,
+          "cached_tokens": 24183,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 2157780000,
+          "timings": null
+        },
+        {
+          "wall_s": 5.053,
+          "retries": 0,
+          "prompt_tokens": 26623,
+          "completion_tokens": 283,
+          "cached_tokens": 24694,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 106,
+          "nano_aiu": 1008890000,
+          "timings": null
+        },
+        {
+          "wall_s": 6.742,
+          "retries": 0,
+          "prompt_tokens": 26991,
+          "completion_tokens": 472,
+          "cached_tokens": 26557,
+          "reasoning_chars": 0,
+          "reasoning_tokens": 268,
+          "nano_aiu": 842770000,
+          "timings": null
+        },
+        {
+          "wall_s": 6.449,
+          "retries": 0,
+          "prompt_tokens": 27484,
+          "completion_tokens": 912,
+          "cached_tokens": 26925,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 1317700000,
+          "timings": null
+        },
+        {
+          "wall_s": 3.285,
+          "retries": 0,
+          "prompt_tokens": 28607,
+          "completion_tokens": 156,
+          "cached_tokens": 27418,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 724130000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T01:39:08.339674",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 38
+  }
+}

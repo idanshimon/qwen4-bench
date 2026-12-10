@@ -1,0 +1,588 @@
+[
+ {
+  "run": "qwen4-origq4-high",
+  "model": "Qwen4-35B-A3B Q4 \u00b7 local A100 \u00b7 high",
+  "harness": "minimal",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 582.27,
+  "usd": 0.16674304248333333,
+  "requests": 29,
+  "tools": 28,
+  "tokens_in": 568129,
+  "tokens_out": 29443,
+  "steps": [
+   {
+    "s": 75.864,
+    "in": 840,
+    "out": 1194,
+    "usd": 0.021724962946666662
+   },
+   {
+    "s": 1.283,
+    "in": 996,
+    "out": 86,
+    "usd": 0.0003674091461111111
+   },
+   {
+    "s": 88.706,
+    "in": 1097,
+    "out": 8655,
+    "usd": 0.025402490814444446
+   },
+   {
+    "s": 38.381,
+    "in": 7256,
+    "out": 2851,
+    "usd": 0.01099106035611111
+   },
+   {
+    "s": 0.985,
+    "in": 10130,
+    "out": 47,
+    "usd": 0.0002820717138888888
+   },
+   {
+    "s": 1.069,
+    "in": 10236,
+    "out": 59,
+    "usd": 0.00030612656055555547
+   },
+   {
+    "s": 1.653,
+    "in": 10514,
+    "out": 119,
+    "usd": 0.00047336501833333334
+   },
+   {
+    "s": 2.567,
+    "in": 11542,
+    "out": 177,
+    "usd": 0.0007351046594444445
+   },
+   {
+    "s": 3.9,
+    "in": 11945,
+    "out": 333,
+    "usd": 0.0011168321666666665
+   },
+   {
+    "s": 2.97,
+    "in": 12485,
+    "out": 243,
+    "usd": 0.0008505106500000001
+   },
+   {
+    "s": 6.185,
+    "in": 12935,
+    "out": 576,
+    "usd": 0.0017711812694444441
+   },
+   {
+    "s": 5.418,
+    "in": 13539,
+    "out": 501,
+    "usd": 0.00155153761
+   },
+   {
+    "s": 10.734,
+    "in": 14713,
+    "out": 1030,
+    "usd": 0.003073865763333333
+   },
+   {
+    "s": 22.465,
+    "in": 15776,
+    "out": 2238,
+    "usd": 0.0064332396472222214
+   },
+   {
+    "s": 2.357,
+    "in": 20230,
+    "out": 104,
+    "usd": 0.0006749675427777778
+   },
+   {
+    "s": 62.553,
+    "in": 20466,
+    "out": 6200,
+    "usd": 0.017913128851666665
+   },
+   {
+    "s": 2.804,
+    "in": 25525,
+    "out": 66,
+    "usd": 0.000802973691111111
+   },
+   {
+    "s": 3.821,
+    "in": 26245,
+    "out": 289,
+    "usd": 0.0010942091561111109
+   },
+   {
+    "s": 1.465,
+    "in": 26814,
+    "out": 66,
+    "usd": 0.00041952798055555553
+   },
+   {
+    "s": 4.797,
+    "in": 26999,
+    "out": 393,
+    "usd": 0.0013737035649999997
+   },
+   {
+    "s": 4.445,
+    "in": 27703,
+    "out": 349,
+    "usd": 0.0012729023027777777
+   },
+   {
+    "s": 4.998,
+    "in": 28992,
+    "out": 390,
+    "usd": 0.0014312633766666667
+   },
+   {
+    "s": 5.492,
+    "in": 30395,
+    "out": 444,
+    "usd": 0.0015727287844444443
+   },
+   {
+    "s": 3.455,
+    "in": 31314,
+    "out": 251,
+    "usd": 0.0009893987527777777
+   },
+   {
+    "s": 4.585,
+    "in": 32076,
+    "out": 358,
+    "usd": 0.0013129937138888887
+   },
+   {
+    "s": 4.656,
+    "in": 32945,
+    "out": 377,
+    "usd": 0.0013333257866666663
+   },
+   {
+    "s": 14.258,
+    "in": 33721,
+    "out": 1326,
+    "usd": 0.004083023854444444
+   },
+   {
+    "s": 3.746,
+    "in": 35204,
+    "out": 257,
+    "usd": 0.0010727316144444445
+   },
+   {
+    "s": 5.607,
+    "in": 35496,
+    "out": 464,
+    "usd": 0.001605661015
+   }
+  ],
+  "note": null,
+  "img": "docs/assets/snake/qwen4-origq4-high.jpg"
+ },
+ {
+  "run": "cp-qwen4-origq4-high",
+  "model": "Qwen4-35B-A3B Q4 \u00b7 local A100 \u00b7 high",
+  "harness": "Copilot CLI",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 365.93,
+  "usd": 0.10479035762777776,
+  "requests": 26,
+  "tools": 28,
+  "tokens_in": null,
+  "tokens_out": null,
+  "steps": null,
+  "note": null,
+  "img": "docs/assets/snake/cp-qwen4-origq4-high.jpg"
+ },
+ {
+  "run": "opus55",
+  "model": "Opus 5.5 \u00b7 default",
+  "harness": "minimal",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 57.58,
+  "usd": 0.1704104,
+  "requests": 5,
+  "tools": 4,
+  "tokens_in": 27634,
+  "tokens_out": 6333,
+  "steps": [
+   {
+    "s": 31.436,
+    "in": 1269,
+    "out": 4221,
+    "usd": 0.090059
+   },
+   {
+    "s": 7.827,
+    "in": 5508,
+    "out": 853,
+    "usd": 0.041895600000000005
+   },
+   {
+    "s": 3.292,
+    "in": 6508,
+    "out": 310,
+    "usd": 0.012309200000000001
+   },
+   {
+    "s": 3.62,
+    "in": 6949,
+    "out": 402,
+    "usd": 0.011554199999999999
+   },
+   {
+    "s": 5.849,
+    "in": 7400,
+    "out": 547,
+    "usd": 0.014592400000000002
+   }
+  ],
+  "note": null,
+  "img": "docs/assets/snake/opus55.jpg"
+ },
+ {
+  "run": "cp-opus55",
+  "model": "Opus 5.5 \u00b7 default",
+  "harness": "Copilot CLI",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 123.88,
+  "usd": 0.547656,
+  "requests": 13,
+  "tools": 14,
+  "tokens_in": null,
+  "tokens_out": null,
+  "steps": null,
+  "note": null,
+  "img": "docs/assets/snake/cp-opus55.jpg"
+ },
+ {
+  "run": "opus55-high",
+  "model": "Opus 5.5 \u00b7 high",
+  "harness": "minimal",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 61.49,
+  "usd": 0.18999960000000002,
+  "requests": 7,
+  "tools": 6,
+  "tokens_in": 44600,
+  "tokens_out": 7011,
+  "steps": [
+   {
+    "s": 32.804,
+    "in": 1269,
+    "out": 4438,
+    "usd": 0.094399
+   },
+   {
+    "s": 7.485,
+    "in": 5725,
+    "out": 905,
+    "usd": 0.0440206
+   },
+   {
+    "s": 5.417,
+    "in": 6729,
+    "out": 635,
+    "usd": 0.0188726
+   },
+   {
+    "s": 2.294,
+    "in": 7458,
+    "out": 126,
+    "usd": 0.0075184
+   },
+   {
+    "s": 1.348,
+    "in": 7636,
+    "out": 104,
+    "usd": 0.0044691999999999996
+   },
+   {
+    "s": 1.478,
+    "in": 7837,
+    "out": 83,
+    "usd": 0.0041998
+   },
+   {
+    "s": 7.168,
+    "in": 7946,
+    "out": 720,
+    "usd": 0.01652
+   }
+  ],
+  "note": null,
+  "img": "docs/assets/snake/opus55-high.jpg"
+ },
+ {
+  "run": "cp-opus55-high",
+  "model": "Opus 5.5 \u00b7 high",
+  "harness": "Copilot CLI",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 154.06,
+  "usd": 0.6774248,
+  "requests": 13,
+  "tools": 14,
+  "tokens_in": null,
+  "tokens_out": null,
+  "steps": null,
+  "note": null,
+  "img": "docs/assets/snake/cp-opus55-high.jpg"
+ },
+ {
+  "run": "gpt62sol-high",
+  "model": "GPT-6.2 Sol \u00b7 high",
+  "harness": "minimal",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 200.98,
+  "usd": 0.3244793,
+  "requests": 11,
+  "tools": 15,
+  "tokens_in": 209070,
+  "tokens_out": 23264,
+  "steps": [
+   {
+    "s": 3.299,
+    "in": 621,
+    "out": 132,
+    "usd": 0.002562
+   },
+   {
+    "s": 19.434,
+    "in": 2183,
+    "out": 1761,
+    "usd": 0.023034500000000003
+   },
+   {
+    "s": 79.759,
+    "in": 6579,
+    "out": 12512,
+    "usd": 0.1364537
+   },
+   {
+    "s": 16.852,
+    "in": 19122,
+    "out": 2479,
+    "usd": 0.056930800000000004
+   },
+   {
+    "s": 19.831,
+    "in": 21851,
+    "out": 2292,
+    "usd": 0.0317801
+   },
+   {
+    "s": 6.228,
+    "in": 24249,
+    "out": 490,
+    "usd": 0.013205499999999998
+   },
+   {
+    "s": 11.67,
+    "in": 24760,
+    "out": 1775,
+    "usd": 0.021577799999999998
+   },
+   {
+    "s": 5.053,
+    "in": 26623,
+    "out": 283,
+    "usd": 0.010088900000000001
+   },
+   {
+    "s": 6.742,
+    "in": 26991,
+    "out": 472,
+    "usd": 0.0084277
+   },
+   {
+    "s": 6.449,
+    "in": 27484,
+    "out": 912,
+    "usd": 0.013177000000000001
+   },
+   {
+    "s": 3.285,
+    "in": 28607,
+    "out": 156,
+    "usd": 0.007241300000000001
+   }
+  ],
+  "note": null,
+  "img": "docs/assets/snake/gpt62sol-high.jpg"
+ },
+ {
+  "run": "cp-gpt62sol-high",
+  "model": "GPT-6.2 Sol \u00b7 high",
+  "harness": "Copilot CLI",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 132.05,
+  "usd": 0.26355049999999997,
+  "requests": 8,
+  "tools": 12,
+  "tokens_in": null,
+  "tokens_out": null,
+  "steps": null,
+  "note": null,
+  "img": "docs/assets/snake/cp-gpt62sol-high.jpg"
+ },
+ {
+  "run": "neon-high",
+  "model": "Gemini 4 Neon \u00b7 high",
+  "harness": "minimal",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 281.98,
+  "usd": 0.5582244000000001,
+  "requests": 6,
+  "tools": 5,
+  "tokens_in": 107641,
+  "tokens_out": 29632,
+  "steps": [
+   {
+    "s": 4.797,
+    "in": 753,
+    "out": 84,
+    "usd": 0.003519
+   },
+   {
+    "s": 169.042,
+    "in": 991,
+    "out": 19401,
+    "usd": 0.293988
+   },
+   {
+    "s": 42.563,
+    "in": 20432,
+    "out": 4889,
+    "usd": 0.134631
+   },
+   {
+    "s": 36.586,
+    "in": 25516,
+    "out": 3808,
+    "usd": 0.07543395
+   },
+   {
+    "s": 10.766,
+    "in": 29495,
+    "out": 819,
+    "usd": 0.02804655
+   },
+   {
+    "s": 9.74,
+    "in": 30454,
+    "out": 631,
+    "usd": 0.0226059
+   }
+  ],
+  "note": null,
+  "img": "docs/assets/snake/neon-high.jpg"
+ },
+ {
+  "run": "cp-neon-high",
+  "model": "Gemini 4 Neon \u00b7 high",
+  "harness": "Copilot CLI",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 276.43,
+  "usd": 0.69843705,
+  "requests": 8,
+  "tools": 9,
+  "tokens_in": null,
+  "tokens_out": null,
+  "steps": null,
+  "note": null,
+  "img": "docs/assets/snake/cp-neon-high.jpg"
+ },
+ {
+  "run": "neon-xhigh",
+  "model": "Gemini 4 Neon \u00b7 xhigh",
+  "harness": "minimal",
+  "met": 0,
+  "total": 9,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9"
+  ],
+  "wall_s": 1148.84,
+  "usd": 0.491046,
+  "requests": 3,
+  "tools": 2,
+  "tokens_in": 2872,
+  "tokens_out": 32162,
+  "steps": [
+   {
+    "s": 4.802,
+    "in": 753,
+    "out": 60,
+    "usd": 0.0031590000000000003
+   },
+   {
+    "s": 6.036,
+    "in": 967,
+    "out": 102,
+    "usd": 0.004431
+   },
+   {
+    "s": 265.224,
+    "in": 1152,
+    "out": 32000,
+    "usd": 0.483456
+   }
+  ],
+  "note": "Third request hit max_tokens=32000 (17,492 reasoning tokens + the start of a write_file call holding the whole game); the cut-off tool call was never executed, so no index.html exists. About 870 s of the 1149 s were a request whose stream dropped (ChunkedEncodingError) and was retried by the harness. Same failure mode as neon-xhigh on the hard task. No rerun with a larger budget (spec R-CLEAN).",
+  "img": null
+ },
+ {
+  "run": "cp-neon-xhigh",
+  "model": "Gemini 4 Neon \u00b7 xhigh",
+  "harness": "Copilot CLI",
+  "met": 9,
+  "total": 9,
+  "failed": [],
+  "wall_s": 462.08,
+  "usd": 1.0686360000000001,
+  "requests": 9,
+  "tools": 13,
+  "tokens_in": null,
+  "tokens_out": null,
+  "steps": null,
+  "note": null,
+  "img": "docs/assets/snake/cp-neon-xhigh.jpg"
+ }
+]

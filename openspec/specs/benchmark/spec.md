@@ -20,6 +20,8 @@ time, tokens, cost, quality and requirement coverage per task and per feature.
   F3 CLI (R9-R12).
 - fix: four seeded bugs in `textutils.py`; tests must not be edited.
 - test: write a pytest suite for a correct `money.py`.
+- snake3d: build a playable 3D snake game in one index.html (WebGL from scratch, window.game test hook);
+  graded in headless Chromium (9 requirements); a same-procedure gameplay screenshot per run.
 - hard: build `IntervalSet` (merge/split, set ops, gaps, O(log n)) from an empty folder.
   Added after every model scored 100% on the first three, so the benchmark has headroom.
 

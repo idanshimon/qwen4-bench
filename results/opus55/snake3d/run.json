@@ -1,0 +1,93 @@
+{
+  "model": "opus55",
+  "label": "Claude Opus 5.5 (GitHub Copilot API)",
+  "reasoning": "API default (no reasoning_effort / thinking param sent)",
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.360105",
+  "turns": [
+    {
+      "id": "SNAKE3D",
+      "wall_s": 57.58,
+      "requests": 5,
+      "tool_calls": 4,
+      "hit_step_cap": false,
+      "final": "I've built the 3D Snake game as a single self-contained `index.html` with hand-written WebGL and no libraries or network requests. I ran it in headless Chromium and everything I checked passed.\n\n**What the tests showed:**\n- **Test API:** resetting with the same seed gives the same game state, including the food. After `reset` the game stays still until `game.start()` is called.\n- **Steering:** trying to reverse into the snake's neck is ignored. Driving off the edge of the grid ends the game.\n- **Eating:** I steered the snake to the food three times in a row. Each time the score and length went up by 1, and new food never appeared on the snake.\n- **Drawing:** the canvas shows several distinct colours when read back, so it isn't blank. There were no console errors.\n\n**Not tested automatically:** the keyboard controls, Space/R restart, mouse-drag rotation and the game-over message. They share the same code paths as the API, but I haven't pressed the keys or dragged the view in a real browser.\n\n**Choices you might want to change:**\n- In-game controls: on the arrow keys, \u2190/\u2192 move along x and \u2191/\u2193 along z, with \u2191 moving away from the starting camera view. W and S move up and down.\n- The game ticks every 250 ms.\n- Running into the cell the tail is just leaving doesn't count as a collision, unless the snake is eating on that move.\n- I added `game.stop()` to the test API alongside the required functions.\n- The snake's head and the food each cast a flat shadow onto the floor so you can ",
+      "req_log": [
+        {
+          "wall_s": 31.436,
+          "retries": 0,
+          "prompt_tokens": 1269,
+          "completion_tokens": 4221,
+          "cached_tokens": 0,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 9005900000,
+          "timings": null
+        },
+        {
+          "wall_s": 7.827,
+          "retries": 0,
+          "prompt_tokens": 5508,
+          "completion_tokens": 853,
+          "cached_tokens": 563,
+          "reasoning_chars": 218,
+          "reasoning_tokens": null,
+          "nano_aiu": 4189560000,
+          "timings": null
+        },
+        {
+          "wall_s": 3.292,
+          "retries": 0,
+          "prompt_tokens": 6508,
+          "completion_tokens": 310,
+          "cached_tokens": 5506,
+          "reasoning_chars": 262,
+          "reasoning_tokens": null,
+          "nano_aiu": 1230920000,
+          "timings": null
+        },
+        {
+          "wall_s": 3.62,
+          "retries": 0,
+          "prompt_tokens": 6949,
+          "completion_tokens": 402,
+          "cached_tokens": 6506,
+          "reasoning_chars": 162,
+          "reasoning_tokens": null,
+          "nano_aiu": 1155420000,
+          "timings": null
+        },
+        {
+          "wall_s": 5.849,
+          "retries": 0,
+          "prompt_tokens": 7400,
+          "completion_tokens": 547,
+          "cached_tokens": 6947,
+          "reasoning_chars": 0,
+          "reasoning_tokens": null,
+          "nano_aiu": 1459240000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T01:36:44.940274",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 38
+  }
+}

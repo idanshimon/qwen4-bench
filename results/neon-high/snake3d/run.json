@@ -1,0 +1,104 @@
+{
+  "model": "neon-high",
+  "label": "Gemini 4 Neon, reasoning effort high (GitHub Copilot API)",
+  "reasoning": "high: reasoning_effort=high",
+  "task": "snake3d",
+  "started": "2026-12-10T01:35:47.360126",
+  "turns": [
+    {
+      "id": "SNAKE3D",
+      "wall_s": 281.98,
+      "requests": 6,
+      "tool_calls": 5,
+      "hit_step_cap": false,
+      "final": "Built a self-contained 3D Snake game in `index.html` using inline CSS/JS and a custom hand-written WebGL renderer (no external dependencies or network requests).\n\n### What was implemented\n- **3D Grid & Game Logic (R1\u2013R5)**:\n  - `10 \u00d7 10 \u00d7 10` integer grid (`0..9`), starting snake length `3` moving 1 cell per tick along the 6 axis directions.\n  - Controls: Arrow keys steer on the horizontal `X/Z` plane, `W`/`S` steer along `+Y`/`-Y`, and reversing straight into the snake's own neck (including rapid double-inputs within a single tick) is ignored.\n  - Eating food increments score by 1, grows the snake by 1, and deterministically spawns new food only on unoccupied cells.\n  - Leaving the grid or colliding with the snake's own body ends the game; `Space` or `R` (or the Restart button) restarts.\n- **UI & HUD (R6)**:\n  - Displays live score, snake length, head/food coordinates, control legend, and a game-over overlay with final score and restart prompt.\n- **Custom WebGL 3D Renderer & Orbit Camera (R7, R9)**:\n  - Custom 4\u00d74 matrix math, perspective projection, Phong/Lambert lit shaders for shaded snake segments (with directional nose indicator) and a spinning/pulsing octahedron food crystal, plus wireframe grid, colored axes, and floor alignment drop-lines for 3D depth perception.\n  - Full-board perspective framing with mouse drag (and touch drag / scroll zoom) camera rotation.\n- **Test API on `window.game` (R8)**:\n  - `game.reset(seed)` (deterministic Mulberry32 PRNG supporting numer",
+      "req_log": [
+        {
+          "wall_s": 4.797,
+          "retries": 0,
+          "prompt_tokens": 753,
+          "completion_tokens": 84,
+          "cached_tokens": 0,
+          "reasoning_chars": 851,
+          "reasoning_tokens": 48,
+          "nano_aiu": 351900000,
+          "timings": null
+        },
+        {
+          "wall_s": 169.042,
+          "retries": 0,
+          "prompt_tokens": 991,
+          "completion_tokens": 19401,
+          "cached_tokens": 0,
+          "reasoning_chars": 11934,
+          "reasoning_tokens": 6773,
+          "nano_aiu": 29398800000,
+          "timings": null
+        },
+        {
+          "wall_s": 42.563,
+          "retries": 0,
+          "prompt_tokens": 20432,
+          "completion_tokens": 4889,
+          "cached_tokens": 0,
+          "reasoning_chars": 5431,
+          "reasoning_tokens": 995,
+          "nano_aiu": 13463100000,
+          "timings": null
+        },
+        {
+          "wall_s": 36.586,
+          "retries": 0,
+          "prompt_tokens": 25516,
+          "completion_tokens": 3808,
+          "cached_tokens": 20433,
+          "reasoning_chars": 2039,
+          "reasoning_tokens": 214,
+          "nano_aiu": 7543395000,
+          "timings": null
+        },
+        {
+          "wall_s": 10.766,
+          "retries": 0,
+          "prompt_tokens": 29495,
+          "completion_tokens": 819,
+          "cached_tokens": 25517,
+          "reasoning_chars": 2172,
+          "reasoning_tokens": 234,
+          "nano_aiu": 2804655000,
+          "timings": null
+        },
+        {
+          "wall_s": 9.74,
+          "retries": 0,
+          "prompt_tokens": 30454,
+          "completion_tokens": 631,
+          "cached_tokens": 27446,
+          "reasoning_chars": 1673,
+          "reasoning_tokens": 60,
+          "nano_aiu": 2260590000,
+          "timings": null
+        }
+      ]
+    }
+  ],
+  "finished": "2026-12-10T01:40:29.343814",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 41
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "cp-qwen4-origq4-high",
+  "harness": "github-copilot-cli",
+  "cli_version": "GitHub Copilot CLI 1.0.124.",
+  "copilot_model": "qwen4-orig-q4",
+  "reasoning": "high",
+  "byok": true,
+  "task": "snake3d",
+  "started": "2026-12-10T01:54:11.392682",
+  "turns": [
+    {
+      "wall_s": 365.93,
+      "exit": 0,
+      "session_id": "882813e0-852e-4fc0-ab47-e47c1c008526",
+      "usage": {
+        "premiumRequests": 0,
+        "totalApiDurationMs": 336195,
+        "sessionDurationMs": 363590,
+        "codeChanges": {
+          "linesAdded": 671,
+          "linesRemoved": 10,
+          "filesModified": [
+            "/private<tmp>/qwen4-bench-copilot/cp-qwen4-origq4-high/snake3d/workspace/index.html",
+            "/private<tmp>/qwen4-bench-copilot/cp-qwen4-origq4-high/snake3d/workspace/test.js"
+          ]
+        }
+      },
+      "nano_aiu_session_total": 0,
+      "premium_requests_session_total": 0,
+      "model_calls": 26,
+      "tool_calls": 28,
+      "final": "Done. **`index.html`** is a fully self-contained 3D Snake game \u2014 hand-rolled WebGL (no libraries, no network), inline CSS/JS.\n\n**Implementation highlights**\n- **R1\u2013R2**: 10\u00d710\u00d710 grid, snake starts length 3 at (5,5,5) heading +x, one cell per tick (140 ms).\n- **R3**: Arrows steer x/z, W/S do y; neck reversals ignored \u2014 plus a 2-deep direction queue so two rapid turns within one tick can't reverse into the neck either.\n- **R4**: Eating grows +1 and scores +1; food spawns via rejection sampling off the snake, using a seeded mulberry32 RNG.\n- **R5**: Wall or body collision ends the game; Space/R/Enter restarts.\n- **R6**: Score HUD + game-over overlay.\n- **R7**: Perspective orbit camera framing the whole board; mouse-drag rotates (yaw/pitch).\n- **R8**: `window.game` exposes `reset(seed)` (pauses timer), `step()`, `setDir`, `state()`, `start()`.\n\n**Verification** \u2014 `test.js` runs the page in headless Chrome (puppeteer-core + SwiftShader): **all 29 checks pass**, covering determinism (same seed \u21d2 same food sequence), timer pause/resume, movement, steering rules, growth, wall & self-collision deaths, restarts, drag-rotation changing pixels, non-blank canvas (green snake + red food pixels verified via `readPixels`), and zero console errors.",
+      "events_file": "turn-1796885651392.jsonl",
+      "nano_aiu": 0,
+      "id": "SNAKE3D"
+    }
+  ],
+  "finished": "2026-12-10T02:00:17.399093",
+  "grade": {
+    "requirements": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true
+    },
+    "met": 9,
+    "total": 9,
+    "console_errors": [],
+    "external_requests": [],
+    "distinct_colors": 30
+  }
+}
